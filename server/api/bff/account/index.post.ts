@@ -48,6 +48,8 @@ export default defineEventHandler(async (event) => {
         first_name: firstName,
         last_name: lastName,
         phone: str(body, 'phone') || undefined,
+        // Campagne d'origine et consentement marketing (2026-12-01).
+        acquisition: forwardAcquisition(event, body.acquisition),
       },
     })
   }

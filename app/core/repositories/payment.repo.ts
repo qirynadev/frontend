@@ -57,8 +57,8 @@ export const paymentRepo = {
    * Sans argument, reprend l'intention mémorisée ; avec, achète directement.
    * Exige une session — la garde est côté serveur.
    */
-  init(intent?: PaymentIntentInput, locale?: string): Promise<PaymentInit> {
-    return bffFetch<PaymentInit>('/payment/init', { method: 'POST', body: intent ?? {}, locale })
+  init(intent?: PaymentIntentInput, locale?: string, acquisition?: Record<string, unknown>): Promise<PaymentInit> {
+    return bffFetch<PaymentInit>('/payment/init', { method: 'POST', body: { ...(intent ?? {}), ...(acquisition ? { acquisition } : {}) }, locale })
   },
 
   /** Vérifie l'issue du paiement au retour de Stripe. */

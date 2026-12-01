@@ -142,6 +142,7 @@ export function toSiteSettings(raw: unknown): SiteSettings {
     whatsapp: str(source, 'site.whatsapp'),
     stripePublicKey: optionalStr(source, 'site.stripe_pk_api_key'),
     analyticsId: optionalStr(source, 'site.ga_id'),
+    metaPixelId: optionalStr(source, 'site.meta_pixel_id'),
     socials: list(source, 'socials')
       .map(toSocialLink)
       .filter((social) => social.url !== ''),

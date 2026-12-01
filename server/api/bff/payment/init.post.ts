@@ -66,6 +66,8 @@ export default defineEventHandler(async (event): Promise<PaymentInit> => {
         ...(intent.stripeProductId ? { stripe_product_id: intent.stripeProductId } : {}),
         ...(Object.keys(intent.options).length > 0 ? { options: intent.options } : {}),
         ...(str(body, 'profileId') !== '' ? { profile_id: str(body, 'profileId') } : {}),
+        // Campagne de la visite et consentement marketing (2026-12-01).
+        acquisition: forwardAcquisition(event, body.acquisition),
       },
     })
   }

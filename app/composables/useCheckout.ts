@@ -34,6 +34,7 @@ export function useCheckout() {
   const route = useRoute()
   const session = useSessionStore()
   const terms = useCheckoutTerms()
+  const attribution = useAttribution()
 
   const pending = ref<string | null>(null)
   /** Clé i18n de l'erreur, jamais le message brut de l'API. */
@@ -127,6 +128,8 @@ export function useCheckout() {
     errorKey.value = null
     pending.value = tier.id
     const intent = toIntent(offer, tier, extraOptions)
+    // Départ vers le paiement (Google Analytics et pixel Meta, avec consentement).
+    track(checkoutEvent({ id: `${offer.kind}-${offer.slug}-${tier.id}`, name: `${offer.title} - ${tier.name}`, amount: tier.price.amount }))
 
     try {
       if (!session.isAuthenticated) {
@@ -139,7 +142,7 @@ export function useCheckout() {
         return
       }
 
-      const { redirectUrl } = await paymentRepo.init(intent, locale.value)
+      const { redirectUrl } = await paymentRepo.init(intent, locale.value, attribution.payload())
 
       if (redirectUrl === null) {
         errorKey.value = 'checkout.error.noRedirect'

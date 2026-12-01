@@ -46,6 +46,8 @@ const session = useSessionStore()
 const { resume, redirectIfAuthenticated } = useAuthFlow()
 // Anti-robots invisible (champ piège + délai minimum), voir `useBotGuard`.
 const botGuard = useBotGuard({ turnstile: true })
+// Campagne d'origine, gardée sur le compte (2026-12-01).
+const attribution = useAttribution()
 
 const {
   configured: socialConfigured,
@@ -168,6 +170,7 @@ async function onSubmit(): Promise<void> {
       },
       locale.value,
       botGuard.fields(),
+      attribution.payload(),
     )
     step.value = 'code'
     notice.value = t('auth.register.codeSent', { email: email.value.trim() })
@@ -188,6 +191,8 @@ async function onConfirm(): Promise<void> {
   try {
     const outcome = await authRepo.confirm({ email: email.value.trim(), code: code.value.trim() }, locale.value)
     session.apply(outcome)
+    // Même identifiant que l'API Conversions du back-office : un seul compte chez Meta.
+    if (outcome.user) trackOnce(`registration-${outcome.user.id}`, registrationEvent(outcome.user.id))
     await finish(() => resume(outcome))
   }
   catch (error) {
