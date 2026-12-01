@@ -148,6 +148,7 @@ async function onSubmit(): Promise<void> {
       )
     }
     submitted.value = true
+    track(leadEvent(subjectLabel.value))
   }
   catch (error) {
     if (error instanceof ApiError && error.kind === 'validation') {

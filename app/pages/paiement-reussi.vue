@@ -61,6 +61,9 @@ const { data: validation, apiError, isInitialLoading, refresh } = await usePageD
   { watch: [orderId, locale, isPreview] },
 )
 
+// Achat confirmé : Google Analytics et pixel Meta, avec consentement (2026-12-01).
+useTrackPurchase(validation)
+
 /**
  * Filet de sécurité : cet écran générique est censé rester réservé au tunnel
  * domaines d'étude — Stripe doit renvoyer chaque autre tunnel vers son propre

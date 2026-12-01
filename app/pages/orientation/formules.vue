@@ -43,6 +43,9 @@ const { data: offer, apiError, isInitialLoading, refresh } = await usePageData(
   { watch: [locale] },
 )
 
+// Consultation des formules : Google Analytics et pixel Meta, avec consentement (2026-12-01).
+useTrackOfferView(offer)
+
 /** Couleurs/icônes de la maquette, rattachées ensuite par nom de formule. */
 const VISUAL_JORDAN = {
   key: 'jordan',

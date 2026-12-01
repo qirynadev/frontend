@@ -87,8 +87,10 @@ export const authRepo = {
     locale?: string,
     /** Indices anti-robots (`useBotGuard().fields()`), vérifiés par le serveur du site. */
     guard?: BotGuardFields,
+    /** Origine de la visite (`useAttribution().payload()`), gardée sur le compte. */
+    acquisition?: Record<string, unknown>,
   ): Promise<{ ok: boolean; email: string }> {
-    return bffFetch('/account', { method: 'POST', body: { ...input, ...guard }, locale })
+    return bffFetch('/account', { method: 'POST', body: { ...input, ...guard, ...(acquisition ? { acquisition } : {}) }, locale })
   },
 
   /** Saisie du code reçu par e-mail. C'est cet appel qui ouvre la session. */

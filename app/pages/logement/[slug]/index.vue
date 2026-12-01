@@ -30,6 +30,9 @@ const { data: offer, apiError, isInitialLoading, refresh } = await usePageData(
   { watch: [slug, locale] },
 )
 
+// Consultation des formules : Google Analytics et pixel Meta, avec consentement (2026-12-01).
+useTrackOfferView(offer)
+
 if (offer.value === null && !apiError.value) {
   throw createError({ statusCode: 404, statusMessage: t('offer.notFound'), fatal: true })
 }

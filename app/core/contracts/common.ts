@@ -93,6 +93,8 @@ export interface SiteSettings {
   whatsapp: string
   stripePublicKey: string | null
   analyticsId: string | null
+  /** Pixel Meta (Clés & Intégrations du back-office), chargé seulement après l'accord marketing. */
+  metaPixelId: string | null
   socials: SocialLink[]
   locales: Array<{ code: string; label: string }>
   /**

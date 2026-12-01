@@ -26,6 +26,7 @@ export function useAuthFlow() {
   const localePath = useLocalePath()
   const { locale } = useI18n()
   const session = useSessionStore()
+  const attribution = useAttribution()
 
   const redirectTarget = computed<string | null>(() => {
     const raw = route.query.redirect
@@ -52,7 +53,7 @@ export function useAuthFlow() {
    */
   async function resume(outcome: AuthOutcome | null): Promise<void> {
     if (outcome?.pendingPayment) {
-      const { redirectUrl } = await paymentRepo.init(undefined, locale.value)
+      const { redirectUrl } = await paymentRepo.init(undefined, locale.value, attribution.payload())
       session.pendingPayment = false
 
       if (redirectUrl !== null && import.meta.client) {

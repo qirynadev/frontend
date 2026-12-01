@@ -71,6 +71,9 @@ const { data: validation, apiError, isInitialLoading, refresh } = await usePageD
   { watch: [orderId, locale, isPreview] },
 )
 
+// Achat confirmé : Google Analytics et pixel Meta, avec consentement (2026-12-01).
+useTrackPurchase(validation)
+
 const confirmed = computed(() => isPreview.value || validation.value?.confirmed === true)
 const failed = computed(() => !isPreview.value && validation.value?.failed === true)
 const order = computed(() => validation.value?.order ?? null)
