@@ -104,6 +104,10 @@ export interface Order {
   customerEmail: string | null
   /** Slug du service associé — sert à revenir au bon écran après paiement. */
   serviceSlug: string | null
+  /** Identifiant du service acheté (langue, domaine, logement, orientation) : suivi des achats. */
+  serviceId: string | null
+  /** Titre du service acheté, tel que le back-office le renvoie : suivi des achats. */
+  serviceTitle: string | null
   /** Options choisies au moment de la commande (langue, niveau, objectif…). */
   options: Record<string, string>
   /**
