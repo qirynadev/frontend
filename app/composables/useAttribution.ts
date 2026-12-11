@@ -51,7 +51,8 @@ export function useAttribution() {
   function payload(): Record<string, unknown> | undefined {
     if (!import.meta.client) return undefined
     const stored = readStoredAttribution() ?? {}
-    const marketing = consentAllows(choice.value, 'marketing')
+    // Hôte sans mesure (danube) : aucun accord marketing transmis, donc pas d'API Conversions.
+    const marketing = consentAllows(choice.value, 'marketing') && !trackingDisabledHere()
     const data: Record<string, unknown> = {
       utm_source: stored.utm_source,
       utm_medium: stored.utm_medium,
