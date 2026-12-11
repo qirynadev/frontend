@@ -3,7 +3,7 @@ import { catalogRepo } from '~/core/repositories'
 
 declare global {
   interface Window {
-    dataLayer: unknown[][]
+    dataLayer: unknown[]
     gtag: (...args: unknown[]) => void
   }
 }
@@ -46,8 +46,15 @@ export default defineNuxtPlugin(async () => {
   const analyticsId = await catalogRepo.load().then(c => c.settings.analyticsId).catch(() => null)
   if (!analyticsId) return
 
+  // `arguments`, jamais un tableau : gtag.js ignore une commande poussée sous
+  // forme de tableau. Avec `(...args) => push(args)`, ni le refus par défaut,
+  // ni `config`, ni aucun événement n'étaient traités (constaté sur danube le
+  // 2026-12-11 : aucune requête vers Google Analytics).
   window.dataLayer = window.dataLayer || []
-  window.gtag = (...args: unknown[]) => { window.dataLayer.push(args) }
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments)
+  }
 
   window.gtag('consent', 'default', DENIED)
   window.gtag('js', new Date())
