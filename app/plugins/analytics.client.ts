@@ -43,6 +43,7 @@ function consentUpdate(choice: CookieConsentChoice) {
  * l'appeler encore une fois ici ne recharge rien côté réseau.
  */
 export default defineNuxtPlugin(async () => {
+  if (trackingDisabledHere()) return
   const analyticsId = await catalogRepo.load().then(c => c.settings.analyticsId).catch(() => null)
   if (!analyticsId) return
 
