@@ -1,5 +1,7 @@
 # Parité mobile / desktop — ce qu’il reste à intégrer
 
+> **Relevé à jour (4 nov. 2026)** : liste opérationnelle des routes encore non adaptées → [`desktop-pages-manquantes.md`](./desktop-pages-manquantes.md). Les compteurs et statuts « chrome seul » ci-dessous datent du **9 sept. 2026** (langues, orientation, logement, réglages, paiements ont été portés depuis).
+
 Fichier Figma : [Working_Files_Qiryrna](https://www.figma.com/design/cp2QlJNiQY7TzAUHQpFDM9/Working_Files_Qiryrna) (`cp2QlJNiQY7TzAUHQpFDM9`).
 
 - Page mobile : `43:4` (artboards ~402 px)

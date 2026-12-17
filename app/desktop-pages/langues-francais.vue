@@ -164,12 +164,14 @@ const formats = [
 <template>
   <div class="flex w-full flex-col items-center bg-white pb-30 text-[#1a1d2b]">
     <section class="relative mb-[-36px] h-[503px] w-full overflow-hidden bg-white">
-      <img loading="lazy" decoding="async"
-        :src="`${LANGUES}/hero.png`"
+      <img
+        :src="`${LANGUES}/hero-etudiante.jpg`"
         alt=""
-        width="1728"
-        height="503"
-        class="pointer-events-none absolute inset-0 block size-full object-cover object-top"
+        width="1024"
+        height="298"
+        class="pointer-events-none absolute inset-0 block size-full object-cover object-center"
+        fetchpriority="high"
+        decoding="async"
       >
 
       <div class="desktop-boxed desktop-split relative h-full items-center justify-between">

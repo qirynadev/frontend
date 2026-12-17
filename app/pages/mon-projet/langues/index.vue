@@ -26,6 +26,7 @@ import type { LangueProgressStepStatus } from '~/config/projet-langue-mock'
 import { langueProgressSteps } from '~/config/projet-langue-mock'
 import { forgetStartedLevelTests, startedLevelTests, useLmsEntry } from '~/composables/useLmsEntry'
 import { NuxtLink } from '#components'
+import DesktopMonProjetLangues from '~/desktop-pages/mon-projet-langues.vue'
 
 /** Cartes par page, sur les deux onglets (planifiés / à planifier). */
 const CARDS_PER_PAGE = 5
@@ -325,6 +326,10 @@ function joinNextSession() {
   joinSession(session.id)
 }
 
+function openLevelTest(orderId: string) {
+  void enterLms({ orderId, target: 'placement' })
+}
+
 usePageSeo(() => ({
   title: t('languageProject.seoTitle'),
   description: t('languageProject.seoDescription'),
@@ -334,7 +339,7 @@ usePageSeo(() => ({
 
 <template>
   <!-- gap-22 = topbar → Ma progression (et entre sections) ; TopBar gap=0 pour éviter un double 22 -->
-  <div class="flex w-full flex-col gap-22 pb-22">
+  <div class="flex w-full flex-col gap-22 pb-22 shell:hidden">
     <AppTopBar back back-to="/mon-projet" :gap="0" />
 
     <PageState
@@ -711,5 +716,37 @@ usePageSeo(() => ({
         </section>
       </div>
     </PageState>
+  </div>
+
+  <div class="hidden shell:block">
+    <DesktopMonProjetLangues
+      :active-tab="activeTab"
+      v-model:planned-page="plannedPage"
+      v-model:unplanned-page="unplannedPage"
+      :loading="!!isInitialLoading"
+      :error="apiError"
+      :on-retry="() => refresh()"
+      :empty="!hasLanguageData"
+      :progress-pct="progressPct"
+      :progress-steps="progressSteps"
+      :level-test-cards="levelTestCards"
+      :checking-result="checkingResult"
+      :lms-opening-key="lmsOpeningKey"
+      :lms-failure="lmsFailure"
+      :next-course-labels="nextCourseLabels"
+      :countdown="countdownParts"
+      :can-join-next="canJoinNext"
+      :planning-hidden="planningHidden"
+      :planned-empty="plannedCards.length === 0"
+      :planned-cards="pagedPlannedCards"
+      :planned-total-pages="plannedTotalPages"
+      :unplanned-empty="unplannedCards.length === 0"
+      :unplanned-cards="pagedUnplannedCards"
+      :unplanned-total-pages="unplannedTotalPages"
+      @update:active-tab="setTab"
+      @join="joinSession"
+      @join-next="joinNextSession"
+      @enter-lms="openLevelTest"
+    />
   </div>
 </template>

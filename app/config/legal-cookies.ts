@@ -15,4 +15,7 @@ export const legalCookieRows: LegalCookieRow[] = [
   { nameKey: 'legalCookies.table.consentName', purposeKey: 'legalCookies.table.consentPurpose', durationKey: 'legalCookies.table.consentDuration' },
   { nameKey: 'legalCookies.table.stripeName', purposeKey: 'legalCookies.table.stripePurpose', durationKey: 'legalCookies.table.stripeDuration' },
   { nameKey: 'legalCookies.table.gaName', purposeKey: 'legalCookies.table.gaPurpose', durationKey: 'legalCookies.table.gaDuration', optional: true },
+  // Pixel Meta, catégorie « Marketing » (2026-12-11).
+  { nameKey: 'legalCookies.table.fbpName', purposeKey: 'legalCookies.table.fbpPurpose', durationKey: 'legalCookies.table.fbpDuration', optional: true },
+  { nameKey: 'legalCookies.table.fbcName', purposeKey: 'legalCookies.table.fbcPurpose', durationKey: 'legalCookies.table.fbcDuration', optional: true },
 ]

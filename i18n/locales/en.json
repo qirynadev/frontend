@@ -880,6 +880,10 @@
       "typeSubtitle": "Choose the format that suits you.",
       "typeTitle": "Which type of housing?"
     },
+    "messages": {
+      "emptyPane": "Select a conversation",
+      "emptyPaneDesc": "Choose an exchange from the list to display the thread."
+    },
     "monProjet": {
       "actionToday": "Today",
       "actionYesterday": "Yesterday",
@@ -902,6 +906,15 @@
       "nextActions": "Next actions",
       "overview": "Overview",
       "seeDetails": "See details"
+    },
+    "monProjetLangues": {
+      "backCta": "Back to my project"
+    },
+    "monProjetTeachers": {
+      "backCta": "Back to my courses",
+      "helpCta": "Talk to an advisor",
+      "helpDesc": "Our team is here to help you choose the right teacher.",
+      "helpTitle": "Need help?"
     },
     "nav": {
       "alreadyAccount": "Already have an account?",
@@ -1418,7 +1431,7 @@
     "colDuration": "Duration",
     "colName": "Name",
     "colPurpose": "Purpose",
-    "durationsBody": "Your choices are kept for 13 months, then the banner is shown again. Audience cookies last 13 months at most, and the data they produce is kept for 25 months at most.",
+    "durationsBody": "Your choices are kept for 6 months, then the banner is shown again. Audience cookies last 13 months at most, and the data they produce is kept for 14 months at most.",
     "durationsTitle": "Durations",
     "functionalDesc": "Playback of videos and content hosted by third parties.",
     "functionalTitle": "Functional",
@@ -1435,10 +1448,16 @@
     "save": "Save",
     "saved": "Your choices have been saved.",
     "table": {
-      "consentDuration": "13 months",
+      "consentDuration": "6 months",
       "consentName": "qiryna_cookie_consent",
       "consentPurpose": "Remembers your choices",
-      "gaDuration": "2 years",
+      "fbcDuration": "3 months",
+      "fbcName": "_fbc",
+      "fbcPurpose": "Links you to the Meta ad you clicked",
+      "fbpDuration": "3 months",
+      "fbpName": "_fbp",
+      "fbpPurpose": "Measuring our Meta campaigns",
+      "gaDuration": "13 months",
       "gaName": "_ga",
       "gaPurpose": "Visit statistics",
       "localeDuration": "1 year",
