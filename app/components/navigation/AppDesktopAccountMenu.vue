@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Menu compte desktop — s’ouvre depuis l’avatar (Figma Profilage `998:579`).
- * Liens : Mon projet, Réglages, déconnexion.
+ * Liens : Mon projet, Messages, Réglages, déconnexion.
  */
 import { onClickOutside } from '@vueuse/core'
 import { useSessionStore } from '~/core/stores'
@@ -64,6 +64,8 @@ function onKeydown(event: KeyboardEvent) {
         width="40"
         height="40"
         class="block size-full object-cover"
+        loading="lazy"
+        decoding="async"
       >
       <span v-else>{{ initials }}</span>
     </button>
@@ -83,6 +85,14 @@ function onKeydown(event: KeyboardEvent) {
         @click="close"
       >
         {{ $t('nav.project') }}
+      </NuxtLink>
+      <NuxtLink
+        :to="localePath('/messages')"
+        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-[#1a1d2b] no-underline transition-colors duration-150 hover:bg-[#fef2f2]"
+        role="menuitem"
+        @click="close"
+      >
+        {{ $t('nav.messages') }}
       </NuxtLink>
       <NuxtLink
         :to="localePath('/reglages')"
