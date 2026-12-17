@@ -172,6 +172,8 @@ export function toOrder(raw: unknown): Order | null {
     customerEmail: optionalStr(source, 'user.email'),
     // `associated_service` est l'objet ; `service` n'est qu'un libellé texte.
     serviceSlug: optionalStr(source, 'associated_service.slug'),
+    serviceId: optionalStr(source, 'service_id') ?? optionalStr(source, 'associated_service.id'),
+    serviceTitle: optionalStr(source, 'associated_service.title'),
     options: toOrderOptions(source.options),
     // Langue : `teacher_name`. École/logement/orientation : `mentor_name`.
     // Jamais les deux à la fois sur une même commande.

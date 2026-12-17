@@ -137,6 +137,9 @@ const tiers = computed(() => {
 })
 
 const { pending: checkoutPending, errorKey: checkoutErrorKey, start: startCheckout } = useCheckout()
+// Formules affichées sur cette page : consultation d'offre. La page est aussi
+// montée, cachée, sur téléphone : rien n'y part (2026-12-11).
+useTrackOfferView(offer, { when: useDevice().isDesktop })
 
 const selectedType = ref<(typeof desktopLogementTypes)[number]['id']>('appart')
 

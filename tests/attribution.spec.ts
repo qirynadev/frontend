@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fbcFromClick, hasCampaign, mergeAttribution, readAttribution } from '~/utils/attribution'
-import { purchaseEvent, registrationEvent, track } from '~/utils/tracking'
+import { purchaseEvent, registrationEvent, track, trackingItemId, trackingKind } from '~/utils/tracking'
+import { trackingDisabledOn } from '~/utils/tracking-host'
 
 /** Origine des visites et événements de conversion (2026-12-01). */
 describe('readAttribution', () => {
@@ -54,10 +55,28 @@ describe('événements de conversion', () => {
   })
 
   it('partage l\'identifiant d\'événement avec l\'API Conversions du back-office', () => {
-    const order = { id: 'cmd-1', price: { amount: 290, currency: 'EUR' }, serviceType: 'course' }
+    const order = { id: 'cmd-1', price: { amount: 290, currency: 'EUR' }, serviceType: 'course', serviceId: 'c-9', serviceTitle: 'Anglais', offer: { id: 'f-3', title: 'Everest' } }
     expect(purchaseEvent(order).eventId).toBe('purchase-cmd-1')
-    expect(purchaseEvent(order).meta).toEqual({ name: 'Purchase', params: { value: 290, currency: 'EUR', content_type: 'product', content_ids: ['course'] } })
+    expect(purchaseEvent(order).meta).toEqual({ name: 'Purchase', params: {
+      value: 290, currency: 'EUR', content_type: 'product', content_ids: ['language-c-9-f-3'],
+      content_name: 'Anglais - Everest', content_category: 'language',
+      contents: [{ id: 'language-c-9-f-3', quantity: 1, item_price: 290 }], num_items: 1,
+    } })
+    expect(purchaseEvent(order).ga?.params?.items).toEqual([
+      { item_id: 'language-c-9-f-3', item_name: 'Anglais - Everest', item_category: 'language', item_variant: 'Everest', price: 290, quantity: 1 },
+    ])
     expect(registrationEvent('u-1').eventId).toBe('registration-u-1')
+  })
+
+  it('forme le même identifiant produit au paiement et à l\'achat, sans slug', () => {
+    expect(trackingKind('areaofstudy')).toBe('domain')
+    expect(trackingKind('costofliving')).toBe('living')
+    expect(trackingKind('profilage')).toBe('orientation')
+    expect(trackingItemId('living', 'l-2', 'f-1')).toBe('living-l-2-f-1')
+    expect(trackingItemId('language', 'c-9')).toBe('language-c-9')
+    expect(trackingItemId('orientation', '', null)).toBe('orientation')
+    // Commande sans service ni formule connus : le type seul, jamais un identifiant vide.
+    expect(purchaseEvent({ id: 'x', price: { amount: 10, currency: 'EUR' }, serviceType: 'course' }).meta?.params?.content_ids).toEqual(['language'])
   })
 
   it('n\'écrit que dans les outils chargés, et jamais ne casse le parcours', () => {
@@ -70,5 +89,17 @@ describe('événements de conversion', () => {
     vi.stubGlobal('window', { fbq })
     expect(() => track(registrationEvent('u-1'))).not.toThrow()
     expect(fbq).toHaveBeenCalledWith('track', 'CompleteRegistration', { status: true }, { eventID: 'registration-u-1' })
+  })
+})
+
+describe('hôtes sans mesure', () => {
+  it('coupe danube, garde la production et les autres hôtes', () => {
+    const list = 'danube.qiryna.com, autre.test'
+    expect(trackingDisabledOn('danube.qiryna.com', list)).toBe(true)
+    expect(trackingDisabledOn('DANUBE.qiryna.com:443', list)).toBe(true)
+    expect(trackingDisabledOn('qiryna.com', list)).toBe(false)
+    expect(trackingDisabledOn('my.qiryna.com', list)).toBe(false)
+    expect(trackingDisabledOn('danube.qiryna.com', '')).toBe(false)
+    expect(trackingDisabledOn('', list)).toBe(false)
   })
 })

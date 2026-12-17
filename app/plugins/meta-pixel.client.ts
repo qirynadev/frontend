@@ -49,6 +49,7 @@ function ensureFbcCookie(): void {
 }
 
 export default defineNuxtPlugin(async () => {
+  if (trackingDisabledHere()) return
   const pixelId = await catalogRepo.load().then((catalog) => catalog.settings.metaPixelId).catch(() => null)
   if (!pixelId) return
 

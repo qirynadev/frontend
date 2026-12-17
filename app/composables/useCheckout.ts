@@ -129,7 +129,7 @@ export function useCheckout() {
     pending.value = tier.id
     const intent = toIntent(offer, tier, extraOptions)
     // Départ vers le paiement (Google Analytics et pixel Meta, avec consentement).
-    track(checkoutEvent({ id: `${offer.kind}-${offer.slug}-${tier.id}`, name: `${offer.title} - ${tier.name}`, amount: tier.price.amount }))
+    track(checkoutEvent({ id: trackingItemId(offer.kind, offer.serviceId, tier.id), name: `${offer.title} - ${tier.name}`, amount: tier.price.amount, category: offer.kind }))
 
     try {
       if (!session.isAuthenticated) {

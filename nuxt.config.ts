@@ -68,6 +68,12 @@ export default defineNuxtConfig({
     allowedOrigins: '',
 
     public: {
+      /**
+       * Hôtes sans mesure d'audience ni pixel (`app/utils/tracking-host.ts`),
+       * `NUXT_PUBLIC_TRACKING_DISABLED_HOSTS` à l'exécution. danube.qiryna.com
+       * par défaut : il partage les réglages du back-office de production.
+       */
+      trackingDisabledHosts: 'danube.qiryna.com',
       /** `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, lue à l'exécution. Vide : aucun widget. */
       turnstileSiteKey: '',
       /**
