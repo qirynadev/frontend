@@ -880,6 +880,10 @@
       "typeSubtitle": "Choisissez le format qui vous correspond.",
       "typeTitle": "Quel type de logement ?"
     },
+    "messages": {
+      "emptyPane": "Sélectionnez une conversation",
+      "emptyPaneDesc": "Choisissez un échange dans la liste pour afficher le fil."
+    },
     "monProjet": {
       "actionToday": "Aujourd'hui",
       "actionYesterday": "Hier",
@@ -902,6 +906,15 @@
       "nextActions": "Prochaines actions",
       "overview": "Vue d'ensemble",
       "seeDetails": "Voir les détails"
+    },
+    "monProjetLangues": {
+      "backCta": "Retour à mon projet"
+    },
+    "monProjetTeachers": {
+      "backCta": "Retour à mes cours",
+      "helpCta": "Discuter avec un conseiller",
+      "helpDesc": "Notre équipe est là pour vous aider à choisir le bon professeur.",
+      "helpTitle": "Besoin d'aide ?"
     },
     "nav": {
       "alreadyAccount": "Déjà un compte ?",

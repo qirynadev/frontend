@@ -65,11 +65,39 @@ MBA 0 % du donut Figma omis (pas de type API). CTA bas → accueil (`/`).
 Branchement : `pages/mon-projet/admission.vue` (mobile) et `desktop-pages/mon-projet-admission.vue`.
 Onglet **Suivi & échanges** retiré (comme le mobile). Aperçu = étapes checklist API, pas les 4 services illustratifs du Figma. Documents = même liste d’essai que le mobile (pas d’endpoint par pièce). Prochaines étapes = documents non validés. CTA conseiller → `/messages`. Hero = `order.offer` + % réel des étapes.
 
+## Mon projet — Langues
+
+Pas d’artboard Figma 1728. Cadre boxed (`desktop-pages/mon-projet-langues.vue`),
+mêmes données que `pages/mon-projet/langues/index.vue` (progression, test LMS,
+prochain cours, onglets planifiés / à planifier). Vide (aucun achat) = plateau
+de 3 tickets + CTA `/langues`. CTA retour → `/mon-projet`.
+
+## Mon projet — Professeurs
+
+| Figma | Node |
+|---|---|
+| Grille | [Choix de la formule](https://www.figma.com/design/cp2QlJNiQY7TzAUHQpFDM9/Working_Files_Qiryrna?node-id=601-2406) (`601:2406`) — mal nommé : « Nos professeurs » |
+| Vide | **Aucun** artboard 1728 |
+
+Branchement : `pages/mon-projet/langues/[courseId]/professeur.vue` (mobile) et
+`desktop-pages/mon-projet-langues-professeur.vue`. Mêmes données
+(`planningRepo.teachersByCourse`) et même action « Choisir ». Liste vide =
+plateau boxed (pas le `QEmptyState` mobile). Pas de fiche coach `617:662` ni
+de favoris (hors API). CTA aide → `/messages`.
+
 ## Logement
 
 Pas d’artboard Figma 1728. Cadre boxed + rail pays (`desktop-pages/logement.vue`),
 même chrome que langues / orientation. Données = `livings` + formules
 `offerPageRepo`. Post-paiement : variante `housing` de `paiement-reussi.vue`.
+
+## Messages
+
+Pas d’artboard Figma 1728. Cadre boxed + split liste (`desktop-rail` 476) / fil
+(`desktop-pages/messages.vue`), à la place de la bottom sheet mobile. Mêmes
+données (`messageRepo` / `notificationRepo`) et mêmes actions (lecture, contact
+via `/reglages/contact`). Onglets Messages / Notification. Pas d’illustration
+ni de logo en tête de page.
 
 ## Réglages
 

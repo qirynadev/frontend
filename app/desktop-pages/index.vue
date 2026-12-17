@@ -27,16 +27,16 @@ const bandeau = computed(() => catalog.home?.slides[0]?.imageDesktop || `${ASSET
  * image n'est téléversée, on garde le visuel de la maquette.
  */
 const photoOrientation = computed(
-  () => catalog.home?.sectionImages.orientation || `${ASSET}/orientation-photo.png`,
+  () => catalog.home?.sectionImages?.orientation || `${ASSET}/orientation-photo.png`,
 )
 const photoEcoles = computed(
-  () => catalog.home?.sectionImages.schools || `${ASSET}/school-photo.jpg`,
+  () => catalog.home?.sectionImages?.schools || `${ASSET}/school-photo.jpg`,
 )
 const photoLangues = computed(
-  () => catalog.home?.sectionImages.languages || `${ASSET}/languages-photo.png`,
+  () => catalog.home?.sectionImages?.languages || `${ASSET}/languages-photo.png`,
 )
 const photoLogement = computed(
-  () => catalog.home?.sectionImages.housing || `${ASSET}/housing-photo.jpg`,
+  () => catalog.home?.sectionImages?.housing || `${ASSET}/housing-photo.jpg`,
 )
 
 function exploreLanguages() {
