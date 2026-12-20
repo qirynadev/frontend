@@ -5,7 +5,7 @@ import type { SeoMeta } from '~/core/contracts'
  *
  * Gère automatiquement :
  * - `title`, `description`, `ogTitle`, `ogDescription`, `ogImage` (URL absolue pour WhatsApp/socials), `ogType`, `twitterCard`
- * - `canonical` et balises `hreflang` fr / en (avec fallback si slugs non renseignés par l'API)
+ * - `canonical` (les `hreflang` sont posés une seule fois, par `useLocaleHead` dans `app.vue`)
  * - `robots` (`noindex, nofollow` si spécifié)
  */
 export interface PageSeoInput {
@@ -16,15 +16,11 @@ export interface PageSeoInput {
   noindex?: boolean
   /** Type Open Graph. `website` par défaut. */
   type?: 'website' | 'article'
-  /** Carte de slugs traduits par locale. Ex: { fr: "france", en: "france" } */
-  slugs?: Record<string, string>
 }
 
 export function usePageSeo(input: MaybeRefOrGetter<PageSeoInput>): void {
   const site = 'Qiryna'
   const requestUrl = useRequestURL()
-  const route = useRoute()
-  const { locales } = useI18n()
 
   const absoluteImageUrl = computed(() => {
     const rawImage = toValue(input).image || '/img/logo.webp'
@@ -59,42 +55,25 @@ export function usePageSeo(input: MaybeRefOrGetter<PageSeoInput>): void {
     robots: () => (toValue(input).noindex ? 'noindex, nofollow' : 'index, follow'),
   })
 
-  // Canonical + alternates (hreflang).
+  /**
+   * Canonique seulement.
+   *
+   * Les `hreflang` étaient posés ici AUSSI, en plus de ceux d'`useLocaleHead`
+   * (`app.vue`) : cinq balises pour deux langues, dont celles-ci, toujours
+   * fausses. `slugs` n'étant jamais renseigné par l'API, les deux pointaient
+   * la canonique, c'est-à-dire la page courante - `/en/destinations/china`
+   * s'annonçait comme sa propre version française. Retirés le 2026-12-20 :
+   * `useLocaleHead` est désormais seul à les écrire, et les vise juste grâce
+   * à `useTranslatedRouteParams()`.
+   */
   useHead(() => {
-    // Union par variante plutôt qu'un `hreflang?` optionnel : l'optionnel
-    // injecterait `string | undefined`, qu'unhead refuse pour cet attribut. La
-    // canonique n'a pas de `hreflang` (clé absente) ; l'alternate l'a toujours.
-    const links: Array<
-      | { rel: 'canonical', href: string }
-      | { rel: 'alternate', hreflang: string, href: string }
-    > = []
-    const seoVal = toValue(input)
-    // Un écran `noindex` n'annonce ni canonique ni alternates : forme constante
-    // (`{ link: [] }`) plutôt qu'un `{}` — sans quoi l'union de types que TS en
-    // déduit ne satisfait plus `UseHeadInput`.
-    if (seoVal.noindex) return { link: links }
+    const links: Array<{ rel: 'canonical', href: string }> = []
+    // Un écran `noindex` n'annonce pas de canonique : forme constante
+    // (`{ link: [] }`) plutôt qu'un `{}` - sans quoi l'union de types que TS
+    // en déduit ne satisfait plus `UseHeadInput`.
+    if (toValue(input).noindex) return { link: links }
 
-    const canonicalUrl = requestUrl.href.split('?')[0] ?? requestUrl.href
-    links.push({ rel: 'canonical', href: canonicalUrl })
-
-    // Balises hreflang
-    const currentLocales = Array.isArray(locales.value) ? locales.value : []
-    for (const loc of currentLocales) {
-      const code = typeof loc === 'string' ? loc : loc.code
-      let targetHref = canonicalUrl
-
-      if (seoVal.slugs && seoVal.slugs[code]) {
-        const translatedSlug = seoVal.slugs[code]!
-        targetHref = canonicalUrl.replace(route.params.slug as string, translatedSlug)
-      }
-
-      links.push({
-        rel: 'alternate',
-        hreflang: code,
-        href: targetHref,
-      })
-    }
-
+    links.push({ rel: 'canonical', href: requestUrl.href.split('?')[0] ?? requestUrl.href })
     return { link: links }
   })
 }
@@ -103,7 +82,6 @@ export function usePageSeo(input: MaybeRefOrGetter<PageSeoInput>): void {
 export function useContractSeo(
   seo: MaybeRefOrGetter<SeoMeta | null | undefined>,
   fallbackTitle: string,
-  slugs?: Record<string, string>,
 ): void {
   usePageSeo(() => {
     const value = toValue(seo)
@@ -111,7 +89,6 @@ export function useContractSeo(
       title: value?.title || fallbackTitle,
       description: value?.description,
       image: value?.image,
-      slugs,
     }
   })
 }

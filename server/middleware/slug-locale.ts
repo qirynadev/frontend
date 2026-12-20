@@ -1,5 +1,5 @@
 import { resolveDestinationApiSlug } from '~~/app/config/destination-slugs'
-import { DEFAULT_LOCALE, findTranslatedSlugRoute } from '~~/app/config/translated-slug-routes'
+import { findTranslatedSlugRoute, translatedTarget } from '~~/app/config/translated-slug-routes'
 
 /**
  * Une adresse qui porte le slug de l'autre langue est redirigée (301) vers
@@ -11,6 +11,10 @@ import { DEFAULT_LOCALE, findTranslatedSlugRoute } from '~~/app/config/translate
  * `/offres/**`, `/logement/**` et `/langues/**` quelle que soit la
  * profondeur, et vaut aussi bien pour un lien partagé que pour une adresse
  * déjà indexée.
+ *
+ * Le filtre `?domaine=` est traduit dans la même foulée : il est traduit lui
+ * aussi (`ingenierie` / `engineering`), et un seul 301 remet le chemin ET le
+ * filtre d'aplomb.
  *
  * 301 plutôt que 302 : la traduction d'un slug est définitive, et une seule
  * adresse par langue doit rester indexée.
@@ -32,9 +36,18 @@ export default defineEventHandler(async (event) => {
    */
   const recherche = cible.kind === 'destination' ? resolveDestinationApiSlug(cible.slug) : cible.slug
 
+  const domaine = new URLSearchParams(search).get('domaine') ?? ''
+
   let traduit: string | null = null
+  let domaineTraduit: string | null = null
   try {
     traduit = await translatedSlug(event, cible.kind, recherche, cible.locale)
+    if (domaine !== '' && cible.kind === 'destination') {
+      // Le domaine se lit sous la destination : prendre celle d'arrivée,
+      // sinon on chercherait les domaines d'un pays qui n'existe pas dans
+      // cette langue.
+      domaineTraduit = await translatedAreaSlug(event, traduit ?? recherche, domaine, cible.locale)
+    }
   }
   catch (error) {
     // Une panne de l'API ne doit pas transformer une page en redirection
@@ -42,11 +55,9 @@ export default defineEventHandler(async (event) => {
     console.warn('[qiryna:slug-locale] résolution impossible', rawPath, error)
     return
   }
-  if (!traduit) return
 
-  const segments = [...cible.segments]
-  segments[cible.index] = traduit
-  const prefixe = cible.locale === DEFAULT_LOCALE ? '' : `/${cible.locale}`
+  const destination = translatedTarget(cible, search, traduit, domaineTraduit)
+  if (!destination) return
 
-  return sendRedirect(event, `${prefixe}/${segments.join('/')}${search ? `?${search}` : ''}`, 301)
+  return sendRedirect(event, destination, 301)
 })

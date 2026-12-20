@@ -97,7 +97,7 @@ if (data.value && !data.value.destination) {
   })
 }
 
-useContractSeo(() => destination.value?.seo, t('destination.detail.fallbackTitle'), destination.value?.slugs)
+useContractSeo(() => destination.value?.seo, t('destination.detail.fallbackTitle'))
 </script>
 
 <template>

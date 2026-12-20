@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findTranslatedSlugRoute } from '../app/config/translated-slug-routes'
+import { findTranslatedSlugRoute, translatedTarget } from '../app/config/translated-slug-routes'
 
 /**
  * Le découpage d'adresse qui décide s'il y a un slug traduisible, et où.
@@ -63,5 +63,35 @@ describe('findTranslatedSlugRoute', () => {
       locale: 'fr',
       slug: 'en',
     })
+  })
+})
+
+/**
+ * La reconstruction de l'adresse de redirection. Deux pièges s'y cachent : le
+ * préfixe de langue, absent en français (langue par défaut) et obligatoire en
+ * anglais, et le reste de la requête, que l'utilisateur perd s'il saute - la
+ * pagination d'une liste d'écoles filtrée, par exemple.
+ */
+describe('translatedTarget', () => {
+  const chine = findTranslatedSlugRoute('/en/destinations/chine/ecoles')!
+  const france = findTranslatedSlugRoute('/destinations/china/ecoles')!
+
+  it('ne redirige pas quand il n\'y a rien à traduire', () => {
+    expect(translatedTarget(chine, 'domaine=engineering', null, null)).toBeNull()
+  })
+
+  it('remplace le slug en gardant le préfixe de langue', () => {
+    expect(translatedTarget(chine, '', 'china', null)).toBe('/en/destinations/china/ecoles')
+    expect(translatedTarget(france, '', 'chine', null)).toBe('/destinations/chine/ecoles')
+  })
+
+  it('traduit le filtre de domaine sans toucher au reste de la requête', () => {
+    expect(translatedTarget(chine, 'domaine=ingenierie&page=2', null, 'engineering'))
+      .toBe('/en/destinations/chine/ecoles?domaine=engineering&page=2')
+  })
+
+  it('corrige le chemin et le filtre d\'un seul coup', () => {
+    expect(translatedTarget(chine, 'domaine=ingenierie', 'china', 'engineering'))
+      .toBe('/en/destinations/china/ecoles?domaine=engineering')
   })
 })
