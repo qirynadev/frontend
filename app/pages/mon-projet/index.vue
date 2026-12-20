@@ -115,20 +115,13 @@ usePageSeo(() => ({
             class="mp-hero-illus pointer-events-none absolute top-0 right-0 flex h-155 w-[min(220px,58%)] items-start justify-end overflow-hidden"
             aria-hidden="true"
           >
-            <img
+            <ThemeImg
               src="/img/hero-mon-projet-accompagnements.webp"
               alt=""
               width="220"
               height="155"
-              class="q-theme-light block h-155 w-220 max-w-full object-contain object-right-top"
-            >
-            <img
-              src="/img/hero-mon-projet-accompagnements-dark.webp"
-              alt=""
-              width="220"
-              height="155"
-              class="q-theme-dark h-155 w-220 max-w-full object-contain object-right-top"
-            >
+              class="block h-155 w-220 max-w-full object-contain object-right-top"
+            />
           </div>
         </section>
 
@@ -155,7 +148,7 @@ usePageSeo(() => ({
             <div class="mp-card-top flex w-full items-start justify-between gap-8">
               <div class="mp-card-main flex min-w-0 flex-1 items-center gap-12">
                 <span class="mp-card-icon size-44 shrink-0 overflow-hidden rounded-full">
-                  <img :src="item.icon" alt="" width="44" height="44" class="block size-44 object-cover">
+                  <ThemeImg :src="item.icon" alt="" width="44" height="44" class="block size-44 object-cover" />
                 </span>
                 <span class="mp-card-copy flex min-w-0 flex-col">
                   <span class="mp-card-title-row flex flex-wrap items-center gap-8">
@@ -167,7 +160,7 @@ usePageSeo(() => ({
                   <span class="mp-card-sub mt-2 text-exact-12-5 font-normal text-mp-sub">{{ item.sub }}</span>
                 </span>
               </div>
-              <img v-if="item.hasOrder" class="mp-card-chevron h-16 w-18 shrink-0 mt-8 object-contain opacity-70" src="/img/icons/ic-rg-chevron.svg" alt="" width="8" height="16">
+              <ThemeImg v-if="item.hasOrder" class="mp-card-chevron h-16 w-18 shrink-0 mt-8 object-contain opacity-70" src="/img/icons/ic-rg-chevron.svg" alt="" width="8" height="16" />
             </div>
 
             <!-- Maquette : barre toujours présente -->
@@ -188,7 +181,7 @@ usePageSeo(() => ({
                  sans quoi une carte à 0 % affichait « Conseiller : » vide. -->
             <div v-if="item.hasOrder" class="mp-card-meta mt-12 flex w-full items-center justify-between gap-8 border-t border-mp-divider pt-5 box-border">
               <span class="mp-meta-person inline-flex min-w-0 items-center gap-6 text-exact-11-5 font-medium text-slate">
-                <img src="/img/icons/ic-user.svg" alt="" width="11" height="11" class="size-11 shrink-0 opacity-70">
+                <ThemeImg src="/img/icons/ic-user.svg" alt="" width="11" height="11" class="size-11 shrink-0 opacity-70" />
                 <span>{{ $t('myProject.advisorLabel') }}<strong class="font-medium text-navy-2">{{ item.advisorName }}</strong></span>
               </span>
               <span v-if="item.updatedAt" class="mp-meta-updated shrink-0 ml-auto text-exact-11-5 font-medium text-mp-updated">
@@ -201,7 +194,7 @@ usePageSeo(() => ({
         <aside class="mp-cta flex h-86 min-h-86 w-full items-center justify-between gap-8 rounded-xl bg-surface-2 px-9 box-border">
           <div class="mp-cta-main flex min-w-0 flex-1 items-start gap-11">
             <span class="mp-cta-icon size-44 shrink-0 overflow-hidden">
-              <img src="/img/icons/ic-mp-trophy.svg" alt="" width="44" height="44" class="block size-44">
+              <ThemeImg src="/img/icons/ic-mp-trophy.svg" alt="" width="44" height="44" class="block size-44" />
             </span>
             <div class="mp-cta-copy min-w-0 flex-1">
               <p class="mp-cta-title m-0 text-base leading-20 font-bold text-text">{{ $t('myProject.ctaTitle') }}</p>

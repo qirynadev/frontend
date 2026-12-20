@@ -195,7 +195,7 @@ usePageSeo(() => ({
       >
         <span class="flex min-w-0 items-start">
           <span class="mt-4 flex size-40 shrink-0 items-center justify-center overflow-hidden rounded-full bg-rml-usurp-icon">
-            <img :src="`${ICON}/ic-rmn-shield.svg`" alt="" width="20" height="20" class="block size-20">
+            <ThemeImg :src="`${ICON}/ic-rmn-shield.svg`" alt="" width="20" height="20" class="block size-20" />
           </span>
           <span class="flex min-w-0 flex-1 flex-col pl-12">
             <span class="text-2xl leading-[22.5px] font-semibold text-rml-heading">{{ legal.text('usurpTitle') }}</span>
@@ -208,7 +208,7 @@ usePageSeo(() => ({
             </span>
           </span>
         </span>
-      <img :src="`${ICON}/ic-rmn-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0">
+      <ThemeImg :src="`${ICON}/ic-rmn-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" />
     </a>
     </div>
   </div>

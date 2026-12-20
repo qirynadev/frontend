@@ -413,7 +413,7 @@ usePageSeo(() => ({
                 v-if="step.status === 'done'"
                 class="flex size-32 items-center justify-center rounded-full bg-[#fb027d]"
               >
-                <img src="/img/icons/mpl-langue/check.svg" alt="" width="16" height="16" class="block size-16">
+                <ThemeImg src="/img/icons/mpl-langue/check.svg" alt="" width="16" height="16" class="block size-16" />
               </span>
               <span
                 v-else-if="step.status === 'current'"
@@ -456,7 +456,7 @@ usePageSeo(() => ({
         >
           <div class="mpo-test-top flex items-start gap-12">
             <div class="mpo-test-illus mpo-test-illus--clipboard size-85 shrink-0 overflow-hidden">
-              <img src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover">
+              <ThemeImg src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover" />
             </div>
             <div class="mpo-test-copy flex min-w-0 flex-1 flex-col gap-15 pt-4">
               <div class="flex flex-col gap-6">
@@ -481,7 +481,7 @@ usePageSeo(() => ({
                 ]"
                 @click="enterLms({ orderId: card.orderId, target: 'placement' })"
               >
-                <img src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                <ThemeImg src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                 <span v-if="lmsOpeningKey === card.orderId">{{ $t('languageProject.levelTestOpening') }}</span>
                 <span v-else-if="card.status === 'completed'">{{ $t('languageProject.levelTestDoneCta') }}</span>
                 <span v-else>{{ $t('languageProject.levelTestCta') }}</span>
@@ -507,17 +507,17 @@ usePageSeo(() => ({
             <div class="flex min-w-0 flex-1 flex-col justify-center">
               <div class="flex items-center gap-8">
                 <span class="relative size-28 shrink-0 overflow-hidden">
-                  <img src="/img/icons/mpl-langue/next-cal.svg" alt="" width="28" height="28" class="block size-28">
+                  <ThemeImg src="/img/icons/mpl-langue/next-cal.svg" alt="" width="28" height="28" class="block size-28" />
                 </span>
                 <h2 class="m-0 text-[13px] leading-20 font-semibold text-white">{{ $t('languageProject.nextTitle') }}</h2>
               </div>
               <div class="flex flex-col gap-4 pt-8">
                 <p class="m-0 flex items-center gap-8 text-[10px] leading-16 font-normal text-white/90">
-                  <img src="/img/icons/mpl-langue/next-date.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/mpl-langue/next-date.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span>{{ nextCourseLabels.dateLabel }}</span>
                 </p>
                 <p class="m-0 flex items-center gap-8 text-[10px] leading-16 font-normal text-white/90">
-                  <img src="/img/icons/mpl-langue/next-clock.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/mpl-langue/next-clock.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span>{{ nextCourseLabels.timeLabel }}</span>
                 </p>
               </div>
@@ -552,7 +552,7 @@ usePageSeo(() => ({
                     :aria-label="$t('languageProject.connect')"
                     @click="joinNextSession"
                   >
-                    <img src="/img/icons/mpl-langue/connect-video.svg" alt="" width="16" height="16" class="block size-16">
+                    <ThemeImg src="/img/icons/mpl-langue/connect-video.svg" alt="" width="16" height="16" class="block size-16" />
                   </button>
                 </div>
               </div>
@@ -579,7 +579,7 @@ usePageSeo(() => ({
               ]"
               @click="setTab('planned')"
             >
-              <img src="/img/icons/mpl-langue/tab-planned.svg" alt="" width="10" height="12" class="block h-12 w-10 shrink-0">
+              <ThemeImg src="/img/icons/mpl-langue/tab-planned.svg" alt="" width="10" height="12" class="block h-12 w-10 shrink-0" />
               <span class="text-[11px] leading-[19.5px] font-medium whitespace-nowrap">{{ $t('languageProject.tabPlanned') }}</span>
             </button>
             <button
@@ -589,12 +589,12 @@ usePageSeo(() => ({
               :class="[
                 'flex h-full min-w-0 flex-1 cursor-pointer items-center justify-center gap-8 rounded-[5px] border-0',
                 activeTab === 'unplanned'
-                  ? 'border-b border-[#4b32f9] bg-surface-2 text-[#4329f7]'
+                  ? 'border-b border-primary bg-surface-2 text-primary'
                   : 'bg-transparent text-text',
               ]"
               @click="setTab('unplanned')"
             >
-              <img src="/img/icons/mpl-langue/tab-unplanned.svg" alt="" width="10" height="10" class="block size-10 shrink-0">
+              <ThemeImg src="/img/icons/mpl-langue/tab-unplanned.svg" alt="" width="10" height="10" class="block size-10 shrink-0" />
               <span class="text-[11px] leading-[19.5px] font-medium whitespace-nowrap">{{ $t('languageProject.tabUnplanned') }}</span>
             </button>
           </div>
@@ -621,16 +621,16 @@ usePageSeo(() => ({
               >
                 <span class="absolute top-0 bottom-0 left-0 w-4 bg-[#fd087d]" aria-hidden="true" />
                 <span class="relative size-44 shrink-0 overflow-hidden">
-                  <img src="/img/icons/mpl-langue/session-cal.svg" alt="" width="44" height="44" class="block size-44">
+                  <ThemeImg src="/img/icons/mpl-langue/session-cal.svg" alt="" width="44" height="44" class="block size-44" />
                 </span>
                 <div class="min-w-0 flex-1">
                   <h2 class="m-0 text-[14px] leading-[22.5px] font-semibold text-text">{{ card.title }}</h2>
                   <p class="m-0 flex items-center gap-6 pt-4 text-[12px] leading-16 font-normal text-[rgba(10,20,47,0.6)]">
-                    <img src="/img/icons/mpl-langue/clock.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                    <ThemeImg src="/img/icons/mpl-langue/clock.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                     <span>{{ card.timeLabel }}</span>
                   </p>
                   <p class="m-0 flex items-center gap-6 pt-2 text-[12px] leading-16 font-normal text-[rgba(10,20,47,0.6)]">
-                    <img src="/img/icons/mpl-langue/calendar.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                    <ThemeImg src="/img/icons/mpl-langue/calendar.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                     <span>{{ card.dateLabel }}</span>
                   </p>
                 </div>
@@ -643,7 +643,7 @@ usePageSeo(() => ({
                   ]"
                   @click="joinSession(card.id)"
                 >
-                  <img src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16">
+                  <ThemeImg src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16" />
                   <span>{{ $t('languageProject.connect') }}</span>
                 </button>
               </article>
@@ -678,7 +678,7 @@ usePageSeo(() => ({
               >
                 <span class="absolute top-0 bottom-0 left-0 w-4 bg-[#fd087d]" aria-hidden="true" />
                 <span class="relative size-44 shrink-0 overflow-hidden">
-                  <img src="/img/icons/mpl-langue/session-cal.svg" alt="" width="44" height="44" class="block size-44">
+                  <ThemeImg src="/img/icons/mpl-langue/session-cal.svg" alt="" width="44" height="44" class="block size-44" />
                 </span>
                 <div class="min-w-0 flex-1">
                   <h2 class="m-0 text-[14px] leading-[22.5px] font-semibold text-text">{{ card.title }}</h2>
@@ -691,7 +691,7 @@ usePageSeo(() => ({
                   :to="localePath(card.to)"
                   class="inline-flex shrink-0 items-center justify-center gap-6 rounded-lg border border-primary-link bg-transparent px-7 py-9 text-[10px] leading-16 font-semibold whitespace-nowrap text-primary-link no-underline"
                 >
-                  <img src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16">
+                  <ThemeImg src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16" />
                   <span>{{ $t('languageProject.schedule') }}</span>
                 </NuxtLink>
                 <button
@@ -699,7 +699,7 @@ usePageSeo(() => ({
                   type="button"
                   class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-6 rounded-lg border border-primary-link bg-transparent px-7 py-9 text-[10px] leading-16 font-semibold whitespace-nowrap text-primary-link"
                 >
-                  <img src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16">
+                  <ThemeImg src="/img/icons/mpl-langue/video.svg" alt="" width="16" height="16" class="block size-16" />
                   <span>{{ $t('languageProject.schedule') }}</span>
                 </button>
               </article>

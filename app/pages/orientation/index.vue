@@ -129,7 +129,7 @@ usePageSeo(() => ({
 
   <!-- Argument -->
   <div class="mt-22 box-border flex w-full items-start gap-16 rounded-xl border border-border-soft bg-surface-2 px-9 py-20">
-    <img src="/img/icons/ic-osp-compass.svg" alt="" width="44" height="44" class="block shrink-0">
+    <ThemeImg src="/img/icons/ic-osp-compass.svg" alt="" width="44" height="44" class="block shrink-0" />
     <div class="min-w-0 flex-1">
       <h3 class="m-0 text-base leading-20 font-bold text-text">{{ $t('orientation.calloutTitle') }}</h3>
       <p class="m-0 mt-4 text-sm leading-16 font-normal text-muted">{{ $t('orientation.calloutDesc') }}</p>
@@ -212,7 +212,7 @@ usePageSeo(() => ({
       class="box-border flex w-full items-center justify-center gap-10 rounded-xl bg-primary-cta px-24 py-16 text-center text-xl leading-[22.5px] font-semibold text-white no-underline"
     >
       <span>{{ $t('orientation.cta') }}</span>
-      <img src="/img/icons/ic-osp-cta-arrow.svg" alt="" width="20" height="20" class="block shrink-0">
+      <ThemeImg src="/img/icons/ic-osp-cta-arrow.svg" alt="" width="20" height="20" class="block shrink-0" />
     </NuxtLink>
   </div>
 

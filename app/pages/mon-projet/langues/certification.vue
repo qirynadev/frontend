@@ -70,7 +70,7 @@ usePageSeo(() => ({
           class="relative z-1 flex w-64 flex-col items-center gap-8"
         >
           <span class="flex size-32 items-center justify-center rounded-full bg-[#fb027d]">
-            <img src="/img/icons/mpl-langue/check.svg" alt="" width="16" height="16" class="block size-16">
+            <ThemeImg src="/img/icons/mpl-langue/check.svg" alt="" width="16" height="16" class="block size-16" />
           </span>
           <p class="m-0 whitespace-pre-line text-center text-[10px] leading-[12.5px] font-normal text-text">
             {{ $t(step.labelKey) }}
@@ -83,7 +83,7 @@ usePageSeo(() => ({
     <section class="box-border flex w-full flex-col gap-12 rounded-[10px] border border-mpo-profile-border bg-mpo-profile-bg p-17 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
       <div class="flex items-center gap-10">
         <div class="h-102 w-109 shrink-0 overflow-hidden">
-          <img src="/img/mpo-profile-ready.png" alt="" width="109" height="102" class="block h-102 w-109 object-cover">
+          <ThemeImg src="/img/mpo-profile-ready.png" alt="" width="109" height="102" class="block h-102 w-109 object-cover" />
         </div>
         <div class="min-w-0 flex-1">
           <h2 class="m-0 text-[14px] leading-[18.75px] font-bold text-text">
@@ -96,7 +96,7 @@ usePageSeo(() => ({
       </div>
       <div class="flex gap-12">
         <span class="inline-flex min-w-0 flex-1 items-center gap-6 rounded-lg border border-mpo-profile-border bg-surface-card px-11 py-7 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-          <img src="/img/icons/ic-mpo-report.svg" alt="" width="16" height="16" class="block size-16 shrink-0">
+          <ThemeImg src="/img/icons/ic-mpo-report.svg" alt="" width="16" height="16" class="block size-16 shrink-0" />
           <span class="text-[10px] leading-15 font-semibold text-text">{{ $t('languageProject.certReportBadge') }}</span>
         </span>
         <button
@@ -112,7 +112,7 @@ usePageSeo(() => ({
     <section class="mpo-test-card w-full rounded-xl border border-mpo-test-border bg-mpo-test-bg px-11 py-17 shadow-2xs box-border">
       <div class="mpo-test-top flex items-start gap-12">
         <div class="mpo-test-illus mpo-test-illus--clipboard size-85 shrink-0 overflow-hidden">
-          <img src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover">
+          <ThemeImg src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover" />
         </div>
         <div class="mpo-test-copy flex min-w-0 flex-1 flex-col gap-15 pt-4">
           <h2 class="m-0 text-xl leading-[18.75px] font-bold text-mpo-heading">
@@ -125,7 +125,7 @@ usePageSeo(() => ({
             type="button"
             class="mpo-test-btn inline-flex w-fit max-w-full cursor-pointer items-center gap-6 rounded-[5px] border border-mpo-test-btn bg-surface-card px-13 py-9 text-md leading-[16.5px] font-medium text-mpo-test-btn"
           >
-            <img src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+            <ThemeImg src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
             <span>{{ $t('languageProject.certRetakeTest') }}</span>
           </button>
         </div>
@@ -135,13 +135,13 @@ usePageSeo(() => ({
     <!-- À savoir -->
     <section class="box-border flex w-full flex-col rounded-[10px] border border-border bg-surface p-21 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
       <div class="flex items-center gap-8">
-        <img src="/img/icons/ic-mpo-info.svg" alt="" width="17" height="17" class="block size-17 shrink-0">
+        <ThemeImg src="/img/icons/ic-mpo-info.svg" alt="" width="17" height="17" class="block size-17 shrink-0" />
         <h2 class="m-0 text-[15px] leading-[22.5px] font-medium text-primary-link">{{ $t('languageProject.certInfoTitle') }}</h2>
       </div>
       <ul class="m-0 flex list-none flex-col gap-14 p-0 pt-16">
         <li v-for="key in infoKeys" :key="key" class="flex items-start gap-12">
-          <span class="mt-2 flex size-16 shrink-0 items-center justify-center rounded-full border border-[#0805fe]">
-            <img src="/img/icons/ic-mpo-list-check.svg" alt="" width="10" height="10" class="block size-10">
+          <span class="mt-2 flex size-16 shrink-0 items-center justify-center rounded-full border border-primary">
+            <ThemeImg src="/img/icons/ic-mpo-list-check.svg" alt="" width="10" height="10" class="block size-10" />
           </span>
           <span class="text-[12.5px] leading-[17.188px] font-normal text-text">{{ $t(key) }}</span>
         </li>
@@ -152,7 +152,7 @@ usePageSeo(() => ({
     <section class="box-border flex w-full items-center justify-between gap-8 rounded-[10px] bg-mpo-profile-bg px-9 py-13">
       <div class="flex min-w-0 flex-1 items-center gap-10">
         <div class="h-56 w-60 shrink-0 overflow-hidden">
-          <img src="/img/mpo-advisor.png" alt="" width="60" height="56" class="block h-56 w-60 object-cover">
+          <ThemeImg src="/img/mpo-advisor.png" alt="" width="60" height="56" class="block h-56 w-60 object-cover" />
         </div>
         <div class="min-w-0">
           <h3 class="m-0 text-[10px] leading-20 font-bold text-text">{{ $t('languageProject.certHelpTitle') }}</h3>

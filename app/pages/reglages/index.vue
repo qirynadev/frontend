@@ -131,13 +131,13 @@ usePageSeo(() => ({
                 row.danger ? 'rg-row-icon--danger bg-rg-danger-bg' : 'bg-rp-tile-bg',
               ]"
             >
-              <img
+              <ThemeImg
                 :src="row.danger ? `/img/icons/${row.icon}.svg` : `/img/icons/${row.icon}-glyph.svg`"
                 alt=""
                 :width="row.danger ? 20 : 40"
                 :height="row.danger ? 20 : 40"
                 :class="row.danger ? 'q-chrome-ink block size-20' : 'q-chrome-ink block size-40'"
-              >
+              />
             </span>
 
             <span class="rg-row-copy flex min-w-0 flex-1 flex-col items-start">
@@ -157,14 +157,14 @@ usePageSeo(() => ({
               {{ row.theme ? themeValueLabel : $t(row.valueKey) }}
             </span>
 
-            <img
+            <ThemeImg
               v-if="!row.danger"
               class="rg-row-chevron q-chrome-ink block size-20 shrink-0 object-contain"
               src="/img/icons/ic-rg-chevron.svg"
               alt=""
               width="20"
               height="20"
-            >
+            />
           </component>
         </div>
       </section>
@@ -179,8 +179,8 @@ usePageSeo(() => ({
       :title="$t('settingsPersonal.title')"
       :intro="$t('settingsPersonal.intro')"
     >
-      <div class="flex flex-col items-start gap-16 rounded-[16px] border border-[#f9fafb] bg-white p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
-        <p class="m-0 text-[16px] leading-[22px] text-[#151515]">
+      <div class="flex flex-col items-start gap-16 rounded-[16px] border border-border-soft bg-surface-card p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
+        <p class="m-0 text-[16px] leading-[22px] text-text">
           {{ $t('desktop.reglages.guestProfile') }}
         </p>
         <NuxtLink

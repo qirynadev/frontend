@@ -26,7 +26,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
 
     <div class="mpa-docs-banner mx-15 mt-16 flex min-h-86 items-start gap-11 rounded-xl bg-surface-2 p-9 box-border">
       <span class="mpa-docs-banner-icon size-44 shrink-0 overflow-hidden">
-        <img src="/img/icons/ic-mpa-doc-info.svg" alt="" width="44" height="44" class="block size-full">
+        <ThemeImg src="/img/icons/ic-mpa-doc-info.svg" alt="" width="44" height="44" class="block size-full" />
       </span>
       <div class="mpa-docs-banner-copy">
         <h3 class="m-0 text-base leading-20 font-bold text-text">{{ $t('admission.docsBannerTitle') }}</h3>
@@ -42,7 +42,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
       >
         <div class="mpa-doc-main min-w-0 flex-1 flex items-center gap-12">
           <span class="mpa-doc-icon size-40 shrink-0 overflow-hidden rounded-2xl">
-            <img :src="doc.icon" alt="" width="40" height="40" class="block size-full">
+            <ThemeImg :src="doc.icon" alt="" width="40" height="40" class="block size-full" />
           </span>
           <div class="mpa-doc-copy min-w-0">
             <h4 class="m-0 text-sm leading-[17.5px] font-medium text-navy">
@@ -74,7 +74,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
                 class="mpa-doc-badge mpa-doc-badge--validated inline-flex items-center gap-4 rounded-lg bg-mpa-doc-validated-bg px-10 py-4 text-sm leading-[16.5px] font-medium text-mpa-doc-validated whitespace-nowrap no-underline"
               >
                 <span>{{ $t('admission.statusValidated') }}</span>
-                <img src="/img/icons/ic-mpa-doc-badge-check.png" alt="" width="11" height="11" class="block shrink-0">
+                <ThemeImg src="/img/icons/ic-mpa-doc-badge-check.svg" alt="" width="11" height="11" class="block shrink-0" />
               </a>
             </template>
             <template v-else-if="doc.status === 'pending'">
@@ -85,7 +85,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
                 class="mpa-doc-badge mpa-doc-badge--pending inline-flex items-center gap-4 rounded-lg bg-mpa-doc-pending-bg px-10 py-4 text-sm leading-[16.5px] font-medium text-mpa-doc-pending whitespace-nowrap no-underline"
               >
                 <span>{{ $t('admission.statusPending') }}</span>
-                <img src="/img/icons/ic-mpa-doc-badge-clock.png" alt="" width="10" height="10" class="block shrink-0">
+                <ThemeImg src="/img/icons/ic-mpa-doc-badge-clock.svg" alt="" width="10" height="10" class="block shrink-0" />
               </a>
             </template>
             <template v-else>
@@ -105,7 +105,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
               class="mpa-doc-action flex size-12 cursor-pointer items-center justify-center border-0 bg-transparent p-0"
               :aria-label="$t('admission.downloadDoc')"
             >
-              <img src="/img/icons/ic-mpa-doc-download.svg" alt="" width="12" height="12" class="block size-full">
+              <ThemeImg src="/img/icons/ic-mpa-doc-download.svg" alt="" width="12" height="12" class="block size-full" />
             </a>
             <label
               class="mpa-doc-badge inline-flex cursor-pointer items-center gap-6 rounded-lg px-10 py-4 text-sm leading-[16.5px] font-medium whitespace-nowrap"
@@ -129,7 +129,7 @@ const { uploading, uploadError, onPick, missingRequired, finalizing, finalizeErr
     <div class="mpa-docs-finalize mx-15 mt-16 flex flex-col gap-8">
       <template v-if="locked">
         <p class="m-0 inline-flex items-center gap-6 text-sm leading-16 font-medium text-mpa-doc-validated">
-          <img src="/img/icons/ic-mpa-doc-badge-check.png" alt="" width="11" height="11" class="block shrink-0">
+          <ThemeImg src="/img/icons/ic-mpa-doc-badge-check.svg" alt="" width="11" height="11" class="block shrink-0" />
           <span>{{ finalizedAt ? $t('admission.docsFinalizedNote', { date: finalizedAt }) : $t('admission.docsFinalizedNoteNoDate') }}</span>
         </p>
       </template>

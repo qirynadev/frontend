@@ -151,9 +151,22 @@ Hex structurels (filets, titres noirs, fonds crème) remplacés par tokens. Rest
 
 Vérifier écran par écran en `data-theme=dark` : accueil, auth, destinations, formules, messages, mon-projet, réglages, logement, langues, orientation.
 
-### Lot 4 — Finitions
+### Lot 4 - Images et pictos (2026-12-20)
 
-- [ ] Logo clair / `logo_dark`.
+Toute image d'un écran mobile passe par `ThemeImg` (`app/design-system/ThemeImg.vue`, employé aussi par `QIcon`), jamais par `<img>` ou `NuxtImg` directement, sauf photo, drapeau ou logo d'école. Version sombre retenue, dans l'ordre :
+
+1. l'image sombre téléversée dans le back-office (CMS > Images du site), reçue dans `settings.site.theme_images` ;
+2. la version sombre livrée avec le site : `public/img/icons-dark/` pour les pictos, `app/config/dark-images.ts` pour les illustrations ;
+3. l'image claire.
+
+- **Nouveau picto** : le déposer dans `public/img/icons/`, puis `npm run icons:dark`. Le script écrit la version sombre et `app/config/dark-icons.ts` ; un test échoue si c'est oublié. Ne pas retoucher `icons-dark/` à la main : un dessin particulier se règle dans `MANUAL` du script.
+- **Pas de `shape-rendering="crispEdges"`** dans un SVG : il coupe le lissage (flèches de l'accueil « pixelisées »). Un test le refuse.
+- **Pas de `bg-white` ni de couleur claire en dur** : `bg-surface-card` et les jetons.
+- Un script en tête de page pose `data-theme` depuis le cookie, car les pages mises en cache sont rendues sans connaître le choix du visiteur.
+
+### Lot 5 - Finitions
+
+- [x] Logo clair / `logo_dark`.
 - [ ] Pastilles statut (success/warning/danger) : fond sombre saturé + texte clair, pas l’inverse fluo.
 - [ ] Page `/dev/ui` : section « Sombre » pour valider tokens + boutons + icônes.
 - [ ] Desktop : ticket séparé (hex Figma).

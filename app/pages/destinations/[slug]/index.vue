@@ -130,7 +130,7 @@ useContractSeo(() => destination.value?.seo, t('destination.detail.fallbackTitle
             :key="stat.icon"
             class="flex min-w-0 flex-1 flex-col items-center gap-5 [&:not(:first-child)]:px-4 max-2xs:flex-[1_1_40%]"
           >
-            <img
+            <ThemeImg
               v-if="stat.image"
               :src="stat.image"
               alt=""
@@ -139,7 +139,7 @@ useContractSeo(() => destination.value?.seo, t('destination.detail.fallbackTitle
               class="block size-40 shrink-0"
               loading="lazy"
               decoding="async"
-            >
+            />
             <div v-else :class="['flex size-40 shrink-0 items-center justify-center rounded-full', stat.bg]">
               <QIcon :name="stat.icon" :size="24" />
             </div>
@@ -173,7 +173,8 @@ useContractSeo(() => destination.value?.seo, t('destination.detail.fallbackTitle
                   domainCardIconWrapClass(domainAreaVisual(area.slug).cardVariant),
                 ]"
               >
-                <NuxtImg
+                <ThemeImg
+                  optimize
                   v-if="area.icon"
                   :src="area.icon"
                   alt=""

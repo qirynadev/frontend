@@ -90,7 +90,7 @@ usePageSeo(() => ({
           :key="pain.id"
           class="box-border flex items-center rounded-[10px] border border-ls-pain-border bg-surface-card px-16 py-10 shadow-ls-pain"
         >
-          <img :src="pain.icon" alt="" width="40" height="40" class="mr-12 block size-40 shrink-0">
+          <ThemeImg :src="pain.icon" alt="" width="40" height="40" class="mr-12 block size-40 shrink-0" />
           <p class="m-0 min-w-0 flex-1 text-lg leading-[17.875px] font-medium whitespace-pre-line text-text">
             {{ $t(pain.labelKey) }}
           </p>
@@ -121,7 +121,7 @@ usePageSeo(() => ({
               step.bg,
             ]"
           >
-            <img :src="step.icon" alt="" width="24" height="24" class="block size-24">
+            <ThemeImg :src="step.icon" alt="" width="24" height="24" class="block size-24" />
           </span>
           <p :class="['m-0 text-xl leading-21 font-bold', step.numClass]">{{ step.num }}</p>
           <p class="m-0 mt-2 w-full text-center text-sm leading-15 font-medium whitespace-nowrap text-ls-step-label max-2xs:text-xs">
@@ -134,13 +134,13 @@ usePageSeo(() => ({
     <!-- Engagements — même typo que callouts orientation / bienvenue / messages -->
     <aside class="box-border flex w-full items-start gap-16 rounded-xl border border-ls-engage-border bg-ls-engage-bg px-9 py-20">
       <span class="flex size-44 shrink-0 items-center justify-center rounded-full bg-ls-engage-icon">
-        <img
+        <ThemeImg
           :src="`${ICON}/engage-shield.svg`"
           alt=""
           width="20"
           height="20"
           class="block size-20"
-        >
+        />
       </span>
       <div class="min-w-0 flex-1">
         <h3 class="m-0 text-base leading-20 font-bold text-ls-step-label">

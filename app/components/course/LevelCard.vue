@@ -23,7 +23,7 @@ const BAR_HEIGHTS = ['h-10', 'h-16', 'h-22'] as const
     :aria-checked="selected"
     :class="[
       'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-10 rounded-xl border px-8 pt-16 pb-14',
-      selected ? 'border-primary-select bg-primary-bg shadow-none' : 'border-border-soft bg-white shadow-soft',
+      selected ? 'border-primary-select bg-primary-bg shadow-none' : 'border-border-soft bg-surface-card shadow-soft',
     ]"
     @click="$emit('select', level.key)"
   >

@@ -45,7 +45,8 @@ withDefaults(
 
     <div v-if="image || $slots.illustration" class="shrink-0" :style="{ width: `${imageWidth}px` }">
       <slot name="illustration">
-        <NuxtImg
+        <ThemeImg
+          optimize
           v-if="image"
           :src="image"
           :alt="imageAlt"

@@ -1,7 +1,7 @@
 import type { Branding } from '~/core/contracts'
 import { catalogRepo } from '~/core/repositories'
 
-const EMPTY: Branding = { logoLight: null, logoDark: null, favicon: null }
+const EMPTY: Branding = { logoLight: null, logoDark: null, favicon: null, images: {} }
 
 /**
  * Logos et favicon administrés (directives-backend §25).

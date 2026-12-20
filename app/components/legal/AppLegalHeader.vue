@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
   <section class="w-full">
-    <h1 class="m-0 text-4xl leading-normal font-semibold tracking-[-0.65px] text-text shell:text-[25px] shell:leading-32 shell:font-bold shell:tracking-[-0.6px] shell:text-black">
+    <h1 class="m-0 text-4xl leading-normal font-semibold tracking-[-0.65px] text-text shell:text-[25px] shell:leading-32 shell:font-bold shell:tracking-[-0.6px] shell:text-text">
       {{ title }}
     </h1>
     <p v-if="intro" class="m-0 mt-4 text-xl leading-[22.75px] font-normal text-text shell:mt-8 shell:max-w-720 shell:text-[16px] shell:leading-[22px] shell:font-medium shell:text-muted">

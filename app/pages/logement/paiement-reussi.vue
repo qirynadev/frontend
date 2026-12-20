@@ -274,7 +274,7 @@ usePageSeo(() => ({
           :class="['flex flex-1 items-center justify-center gap-8 border-0 border-b-2 bg-transparent py-10 px-8 text-base leading-20 font-medium', activeTab === 'apercu' ? 'border-lp-tab-active text-lp-tab-active' : 'border-transparent text-muted']"
           @click="setTab('apercu')"
         >
-          <img :src="`/img/icons/ic-lp-tab-eye${activeTab === 'apercu' ? '-active' : ''}.svg`" alt="" width="16" height="16" class="block shrink-0">
+          <ThemeImg :src="`/img/icons/ic-lp-tab-eye${activeTab === 'apercu' ? '-active' : ''}.svg`" alt="" width="16" height="16" class="block shrink-0" />
           <span>{{ $t('logementConfirmation.tabApercu') }}</span>
         </button>
         <button
@@ -284,7 +284,7 @@ usePageSeo(() => ({
           :class="['flex flex-1 items-center justify-center gap-8 border-0 border-b-2 bg-transparent py-10 px-8 text-base leading-20 font-medium', activeTab === 'formule' ? 'border-lp-tab-active text-lp-tab-active' : 'border-transparent text-muted']"
           @click="setTab('formule')"
         >
-          <img :src="`/img/icons/ic-lp-tab-calendar${activeTab === 'formule' ? '-active' : ''}.svg`" alt="" width="14" height="16" class="block shrink-0">
+          <ThemeImg :src="`/img/icons/ic-lp-tab-calendar${activeTab === 'formule' ? '-active' : ''}.svg`" alt="" width="14" height="16" class="block shrink-0" />
           <span>{{ $t('logementConfirmation.tabFormule') }}</span>
         </button>
       </div>
@@ -307,7 +307,7 @@ usePageSeo(() => ({
           <div class="flex items-start justify-between gap-8">
             <div class="flex min-w-0 flex-1 gap-12">
               <div class="flex size-80 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-lp-feature-bg">
-                <NuxtImg v-if="offer.icon" :src="offer.icon" alt="" width="80" height="80" format="webp" class="size-full object-cover" />
+                <ThemeImg optimize v-if="offer.icon" :src="offer.icon" alt="" width="80" height="80" format="webp" class="size-full object-cover" />
                 <QIcon v-else name="ic-log-home" :size="40" />
               </div>
               <div class="min-w-0 flex-1">
@@ -356,15 +356,15 @@ usePageSeo(() => ({
         <form class="flex w-full flex-col gap-10" @submit.prevent="onSubmit">
           <div class="flex w-full gap-6 max-2xs:flex-col">
             <label class="box-border flex flex-1 min-w-0 cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-date.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-date.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldArrivalLabel') }}</span>
                 <input v-model="form.arrivee" type="date" class="w-full border-0 bg-transparent p-0 text-xl leading-20 font-medium text-text outline-none" :aria-label="$t('logementConfirmation.fieldArrivalLabel')">
               </span>
-              <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+              <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
             </label>
             <label class="box-border flex flex-1 min-w-0 cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-budget.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-budget.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">
                   {{ $t('logementConfirmation.fieldBudgetLabel') }} <small class="text-md font-medium text-lp-field-hint">{{ $t('logementConfirmation.fieldBudgetSub') }}</small>
@@ -376,34 +376,34 @@ usePageSeo(() => ({
 
           <div class="flex w-full gap-6 max-2xs:flex-col">
             <label class="box-border flex flex-1 min-w-0 cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-school.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-school.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldSchoolLabel') }}</span>
                 <input v-model="form.ecole" type="text" :placeholder="$t('logementConfirmation.fieldSchoolPlaceholder')" class="w-full border-0 bg-transparent p-0 text-xl leading-20 font-medium text-text outline-none placeholder:font-normal placeholder:text-muted">
               </span>
-              <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+              <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
             </label>
             <label class="box-border flex flex-1 min-w-0 cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-city.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-city.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldCityLabel') }}</span>
                 <input v-model="form.ville" type="text" :placeholder="$t('logementConfirmation.fieldCityPlaceholder')" class="w-full border-0 bg-transparent p-0 text-xl leading-20 font-medium text-text outline-none placeholder:font-normal placeholder:text-muted">
               </span>
-              <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+              <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
             </label>
           </div>
 
           <div class="flex w-full gap-6 max-2xs:flex-col">
             <label class="box-border flex flex-1 min-w-0 cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-duree.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-duree.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldDurationLabel') }}</span>
                 <input v-model="form.duree" type="text" :placeholder="$t('logementConfirmation.fieldDurationPlaceholder')" class="w-full border-0 bg-transparent p-0 text-xl leading-20 font-medium text-text outline-none placeholder:font-normal placeholder:text-muted">
               </span>
-              <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+              <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
             </label>
             <label class="box-border flex flex-1 min-w-0 cursor-pointer items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-              <img src="/img/icons/ic-lp-field-type.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-field-type.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
               <span class="flex min-w-0 flex-1 flex-col gap-2">
                 <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldTypeLabel') }}</span>
                 <select
@@ -417,21 +417,21 @@ usePageSeo(() => ({
                   </option>
                 </select>
               </span>
-              <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+              <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
             </label>
           </div>
 
           <label class="box-border flex w-full cursor-text items-center gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-            <img src="/img/icons/ic-lp-field-people.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+            <ThemeImg src="/img/icons/ic-lp-field-people.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
             <span class="flex min-w-0 flex-1 flex-col gap-2">
               <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldOccupantsLabel') }}</span>
               <input v-model="form.occupants" type="text" :placeholder="$t('logementConfirmation.fieldOccupantsPlaceholder')" class="w-full border-0 bg-transparent p-0 text-xl leading-20 font-medium text-text outline-none placeholder:font-normal placeholder:text-muted">
             </span>
-            <img src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85">
+            <ThemeImg src="/img/icons/ic-lp-field-chevron.svg" alt="" width="12" height="12" class="block size-12 shrink-0 rotate-90 opacity-85" />
           </label>
 
           <label class="box-border flex min-h-125 w-full cursor-text items-start gap-12 rounded-xl border border-lp-field-border bg-surface-card py-14 px-12">
-            <img src="/img/icons/ic-lp-field-pref.svg" alt="" width="28" height="28" class="block size-28 shrink-0">
+            <ThemeImg src="/img/icons/ic-lp-field-pref.svg" alt="" width="28" height="28" class="block size-28 shrink-0" />
             <span class="relative flex min-w-0 flex-1 flex-col gap-2">
               <span class="text-base leading-16 font-medium tracking-wide text-lp-field-label">{{ $t('logementConfirmation.fieldPreferencesLabel') }}</span>
               <textarea
@@ -453,7 +453,7 @@ usePageSeo(() => ({
             <QSpinner v-if="submitting" size="sm" class="text-white" />
             <template v-else>
               <span>{{ $t('logementConfirmation.ctaSubmit') }}</span>
-              <img src="/img/icons/ic-lp-cta-arrow.svg" alt="" width="20" height="20" class="block shrink-0">
+              <ThemeImg src="/img/icons/ic-lp-cta-arrow.svg" alt="" width="20" height="20" class="block shrink-0" />
             </template>
           </button>
         </form>

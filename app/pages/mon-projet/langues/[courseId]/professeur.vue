@@ -64,10 +64,10 @@ interface TeacherCardView {
 }
 
 const availabilityToneClass: Record<LangueTeacherAvailabilityTone, { bg: string; dot: string; text: string }> = {
-  today: { bg: 'bg-[#e8fbea]', dot: 'bg-[#16a34a]', text: 'text-[#16a34a]' },
-  tomorrow: { bg: 'bg-[#e2f0fd]', dot: 'bg-[#1481fc]', text: 'text-[#1481fc]' },
-  soon: { bg: 'bg-[#fef4e8]', dot: 'bg-[#fe920b]', text: 'text-[#fe920b]' },
-  later: { bg: 'bg-[#f0edfe]', dot: 'bg-[#4f18f6]', text: 'text-[#4f18f6]' },
+  today: { bg: 'bg-success-bg', dot: 'bg-[#16a34a]', text: 'text-[#16a34a]' },
+  tomorrow: { bg: 'bg-info-bg', dot: 'bg-[#1481fc]', text: 'text-[#1481fc]' },
+  soon: { bg: 'bg-warning-bg', dot: 'bg-[#fe920b]', text: 'text-[#fe920b]' },
+  later: { bg: 'bg-mp-badge-purple-bg', dot: 'bg-mp-badge-purple', text: 'text-mp-badge-purple' },
 }
 
 function fromApi(teacher: Teacher): TeacherCardView {
@@ -201,14 +201,14 @@ usePageSeo(() => ({
             <div class="min-w-0 w-[125px] shrink-0">
               <div class="flex items-center gap-6">
                 <h2 class="m-0 truncate text-[13px] leading-15 font-semibold text-text">{{ teacher.fullName }}</h2>
-                <img
+                <ThemeImg
                   v-if="teacher.verified"
                   src="/img/icons/mpl-prof/verified.svg"
                   alt=""
                   width="12"
                   height="12"
                   class="block size-12 shrink-0"
-                >
+                />
               </div>
 
               <div class="flex flex-col pt-6">
@@ -225,18 +225,18 @@ usePageSeo(() => ({
                 </p>
 
                 <p v-if="teacher.rating !== null" class="m-0 flex h-24 items-center gap-8 text-[10px] leading-[17.25px]">
-                  <img src="/img/icons/mpl-prof/star.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/mpl-prof/star.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span class="font-bold text-text">{{ formatRating(teacher.rating) }}</span>
                   <span class="font-normal text-muted">({{ $t('languagePlanning.reviewsCount', { count: teacher.reviewsCount }) }})</span>
                 </p>
 
                 <p v-if="teacher.qualification" class="m-0 flex h-24 items-center gap-8 text-[10px] leading-[17.25px] font-normal text-muted">
-                  <img src="/img/icons/mpl-prof/grad.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/mpl-prof/grad.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span class="truncate">{{ teacher.qualification }}</span>
                 </p>
 
                 <p v-if="teacher.experienceYears !== null" class="m-0 flex h-24 items-center gap-8 text-[10px] leading-[17.25px] font-normal text-muted">
-                  <img src="/img/icons/mpl-prof/chat.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/mpl-prof/chat.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span>{{ $t('languagePlanning.experienceYears', teacher.experienceYears) }}</span>
                 </p>
               </div>
@@ -289,12 +289,12 @@ usePageSeo(() => ({
 
         <!-- Satisfaction garantie (Figma) -->
         <aside class="box-border flex w-full items-center gap-12 rounded-[10px] border border-border bg-surface-2 px-14 py-14">
-          <img src="/img/icons/mpl-prof/shield.svg" alt="" width="44" height="44" class="block size-44 shrink-0">
+          <ThemeImg src="/img/icons/mpl-prof/shield.svg" alt="" width="44" height="44" class="block size-44 shrink-0" />
           <div class="min-w-0 flex-1">
             <p class="m-0 text-[13px] leading-18 font-bold text-text">{{ $t('languagePlanning.guaranteeTitle') }}</p>
             <p class="m-0 pt-2 text-[11px] leading-16 font-normal text-muted">{{ $t('languagePlanning.guaranteeDesc') }}</p>
           </div>
-          <img src="/img/icons/mpl-prof/chevron.svg" alt="" width="8" height="13" class="block h-13 w-8 shrink-0 opacity-60">
+          <ThemeImg src="/img/icons/mpl-prof/chevron.svg" alt="" width="8" height="13" class="block h-13 w-8 shrink-0 opacity-60" />
         </aside>
       </div>
     </PageState>
