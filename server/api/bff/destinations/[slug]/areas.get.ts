@@ -46,7 +46,10 @@ export default defineEventHandler(async (event): Promise<AreaOfStudySummary[]> =
 
   let areas: AreaOfStudySummary[]
   try {
-    areas = toAreaOfStudySummaryList(await client.request(`/areas-of-studies/by-country/${encodeURIComponent(destination.id)}`, { query: { include_mba: 1 } }))
+    // Liste mise en cache (`cachedAreasByCountry`) : elle est relue à chaque
+    // affichage de la fiche pays et de la liste d'écoles, et sert aussi à
+    // traduire `?domaine=` d'une langue à l'autre.
+    areas = toAreaOfStudySummaryList(await cachedAreasByCountry(event, readLocale(event), destination.id))
   }
   catch (error) {
     rethrowApiError(error)

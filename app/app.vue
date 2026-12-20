@@ -7,7 +7,15 @@ import { useThemeStore } from '~/core/stores'
  * d'écran et aux moteurs de recherche.
  *
  * Le reste des métadonnées SEO par page viendra au Lot 6.
+ *
+ * Le slug de la page dans chaque langue est posé AVANT, et attendu : les
+ * alternates sont calculés ici une fois pour toutes au rendu serveur, et
+ * sans cette carte ils reprennent le slug de la langue courante pour les
+ * deux (`/destinations/china` annoncé comme sa propre version française).
+ * Côté client ce composable les corrige après coup, mais un robot ne lit
+ * que le premier HTML - d'où l'attente ici plutôt que plus bas.
  */
+await useTranslatedRouteParams()
 const localeHead = useLocaleHead()
 
 /**

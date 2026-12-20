@@ -71,3 +71,31 @@ export function findTranslatedSlugRoute(path: string): TranslatedSlugRoute | nul
 
   return { locale, segments, index: 1, slug, kind }
 }
+
+/**
+ * Adresse de remplacement quand le slug du chemin, le filtre `?domaine=`, ou
+ * les deux, portent la traduction de l'autre langue. `null` quand il n'y a
+ * rien à corriger : la page est alors servie telle quelle, sans redirection.
+ *
+ * Le reste de la requête est conservé mot pour mot : la pagination et les
+ * filtres secondaires survivent au changement de langue.
+ */
+export function translatedTarget(
+  route: TranslatedSlugRoute,
+  search: string,
+  slug: string | null,
+  domaine: string | null,
+): string | null {
+  if (!slug && !domaine) return null
+
+  const segments = [...route.segments]
+  if (slug) segments[route.index] = slug
+
+  const parametres = new URLSearchParams(search)
+  if (domaine) parametres.set('domaine', domaine)
+
+  const prefixe = route.locale === DEFAULT_LOCALE ? '' : `/${route.locale}`
+  const query = parametres.toString()
+
+  return `${prefixe}/${segments.join('/')}${query === '' ? '' : `?${query}`}`
+}

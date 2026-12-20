@@ -261,7 +261,7 @@ watch(activeFormation, (value) => {
   else updateFloatCtaFromScroll()
 })
 
-useContractSeo(() => school.value?.seo, t('school.detail.fallbackTitle'), school.value?.slugs)
+useContractSeo(() => school.value?.seo, t('school.detail.fallbackTitle'))
 useSchoolSchemaOrg(school)
 </script>
 
