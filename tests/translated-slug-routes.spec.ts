@@ -4,9 +4,9 @@ import { findTranslatedSlugRoute } from '../app/config/translated-slug-routes'
 /**
  * Le découpage d'adresse qui décide s'il y a un slug traduisible, et où.
  *
- * Il sert des deux côtés — `server/middleware/slug-locale.ts` pour la
+ * Il sert des deux côtés - `server/middleware/slug-locale.ts` pour la
  * redirection 301, `app/composables/useLocaleSwitch.ts` pour le changement de
- * langue — donc une erreur ici casse les deux à la fois : soit un 404 revient
+ * langue - donc une erreur ici casse les deux à la fois : soit un 404 revient
  * sur `/en/destinations/chine`, soit une adresse sans slug se met à recharger
  * la page entière au changement de langue.
  */

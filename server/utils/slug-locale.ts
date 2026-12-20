@@ -28,8 +28,18 @@ import type { CatalogSnapshot } from './catalog'
 /** Couples `[clé stable entre langues, slug de cette langue]`. */
 function entries(snapshot: CatalogSnapshot, kind: TranslatedKind): Array<[string, string]> {
   switch (kind) {
+    /**
+     * Le créneau `/destinations/{slug}/**` accueille deux choses : un pays, et
+     * une **zone MBA** (`afrique` / `africa`), qui vit dans le menu et pas
+     * dans la liste des destinations - voir `destinations/[slug]/ecoles`. Les
+     * clés sont préfixées pour qu'un identifiant de zone (« 1 », « 2 »…) ne
+     * puisse jamais rencontrer celui d'une fiche pays.
+     */
     case 'destination':
-      return snapshot.destinations.map((item) => [item.id, item.slug])
+      return [
+        ...snapshot.destinations.map((item): [string, string] => [`pays:${item.id}`, item.slug]),
+        ...snapshot.catalog.menu.mba.entries.map((item): [string, string] => [`zone:${item.id}`, item.slug]),
+      ]
     case 'course':
       return snapshot.courses.map((item) => [item.id, item.slug])
     /**
