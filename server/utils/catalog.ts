@@ -179,7 +179,18 @@ export const cachedSnapshot = defineCachedFunction(loadSnapshot, {
 })
 
 export async function getSnapshot(event: H3Event): Promise<CatalogSnapshot> {
-  const locale = readLocale(event)
+  return getSnapshotFor(event, readLocale(event))
+}
+
+/**
+ * Instantané d'une langue **explicite**, pas celle de la requête.
+ *
+ * Sert à `server/utils/slug-locale.ts`, qui doit comparer les deux langues
+ * pour retrouver une entité dont l'URL porte le slug de l'autre : le
+ * back-office traduit les slugs (`chine` / `china`), un lien français ouvert
+ * sous `/en/**` ne désigne donc rien dans l'instantané anglais.
+ */
+export async function getSnapshotFor(event: H3Event, locale: string): Promise<CatalogSnapshot> {
   try {
     return await cachedSnapshot(event, locale)
   }
