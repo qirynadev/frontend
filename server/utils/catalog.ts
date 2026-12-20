@@ -298,6 +298,29 @@ export const cachedSchoolFormations = defineCachedFunction(
   { ...UNIT_CACHE, group: 'formations', getKey: (_event: H3Event, locale: string, schoolId: string) => `${locale}:${schoolId}` },
 )
 
+/**
+ * Domaines d'étude bruts d'une destination - `GET /areas-of-studies/by-country/{schoolFileId}`.
+ *
+ * Mis en cache comme les autres entités à l'unité, pour deux raisons : la
+ * route `destinations/{slug}/areas` le rappelait à chaque requête, et
+ * `server/utils/slug-locale.ts` a besoin de la liste de l'AUTRE langue pour
+ * traduire `?domaine=` - sans cache, cette traduction coûterait un
+ * aller-retour vers l'API sur chaque liste d'écoles.
+ *
+ * Seuls `id` et `slug` servent à la traduction ; le décompte d'écoles, lui,
+ * reste calculé par la route, qui interroge un endpoint différent.
+ */
+export const cachedAreasByCountry = defineCachedFunction(
+  (event: H3Event, locale: string, schoolFileId: string) =>
+    requestOrNull<unknown>(
+      event,
+      locale,
+      `/areas-of-studies/by-country/${encodeURIComponent(schoolFileId)}`,
+      { include_mba: '1' },
+    ),
+  { ...UNIT_CACHE, group: 'areas', getKey: (_event: H3Event, locale: string, schoolFileId: string) => `${locale}:${schoolFileId}` },
+)
+
 /** Offre de domaine brute — `GET /areas-of-studies/offer/by-slug/{slug}`, même forme qu'une entrée de `offers[*]`. */
 export const cachedDomainOfferBySlug = defineCachedFunction(
   (event: H3Event, locale: string, slug: string) =>

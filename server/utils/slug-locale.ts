@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { toAreaOfStudySummaryList } from '~~/app/core/adapters'
 import type { TranslatedKind } from '~~/app/config/translated-slug-routes'
 import { LOCALES } from '~~/app/config/translated-slug-routes'
 import type { CatalogSnapshot } from './catalog'
@@ -81,6 +82,87 @@ export async function translatedSlug(
     if (match && match[1] !== slug) return match[1]
   }
   return null
+}
+
+/**
+ * Carte `{ fr: 'chine', en: 'china' }` de l'entité désignée par `slug` dans
+ * `locale`, pour les balises `hreflang` et le sélecteur de langue.
+ *
+ * `null` quand l'entité est inconnue : la page retombe alors sur le
+ * comportement par défaut d'`useLocaleHead`, qui reprend le slug tel quel.
+ */
+export async function slugsByLocale(
+  event: H3Event,
+  kind: TranslatedKind,
+  slug: string,
+  locale: string,
+): Promise<Record<string, string> | null> {
+  if (!isPlausibleSlug(slug)) return null
+
+  const here = entries(await getSnapshotFor(event, locale), kind).find(([, value]) => value === slug)
+  if (!here) return null
+
+  const carte: Record<string, string> = { [locale]: slug }
+  for (const other of LOCALES) {
+    if (other === locale) continue
+    const found = await lookup(event, kind, other, ([key]) => key === here[0])
+    if (found) carte[other] = found[1]
+  }
+  return carte
+}
+
+/**
+ * Slug de domaine d'étude (`?domaine=`) valide dans `locale`, quand l'URL
+ * porte celui de l'autre langue - `ingenierie` / `engineering`.
+ *
+ * Le cas arrive à chaque changement de langue depuis une liste d'écoles
+ * filtrée : sans traduction, le filtre ne correspond à rien et la liste
+ * repart sans filtre, en perdant silencieusement le domaine choisi.
+ *
+ * Les domaines ne sont pas dans l'instantané (`/all-data` ne porte pour eux
+ * que `{id, title}`, sans slug) : ils viennent de `cachedAreasByCountry`,
+ * d'où l'intérêt de son cache. Les identifiants, eux, sont communs aux deux
+ * langues - vérifié sur le catalogue réel le 2026-12-20.
+ *
+ * `null` si le slug est déjà bon, si la destination est inconnue, ou si
+ * aucune langue ne reconnaît ce domaine (`mba`, qui ne se traduit pas, tombe
+ * dans le premier cas).
+ */
+export async function translatedAreaSlug(
+  event: H3Event,
+  destinationSlug: string,
+  areaSlug: string,
+  locale: string,
+): Promise<string | null> {
+  if (!isPlausibleSlug(areaSlug) || !isPlausibleSlug(destinationSlug)) return null
+
+  const destination = (await getSnapshotFor(event, locale)).destinations
+    .find((item) => item.slug === destinationSlug)
+  if (!destination) return null
+
+  const here = await areaEntries(event, locale, destination.id)
+  if (here.some(([, value]) => value === areaSlug)) return null
+
+  for (const other of LOCALES) {
+    if (other === locale) continue
+    const foreign = (await areaEntries(event, other, destination.id)).find(([, value]) => value === areaSlug)
+    if (!foreign) continue
+    const match = here.find(([key]) => key === foreign[0])
+    if (match && match[1] !== areaSlug) return match[1]
+  }
+  return null
+}
+
+/** Couples `[id du domaine, slug dans cette langue]`, jamais levés. */
+async function areaEntries(event: H3Event, locale: string, destinationId: string): Promise<Array<[string, string]>> {
+  try {
+    return toAreaOfStudySummaryList(await cachedAreasByCountry(event, locale, destinationId))
+      .map((area): [string, string] => [area.id, area.slug])
+  }
+  catch (error) {
+    console.warn(`[qiryna:slug-locale] domaines « ${locale} » indisponibles`, error)
+    return []
+  }
 }
 
 async function lookup(
