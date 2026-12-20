@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, findTranslatedSlugRoute } from '~~/app/config/translate
 
 /**
  * Une adresse qui porte le slug de l'autre langue est redirigée (301) vers
- * celui de la langue demandée — voir `server/utils/slug-locale.ts` pour le
+ * celui de la langue demandée - voir `server/utils/slug-locale.ts` pour le
  * pourquoi, et `app/config/translated-slug-routes.ts` pour les familles
  * d'adresses concernées.
  *

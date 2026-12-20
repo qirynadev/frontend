@@ -5,7 +5,7 @@ import { findTranslatedSlugRoute } from '~/config/translated-slug-routes'
  *
  * `setLocale` navigue **côté client** : sur `/destinations/chine`, il mène à
  * `/en/destinations/chine`, adresse qui n'existe pas en anglais puisque le
- * back-office traduit le slug (`china`) — c'est le « Page not found » signalé
+ * back-office traduit le slug (`china`) - c'est le « Page not found » signalé
  * le 2026-12-20. Sur ces adresses-là, et seulement celles-là, on provoque un
  * vrai chargement de page : la requête passe alors par
  * `server/middleware/slug-locale.ts`, qui redirige vers le bon slug.
