@@ -87,7 +87,7 @@ usePageSeo(() => ({
           <!-- Prénom -->
           <label class="flex w-full items-end gap-11" for="rp-firstName">
             <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true">
-              <img :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="q-chrome-ink block">
+              <ThemeImg :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="q-chrome-ink block" />
             </span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.firstName') }}</span>
@@ -106,7 +106,7 @@ usePageSeo(() => ({
           <!-- Nom -->
           <label class="flex w-full items-end gap-11" for="rp-lastName">
             <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true">
-              <img :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="q-chrome-ink block">
+              <ThemeImg :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="q-chrome-ink block" />
             </span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.lastName') }}</span>
@@ -124,7 +124,7 @@ usePageSeo(() => ({
 
           <!-- E-mail : lecture seule, l'API ne prend pas en charge son changement ici -->
           <label class="flex w-full items-end gap-11" for="rp-email">
-            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><img :src="`${ICON}/ic-rp-email.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46"></span>
+            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><ThemeImg :src="`${ICON}/ic-rp-email.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46" /></span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.email') }}</span>
               <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-rp-card-border bg-surface-2 px-12">
@@ -142,10 +142,10 @@ usePageSeo(() => ({
 
           <!-- Date de naissance -->
           <label class="flex w-full items-end gap-11" for="rp-birthDate">
-            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><img :src="`${ICON}/ic-rp-calendar.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46"></span>
+            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><ThemeImg :src="`${ICON}/ic-rp-calendar.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46" /></span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.birthDate') }}</span>
-              <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-rp-card-border bg-white px-12">
+              <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-rp-card-border bg-surface-card px-12">
                 <input
                   id="rp-birthDate"
                   v-model="birthDate"
@@ -158,14 +158,14 @@ usePageSeo(() => ({
 
           <!-- Pays : identifiant réel (lc_country_id), choisi par recherche -->
           <label class="flex w-full items-end gap-11" for="rp-country">
-            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><img :src="`${ICON}/ic-rp-pin.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46"></span>
+            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><ThemeImg :src="`${ICON}/ic-rp-pin.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46" /></span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.country') }}</span>
               <button
                 id="rp-country"
                 type="button"
                 aria-haspopup="dialog"
-                class="mt-4 box-border flex h-46 w-full cursor-pointer items-center gap-8 overflow-hidden rounded-[12px] border border-rp-card-border bg-white px-12 text-left"
+                class="mt-4 box-border flex h-46 w-full cursor-pointer items-center gap-8 overflow-hidden rounded-[12px] border border-rp-card-border bg-surface-card px-12 text-left"
                 @click="selecteurPaysOuvert = true"
               >
                 <span v-if="paysChoisi" class="shrink-0 text-xl leading-none" aria-hidden="true">{{ drapeauEmoji(paysChoisi.code) }}</span>
@@ -179,7 +179,7 @@ usePageSeo(() => ({
 
           <!-- Téléphone -->
           <label class="flex w-full items-end gap-11" for="rp-phone">
-            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><img :src="`${ICON}/ic-rp-phone.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46"></span>
+            <span class="flex size-46 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rp-tile-bg" aria-hidden="true"><ThemeImg :src="`${ICON}/ic-rp-phone.svg`" alt="" width="46" height="46" class="q-chrome-ink block size-46" /></span>
             <span class="flex min-w-0 flex-1 flex-col items-start">
               <span class="text-md leading-[16.5px] font-medium text-rp-label">{{ $t('settingsPersonal.phone') }}</span>
               <span class="mt-4 box-border flex h-46 w-full items-center gap-8 overflow-hidden rounded-[12px] border border-rp-card-border bg-surface-card px-12">
@@ -244,7 +244,7 @@ usePageSeo(() => ({
         @click="suppressionOuverte = true"
       >
         <span class="mr-16 flex size-48 shrink-0 items-center justify-center rounded-[12px] bg-rp-delete-bg" aria-hidden="true">
-          <img :src="`${ICON}/ic-rp-trash.svg`" alt="" width="24" height="24" class="block size-24">
+          <ThemeImg :src="`${ICON}/ic-rp-trash.svg`" alt="" width="24" height="24" class="block size-24" />
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-lg leading-20 font-semibold text-rp-input">
@@ -254,7 +254,7 @@ usePageSeo(() => ({
             {{ $t('settingsPersonal.deleteDesc') }}
           </span>
         </span>
-        <img :src="`${ICON}/ic-rp-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0">
+        <ThemeImg :src="`${ICON}/ic-rp-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" />
       </button>
     </div>
   </div>

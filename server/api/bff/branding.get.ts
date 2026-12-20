@@ -18,5 +18,6 @@ export default defineEventHandler(async (event): Promise<Branding> => {
     logoLight: catalog.settings.logoLight,
     logoDark: catalog.settings.logoDark,
     favicon: catalog.settings.favicon,
+    images: catalog.settings.themeImages,
   }
 })

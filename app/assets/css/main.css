@@ -264,6 +264,7 @@
   --color-tint-yellow: #fffbeb;
   /* Carte « Continuez votre parcours » (accueil) */
   --color-progress-bg: #fef4f5;
+  --color-progress-track: #fce3e6;
   --color-progress-value: #ef2344;
   --color-progress-text: #353f6b;
   --color-progress-btn: #ff1f3f;
@@ -842,7 +843,7 @@
     --color-link-cgu: #734dfd;
     --color-success: #55e998;
     --color-success-bg: #1a2d1b;
-    --color-success-soft: #b6d7be;
+    --color-success-soft: #16351f;
     --color-warning: #fe9240;
     --color-warning-bg: #392910;
     --color-danger: #f14161;
@@ -862,6 +863,7 @@
     --color-tint-green: #122b19;
     --color-tint-yellow: #312a0e;
     --color-progress-bg: #290f12;
+    --color-progress-track: #4a1a20;
     --color-progress-value: #f24e68;
     --color-progress-text: #a3abd1;
     --color-progress-btn: #ff4d66;
@@ -972,7 +974,7 @@
     --color-mpo-pink: #fd3096;
     --color-mpo-dot: #fd2e94;
     --color-mpo-btn: #ff2e74;
-    --color-mpo-support: #bb0148;
+    --color-mpo-support: #ff6fa6;
     --color-mpo-bar-bg: #0f0f33;
     --color-mpo-line: #b6b0de;
     --color-mpo-card-border: #2a2a2a;
@@ -1106,7 +1108,7 @@
     --color-ls-engage-desc: #b5b5b7;
     --color-dom-banner-bg: #171424;
     --color-dom-stat-uni-bg: #1b1237;
-    --color-dom-stat-globe-bg: #b6d7be;
+    --color-dom-stat-globe-bg: #16351f;
     --color-dom-stat-podium-bg: #352713;
     --color-dom-stat-nobel-bg: #321217;
     --color-dom-card-mgmt-bg: #2c1214;
@@ -1230,7 +1232,7 @@
   --color-link-cgu: #734dfd;
   --color-success: #55e998;
   --color-success-bg: #1a2d1b;
-  --color-success-soft: #b6d7be;
+  --color-success-soft: #16351f;
   --color-warning: #fe9240;
   --color-warning-bg: #392910;
   --color-danger: #f14161;
@@ -1250,6 +1252,7 @@
   --color-tint-green: #122b19;
   --color-tint-yellow: #312a0e;
   --color-progress-bg: #290f12;
+  --color-progress-track: #4a1a20;
   --color-progress-value: #f24e68;
   --color-progress-text: #a3abd1;
   --color-progress-btn: #ff4d66;
@@ -1360,7 +1363,7 @@
   --color-mpo-pink: #fd3096;
   --color-mpo-dot: #fd2e94;
   --color-mpo-btn: #ff2e74;
-  --color-mpo-support: #bb0148;
+  --color-mpo-support: #ff6fa6;
   --color-mpo-bar-bg: #0f0f33;
   --color-mpo-line: #b6b0de;
   --color-mpo-card-border: #2a2a2a;
@@ -1494,7 +1497,7 @@
   --color-ls-engage-desc: #b5b5b7;
   --color-dom-banner-bg: #171424;
   --color-dom-stat-uni-bg: #1b1237;
-  --color-dom-stat-globe-bg: #b6d7be;
+  --color-dom-stat-globe-bg: #16351f;
   --color-dom-stat-podium-bg: #352713;
   --color-dom-stat-nobel-bg: #321217;
   --color-dom-card-mgmt-bg: #2c1214;
@@ -1583,27 +1586,30 @@
   }
 }
 
-/* Pictos chrome en <img> (trait noir cuit) : blanc en sombre. */
-.q-logo-light, .q-theme-light { display: block; }
+/* Image claire ou sombre (`ThemeImg`, `AppLogo`) : on ne fait que masquer
+   celle qui ne sert pas. `revert-layer` rend à l'autre l'affichage de ses
+   propres classes au lieu de lui imposer `block`.
+   `q-chrome-ink` : picto au trait noir cuit, blanchi en sombre ; pas une
+   version sombre, qui a déjà ses couleurs. */
 .q-logo-dark, .q-theme-dark { display: none; }
 
 @media (prefers-color-scheme: dark) and (max-width: 767px) {
-  :root:not([data-theme='light']) img.q-chrome-ink {
+  :root:not([data-theme='light']) img.q-chrome-ink:not(.q-theme-dark) {
     filter: brightness(0) invert(1);
   }
   :root:not([data-theme='light']) .q-logo-light,
   :root:not([data-theme='light']) .q-theme-light { display: none; }
   :root:not([data-theme='light']) .q-logo-dark,
-  :root:not([data-theme='light']) .q-theme-dark { display: block; }
+  :root:not([data-theme='light']) .q-theme-dark { display: revert-layer; }
 }
 @media (prefers-color-scheme: light) and (max-width: 767px) {
-  :root[data-theme='dark'] img.q-chrome-ink {
+  :root[data-theme='dark'] img.q-chrome-ink:not(.q-theme-dark) {
     filter: brightness(0) invert(1);
   }
   :root[data-theme='dark'] .q-logo-light,
   :root[data-theme='dark'] .q-theme-light { display: none; }
   :root[data-theme='dark'] .q-logo-dark,
-  :root[data-theme='dark'] .q-theme-dark { display: block; }
+  :root[data-theme='dark'] .q-theme-dark { display: revert-layer; }
 }
 
 @keyframes ed-form-modal-in {

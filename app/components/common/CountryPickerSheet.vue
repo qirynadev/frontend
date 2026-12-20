@@ -74,7 +74,7 @@ function validerPremier() {
     <DialogPortal>
       <DialogOverlay class="fixed inset-0 z-100 bg-navy/40" />
       <DialogContent
-        class="fixed inset-x-0 bottom-0 z-100 mx-auto flex h-[80dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-3xl bg-white shadow-drawer"
+        class="fixed inset-x-0 bottom-0 z-100 mx-auto flex h-[80dvh] w-full max-w-[480px] flex-col overflow-hidden rounded-t-3xl bg-surface-card shadow-drawer"
         @open-auto-focus="surOuverture"
       >
         <div class="flex shrink-0 items-center justify-between gap-12 px-gutter pt-20 pb-12">
@@ -87,7 +87,7 @@ function validerPremier() {
         </div>
 
         <div class="shrink-0 px-gutter pb-12">
-          <label class="box-border flex h-46 w-full items-center gap-8 rounded-[12px] border border-border-slate bg-white px-12">
+          <label class="box-border flex h-46 w-full items-center gap-8 rounded-[12px] border border-border-slate bg-surface-card px-12">
             <QIcon name="search" :size="18" class="shrink-0 text-muted-2" />
             <input
               ref="champRecherche"

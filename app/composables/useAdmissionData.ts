@@ -26,12 +26,12 @@ function toDocumentStatus(uploaded: boolean, locked: boolean, orderStatus: Order
 function toAdmissionDocuments(state: AdmissionDocumentsState, orderStatus: OrderStatus): AdmissionDocument[] {
   const { locked } = state
   return [
-    { id: 'passport', titleKey: 'admission.docPassport', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-passport.png', formField: 'id_document', status: toDocumentStatus(state.idDocumentUrl !== null, locked, orderStatus), downloadUrl: state.idDocumentUrl },
-    { id: 'diploma', titleKey: 'admission.docDiploma', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-diploma.png', formField: 'diploma', status: toDocumentStatus(state.diplomaUrl !== null, locked, orderStatus), downloadUrl: state.diplomaUrl },
-    { id: 'grades', titleKey: 'admission.docGrades', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-grades.png', formField: 'transcripts', status: toDocumentStatus(state.transcriptsUrl !== null, locked, orderStatus), downloadUrl: state.transcriptsUrl },
-    { id: 'language', titleKey: 'admission.docLanguage', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-language.png', formField: 'language_certificate', status: toDocumentStatus(state.languageCertificateUrl !== null, locked, orderStatus), downloadUrl: state.languageCertificateUrl },
-    { id: 'letter', titleKey: 'admission.docLetter', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-letter.png', formField: 'cover_letter', status: toDocumentStatus(state.coverLetterUrl !== null, locked, orderStatus), downloadUrl: state.coverLetterUrl },
-    { id: 'recommendation', titleKey: 'admission.docRecommendation', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-recommendation.png', formField: 'recommendation', status: toDocumentStatus(state.recommendationUrl !== null, locked, orderStatus), downloadUrl: state.recommendationUrl },
+    { id: 'passport', titleKey: 'admission.docPassport', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-passport.svg', formField: 'id_document', status: toDocumentStatus(state.idDocumentUrl !== null, locked, orderStatus), downloadUrl: state.idDocumentUrl },
+    { id: 'diploma', titleKey: 'admission.docDiploma', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-diploma.svg', formField: 'diploma', status: toDocumentStatus(state.diplomaUrl !== null, locked, orderStatus), downloadUrl: state.diplomaUrl },
+    { id: 'grades', titleKey: 'admission.docGrades', required: true, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-grades.svg', formField: 'transcripts', status: toDocumentStatus(state.transcriptsUrl !== null, locked, orderStatus), downloadUrl: state.transcriptsUrl },
+    { id: 'language', titleKey: 'admission.docLanguage', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-language.svg', formField: 'language_certificate', status: toDocumentStatus(state.languageCertificateUrl !== null, locked, orderStatus), downloadUrl: state.languageCertificateUrl },
+    { id: 'letter', titleKey: 'admission.docLetter', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-letter.svg', formField: 'cover_letter', status: toDocumentStatus(state.coverLetterUrl !== null, locked, orderStatus), downloadUrl: state.coverLetterUrl },
+    { id: 'recommendation', titleKey: 'admission.docRecommendation', required: false, fileType: 'pdf', icon: '/img/icons/ic-mpa-doc-recommendation.svg', formField: 'recommendation', status: toDocumentStatus(state.recommendationUrl !== null, locked, orderStatus), downloadUrl: state.recommendationUrl },
   ]
 }
 

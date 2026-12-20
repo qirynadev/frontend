@@ -111,7 +111,7 @@ usePageSeo(() => ({
 
       <aside class="rl-banner mt-20 flex min-h-86 w-full items-center gap-11 rounded-xl bg-surface-2 px-9 py-4 box-border">
         <span class="rl-banner-illus h-78 w-90 shrink-0 overflow-hidden">
-          <img src="/img/rl-banner-globe.webp" alt="" width="90" height="78" class="block h-78 w-90 object-cover object-center">
+          <ThemeImg src="/img/rl-banner-globe.webp" alt="" width="90" height="78" class="block h-78 w-90 object-cover object-center" />
         </span>
         <div class="rl-banner-copy min-w-0 flex-1">
           <p class="rl-banner-title m-0 text-base leading-20 font-bold text-text">{{ $t('settingsLanguage.bannerTitle') }}</p>

@@ -225,8 +225,7 @@ usePageSeo(() => ({
           </p>
         </div>
         <div class="msg-hero-illus pointer-events-none absolute top-0 right-0 h-150 w-190 overflow-hidden" aria-hidden="true">
-          <img src="/img/msg-hero.webp" alt="" width="211" height="167" class="q-theme-light block h-150 w-full max-w-full object-cover object-top">
-          <img src="/img/msg-hero-dark.webp" alt="" width="211" height="167" class="q-theme-dark h-150 w-full max-w-full object-cover object-top">
+          <ThemeImg src="/img/msg-hero.webp" alt="" width="211" height="167" class="block h-150 w-full max-w-full object-cover object-top" />
         </div>
       </section>
 
@@ -243,7 +242,7 @@ usePageSeo(() => ({
           @click="activeTab = 'messages'"
         >
           <span class="msg-tab-inner relative inline-flex items-center justify-center gap-5">
-            <img src="/img/icons/ic-msg-tab-chat.svg" alt="" width="14" height="13" class="block size-14 shrink-0 object-contain">
+            <ThemeImg src="/img/icons/ic-msg-tab-chat.svg" alt="" width="14" height="13" class="block size-14 shrink-0 object-contain" />
             <span>{{ $t('messages.tabMessages') }}</span>
             <span
               v-if="unreadTotal"
@@ -262,7 +261,7 @@ usePageSeo(() => ({
           @click="activeTab = 'notification'"
         >
           <span class="msg-tab-inner relative inline-flex items-center justify-center gap-5">
-            <img src="/img/icons/ic-msg-tab-bell.svg" alt="" width="16" height="16" class="block size-16 shrink-0 object-contain">
+            <ThemeImg src="/img/icons/ic-msg-tab-bell.svg" alt="" width="16" height="16" class="block size-16 shrink-0 object-contain" />
             <span>{{ $t('messages.tabNotifications') }}</span>
             <span
               v-if="notificationsBadge"
@@ -320,7 +319,7 @@ usePageSeo(() => ({
                       class="msg-online absolute right-0 bottom-0 flex size-14 items-center justify-center rounded-full border-2 border-white bg-msg-online box-border"
                       aria-hidden="true"
                     >
-                      <img src="/img/icons/ic-msg-online.svg" alt="" width="6" height="6" class="block size-6">
+                      <ThemeImg src="/img/icons/ic-msg-online.svg" alt="" width="6" height="6" class="block size-6" />
                     </span>
                   </div>
 
@@ -432,7 +431,7 @@ usePageSeo(() => ({
             <p class="msg-secure-desc m-0 mt-4 text-sm leading-16 font-normal text-text">{{ $t('messages.secureDesc') }}</p>
           </div>
         </div>
-        <img src="/img/msg-secure-lock.webp" alt="" width="116" height="78" class="msg-secure-illus block h-78 w-116 shrink-0 object-contain">
+        <ThemeImg src="/img/msg-secure-lock.webp" alt="" width="116" height="78" class="msg-secure-illus block h-78 w-116 shrink-0 object-contain" />
       </aside>
     </div>
   </div>

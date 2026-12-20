@@ -201,7 +201,8 @@ usePageSeo(() => ({
           @click="setDomain(area.slug)"
         >
           <span class="flex shrink-0 items-center justify-center overflow-clip">
-            <NuxtImg
+            <ThemeImg
+              optimize
               v-if="area.icon"
               :src="area.icon"
               alt=""

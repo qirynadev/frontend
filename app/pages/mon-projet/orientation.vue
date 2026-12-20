@@ -166,7 +166,7 @@ usePageSeo(() => ({
                     m.status === 'upcoming' ? 'border-mpo-card-border bg-surface-card' : '',
                   ]"
                 >
-                  <img v-if="m.status === 'done'" src="/img/icons/ic-mpo-check.svg" alt="" width="16" height="16" class="block size-16">
+                  <ThemeImg v-if="m.status === 'done'" src="/img/icons/ic-mpo-check.svg" alt="" width="16" height="16" class="block size-16" />
                 </span>
                 <span class="mpo-milestone-label text-sm leading-[12.5px] font-normal text-center text-text">
                   {{ $t(m.titleKey) }}
@@ -179,7 +179,7 @@ usePageSeo(() => ({
           <section v-if="orientation.evaluation.hasReport" class="mpo-profile-card mt-20 w-full rounded-xl border border-mpo-profile-border bg-mpo-profile-bg p-17 shadow-2xs box-border">
             <div class="mpo-profile-top flex items-center gap-10">
               <div class="mpo-profile-illus h-102 w-109 shrink-0 overflow-hidden">
-                <img src="/img/mpo-profile-ready.png" alt="" width="109" height="102" class="block h-102 w-109 object-cover">
+                <ThemeImg src="/img/mpo-profile-ready.png" alt="" width="109" height="102" class="block h-102 w-109 object-cover" />
               </div>
               <div class="mpo-profile-copy min-w-0 flex-1">
                 <h2 class="m-0 text-xl leading-[18.75px] font-bold text-mpo-heading">{{ $t('projectOrientation.profileTitle') }}</h2>
@@ -188,7 +188,7 @@ usePageSeo(() => ({
             </div>
             <div class="mpo-profile-actions mt-12 flex gap-12">
               <span class="mpo-profile-badge flex min-w-0 flex-1 items-center gap-6 rounded-lg border border-mpo-profile-border bg-surface-card px-11 py-7 shadow-2xs">
-                <img src="/img/icons/ic-mpo-report.svg" alt="" width="16" height="16" class="block size-16 shrink-0">
+                <ThemeImg src="/img/icons/ic-mpo-report.svg" alt="" width="16" height="16" class="block size-16 shrink-0" />
                 <span class="text-sm leading-15 font-semibold text-mpo-heading">{{ $t('projectOrientation.reportAvailable') }}</span>
               </span>
               <button
@@ -205,7 +205,7 @@ usePageSeo(() => ({
           <section v-if="orientation.evaluation.testUrl" class="mpo-test-card mt-20 w-full rounded-xl border border-mpo-test-border bg-mpo-test-bg px-11 py-17 shadow-2xs box-border">
             <div class="mpo-test-top flex items-start gap-12">
               <div class="mpo-test-illus mpo-test-illus--clipboard size-85 shrink-0 overflow-hidden">
-                <img src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover">
+                <ThemeImg src="/img/mpo-test-clipboard.png" alt="" width="85" height="85" class="block size-85 object-cover" />
               </div>
               <div class="mpo-test-copy flex min-w-0 flex-1 flex-col gap-15 pt-4">
                 <h2 class="m-0 text-xl leading-[18.75px] font-bold text-mpo-heading">{{ $t('projectOrientation.testTitle') }}</h2>
@@ -216,7 +216,7 @@ usePageSeo(() => ({
                   rel="noopener"
                   class="mpo-test-btn inline-flex w-fit max-w-full items-center gap-6 rounded-[5px] border border-mpo-test-btn bg-surface-card px-13 py-9 text-md leading-[16.5px] font-medium text-mpo-test-btn no-underline"
                 >
-                  <img src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0">
+                  <ThemeImg src="/img/icons/ic-mpo-external.svg" alt="" width="14" height="14" class="block size-14 shrink-0" />
                   <span>{{ $t('projectOrientation.retakeTest') }}</span>
                 </a>
               </div>
@@ -226,13 +226,13 @@ usePageSeo(() => ({
           <!-- À savoir -->
           <section class="mpo-info mt-20 w-full rounded-xl border border-mpo-card-border bg-mpo-info-bg p-21 shadow-2xs box-border">
             <div class="mpo-info-head flex items-center gap-8">
-              <img src="/img/icons/ic-mpo-info.svg" alt="" width="17" height="17" class="block size-17 shrink-0">
+              <ThemeImg src="/img/icons/ic-mpo-info.svg" alt="" width="17" height="17" class="block size-17 shrink-0" />
               <h2 class="m-0 text-2xl leading-[22.5px] font-medium text-mpo-info-title">{{ $t('projectOrientation.infoTitle') }}</h2>
             </div>
             <ul class="mpo-info-list m-0 mt-16 flex list-none flex-col gap-14 p-0">
               <li v-for="key in infoKeys" :key="key" class="flex items-start gap-12">
                 <span class="mpo-info-check mt-2 flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-mpo-check-border">
-                  <img src="/img/icons/ic-mpo-list-check.svg" alt="" width="10" height="10" class="block size-10">
+                  <ThemeImg src="/img/icons/ic-mpo-list-check.svg" alt="" width="10" height="10" class="block size-10" />
                 </span>
                 <span class="text-exact-12-5 leading-[17.188px] font-normal text-mpo-info-text">{{ $t(key) }}</span>
               </li>
@@ -243,7 +243,7 @@ usePageSeo(() => ({
           <section class="mpo-support mt-20 flex w-full items-center justify-between gap-8 rounded-xl bg-mpo-support-bg px-9 py-13 box-border">
             <div class="mpo-support-main flex min-w-0 flex-1 items-center gap-10">
               <div class="mpo-support-illus h-56 w-60 shrink-0 overflow-hidden">
-                <img src="/img/mpo-advisor.png" alt="" width="60" height="56" class="block h-56 w-60 object-cover">
+                <ThemeImg src="/img/mpo-advisor.png" alt="" width="60" height="56" class="block h-56 w-60 object-cover" />
               </div>
               <div class="mpo-support-copy">
                 <h3 class="m-0 text-sm leading-20 font-bold text-text">{{ $t('projectOrientation.helpTitle') }}</h3>

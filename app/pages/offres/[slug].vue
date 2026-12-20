@@ -117,7 +117,7 @@ useContractSeo(() => offer.value?.seo, t('offer.fallbackTitle'))
               :aria-selected="level === option.key"
               :class="[
                 'min-w-0 flex-1 cursor-pointer rounded-lg border-0 px-8 py-8 text-lg leading-18 whitespace-nowrap',
-                level === option.key ? 'bg-white font-semibold text-text shadow-soft' : 'bg-transparent font-medium text-muted',
+                level === option.key ? 'bg-surface-card font-semibold text-text shadow-soft' : 'bg-transparent font-medium text-muted',
               ]"
               @click="chooseLevel(option.key)"
             >

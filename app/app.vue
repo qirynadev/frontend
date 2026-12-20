@@ -34,6 +34,20 @@ useHead(() => ({
 }))
 
 /**
+ * Même attribut, posé avant la première peinture. Les pages mises en cache
+ * (`routeRules.swr` : destinations, orientation, logement, langues) sont
+ * rendues sans les cookies du visiteur : sans ce script, un choix explicite
+ * n'y prendrait effet qu'après l'hydratation, avec un flash.
+ */
+useHead({
+  script: [{
+    key: 'theme-init',
+    innerHTML: `try{var t=(document.cookie.match(/(?:^|; )qiryna_theme=([^;]+)/)||[])[1],h=document.documentElement;t==='sombre'?h.setAttribute('data-theme','dark'):t==='clair'?h.setAttribute('data-theme','light'):h.removeAttribute('data-theme')}catch(e){}`,
+    tagPriority: 'critical',
+  }],
+})
+
+/**
  * Logo clair et favicon administrés (directives-backend §25), résolus avant
  * le rendu : `AppLogo` relit la même clé, le serveur et le navigateur
  * affichent donc le même logo. Sans favicon administré, les trois icônes

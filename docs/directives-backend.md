@@ -1538,6 +1538,18 @@ faux texte et s'affichent maintenant sur leur page ; Droit et MBA sont
 propres. Les formules d'orientation (Profilage → Formules) gardent leurs
 accroches de maquette.
 
+## 35. ✅ Codé (back-office, `staging`) : images et pictos par thème
+
+Écran **CMS > Images du site** : version claire et version sombre des images livrées avec le site, et version sombre des images de contenu (bannière de l'accueil, icônes de domaines, d'offres et de formules).
+
+`/all-data`, `settings.site.theme_images` (objet vide si rien n'est téléversé) :
+
+```json
+{ "/img/hero-inscription.webp": { "light": null, "dark": "https://…/storage/photos/site_images/…webp" } }
+```
+
+La clé est l'adresse que le site emploie d'ordinaire : `/img/…`, ou l'URL du back-office pour une image de contenu. Renommer un fichier de `public/img` listé dans `config/site_images.php` (back-office) demande de changer les deux. Lu par `toSiteSettings` puis `resolveThemeImage` (`app/utils/theme-image.ts`).
+
 ## Pour mémoire — pas des écarts, aucune action requise
 
 - **Prix professeur « à partir de »** (`docs/mon-projet-professeur-mocks.md`) :

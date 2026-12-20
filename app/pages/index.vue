@@ -136,7 +136,8 @@ usePageSeo(() => ({
 
       <!-- Bandeau éditorial ← `home-banner.png` maquette (aspect 1819/865) -->
       <div class="w-full pt-16 mb-24">
-        <NuxtImg
+        <ThemeImg
+          optimize
           :src="bannerSrc"
           alt=""
           width="720"
@@ -164,7 +165,7 @@ usePageSeo(() => ({
             <!-- Anneau : tracé SVG dynamique, conforme au taux affiché -->
             <div class="relative size-56 shrink-0">
               <svg class="absolute inset-0 -rotate-90" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
-                <circle cx="28" cy="28" r="25.5" fill="none" stroke="#FCE3E6" stroke-width="5" />
+                <circle cx="28" cy="28" r="25.5" fill="none" class="stroke-progress-track" stroke-width="5" />
                 <circle
                   cx="28"
                   cy="28"
@@ -197,7 +198,8 @@ usePageSeo(() => ({
             </div>
           </div>
 
-          <NuxtImg
+          <ThemeImg
+            optimize
             src="/img/home-progress-mountain.webp"
             alt=""
             width="231"

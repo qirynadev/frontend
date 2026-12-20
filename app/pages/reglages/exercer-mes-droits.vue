@@ -171,7 +171,7 @@ usePageSeo(() => ({
             @click="row.action === 'cookies' ? resetCookieConsent() : undefined"
           >
             <span :class="['mr-16 flex size-48 shrink-0 items-center justify-center overflow-hidden rounded-[12px]', row.tileClass]">
-              <img :src="`${ICON}/${row.icon}.svg`" alt="" width="24" height="24" class="block size-24">
+              <ThemeImg :src="`${ICON}/${row.icon}.svg`" alt="" width="24" height="24" class="block size-24" />
             </span>
             <span class="flex min-w-0 flex-1 flex-col pr-8">
               <span :class="['text-lg leading-[22.5px] font-medium', row.danger ? 'text-rml-danger' : 'text-rml-row-title']">
@@ -179,7 +179,7 @@ usePageSeo(() => ({
               </span>
               <span class="mt-2 text-lg leading-[16.25px] font-normal text-rml-desc">{{ $t(row.descKey) }}</span>
             </span>
-            <img :src="`${ICON}/${row.chevron}.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+            <ThemeImg :src="`${ICON}/${row.chevron}.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
           </component>
         </div>
       </section>
@@ -199,13 +199,13 @@ usePageSeo(() => ({
             ]"
           >
             <span :class="['mr-16 flex size-48 shrink-0 items-center justify-center overflow-hidden rounded-[12px]', row.tileClass]">
-              <img :src="`${ICON}/${row.icon}.svg`" alt="" width="24" height="24" class="block size-24">
+              <ThemeImg :src="`${ICON}/${row.icon}.svg`" alt="" width="24" height="24" class="block size-24" />
             </span>
             <span class="flex min-w-0 flex-1 flex-col pr-8">
               <span class="text-lg leading-[22.5px] font-medium text-rml-row-title">{{ $t(row.titleKey) }}</span>
               <span class="mt-2 text-base leading-[16.25px] font-normal text-text">{{ $t(row.descKey) }}</span>
             </span>
-            <img :src="`${ICON}/${row.chevron}.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+            <ThemeImg :src="`${ICON}/${row.chevron}.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
           </NuxtLink>
         </div>
       </section>
@@ -222,13 +222,13 @@ usePageSeo(() => ({
           class="flex w-full items-center rounded-[10px] border border-rml-row-border bg-surface-card p-16 text-inherit no-underline box-border"
         >
           <span class="mr-16 flex size-48 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-rml-cnil-tile">
-            <img :src="`${ICON}/ic-rrd-cnil.svg`" alt="" width="24" height="24" class="block size-24">
+            <ThemeImg :src="`${ICON}/ic-rrd-cnil.svg`" alt="" width="24" height="24" class="block size-24" />
           </span>
           <span class="flex min-w-0 flex-1 flex-col pr-8">
             <span class="text-2xl leading-[22.5px] font-bold text-rml-heading">{{ $t('settingsRights.cnilTitle') }}</span>
             <span class="mt-2 text-lg leading-[16.25px] font-normal text-rml-desc">{{ $t('settingsRights.cnilDesc') }}</span>
           </span>
-          <img :src="`${ICON}/ic-rrd-external.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+          <ThemeImg :src="`${ICON}/ic-rrd-external.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
         </a>
       </section>
     </div>

@@ -13,7 +13,8 @@ defineProps<{ article: Article }>()
 
 <template>
   <article class="flex w-322 shrink-0 items-center gap-16 rounded-xl border border-border bg-surface-card p-6 shadow-card">
-    <NuxtImg
+    <ThemeImg
+      optimize
       :src="article.image ?? '/img/home-article-thumb.webp'"
       alt=""
       width="96"

@@ -94,7 +94,7 @@ usePageSeo(() => ({
               :aria-selected="activeTab === 'apercu'"
               @click="setTab('apercu')"
             >
-              <img class="mpa-tab-icon q-chrome-ink block size-16 shrink-0 object-contain" src="/img/icons/ic-mpa-tab-apercu.svg" alt="" width="15" height="14">
+              <ThemeImg class="mpa-tab-icon q-chrome-ink block size-16 shrink-0 object-contain" src="/img/icons/ic-mpa-tab-apercu.svg" alt="" width="15" height="14" />
               <span>{{ $t('admission.tabApercu') }}</span>
             </button>
 
@@ -110,7 +110,7 @@ usePageSeo(() => ({
               :aria-selected="activeTab === 'document'"
               @click="setTab('document')"
             >
-              <img class="mpa-tab-icon q-chrome-ink block size-16 shrink-0 object-contain" src="/img/icons/ic-mpa-tab-document.svg" alt="" width="13" height="17">
+              <ThemeImg class="mpa-tab-icon q-chrome-ink block size-16 shrink-0 object-contain" src="/img/icons/ic-mpa-tab-document.svg" alt="" width="13" height="17" />
               <span>{{ $t('admission.tabDocument') }}</span>
             </button>
           </div>
@@ -133,7 +133,7 @@ usePageSeo(() => ({
           <section class="mpa-help flex w-full items-center justify-between gap-8 rounded-xl bg-surface-2 p-9 box-border">
             <div class="mpa-help-main flex min-w-0 flex-1 items-start gap-11">
               <span class="mpa-help-icon flex size-44 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-soft">
-                <img src="/img/icons/ic-mpa-headset.svg" alt="" width="24" height="24" class="block size-24">
+                <ThemeImg src="/img/icons/ic-mpa-headset.svg" alt="" width="24" height="24" class="block size-24" />
               </span>
               <div class="mpa-help-copy">
                 <h3 class="m-0 text-base leading-20 font-bold text-text">{{ $t('admission.helpTitle') }}</h3>

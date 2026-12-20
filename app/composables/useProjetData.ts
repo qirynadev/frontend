@@ -31,14 +31,14 @@ interface AccompagnementTypeConfig {
 const TYPE_CONFIG: Record<string, AccompagnementTypeConfig> = {
   areaofstudy: {
     titleKey: 'myProject.accompaniementAdmissionTitle',
-    icon: '/img/icons/ic-mp-admission.png',
+    icon: '/img/icons/ic-mp-admission.svg',
     badgeTone: 'purple',
     progressColor: '#4615fd',
     to: '/mon-projet/admission',
   },
   costofliving: {
     titleKey: 'myProject.accompaniementLogementTitle',
-    icon: '/img/icons/ic-mp-logement.png',
+    icon: '/img/icons/ic-mp-logement.svg',
     badgeTone: 'green',
     progressColor: '#19b64c',
     to: '/mon-projet/logement',
@@ -52,7 +52,7 @@ const TYPE_CONFIG: Record<string, AccompagnementTypeConfig> = {
   },
   profilage: {
     titleKey: 'myProject.accompaniementOrientationTitle',
-    icon: '/img/icons/ic-mp-orientation.png',
+    icon: '/img/icons/ic-mp-orientation.svg',
     badgeTone: 'orange',
     progressColor: '#f97316',
     to: '/mon-projet/orientation',

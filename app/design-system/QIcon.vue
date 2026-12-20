@@ -9,7 +9,8 @@ import { icons, type IconDefinition, type IconName } from './icons'
  *    `maquette/pwa/assets/icons` (206 SVG, 175 Ko au total). Elles portent
  *    leurs propres couleurs : c'est ce qui garantit la fidélité au pixel.
  *    Elles sont rendues en `<img>`, donc mises en cache par le navigateur et
- *    absentes du bundle JavaScript.
+ *    absentes du bundle JavaScript. `ThemeImg` leur donne leur version sombre
+ *    (`npm run icons:dark`).
  *
  * 2. **Le registre interne** — pour les états que la maquette ne dessine
  *    nulle part (recherche, vide, erreur). Rendues en SVG inline, elles
@@ -100,7 +101,7 @@ const isFilled = computed(() => icon.value?.style === 'fill')
     class="block shrink-0 text-text"
   ><use :href="`#icon-${name}`" /></svg>
 
-  <img
+  <ThemeImg
     v-else-if="isAsset"
     :src="assetSrc"
     :alt="label ?? ''"
@@ -109,7 +110,7 @@ const isFilled = computed(() => icon.value?.style === 'fill')
     :aria-hidden="label ? undefined : 'true'"
     :class="['block shrink-0', isChromeInk ? 'q-chrome-ink' : '']"
     :style="{ width: `${size}px`, height: `${height ?? size}px` }"
-  >
+  />
 
   <svg
     v-else-if="icon"
