@@ -186,25 +186,25 @@ useContractSeo(() => offer.value?.seo, t('offer.fallbackTitle'))
                   v-if="entry.visual.isTop || entry.tier.highlighted"
                   class="flex size-36 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tier-3-bg"
                 >
-                  <img
+                  <ThemeImg
                     v-if="entry.tier.icon"
                     :src="entry.tier.icon"
                     alt=""
                     width="44"
                     height="44"
                     class="size-44 object-contain"
-                  >
+                  />
                   <QIcon v-else :name="entry.visual.icon" :size="44" />
                 </span>
                 <template v-else>
-                  <img
+                  <ThemeImg
                     v-if="entry.tier.icon"
                     :src="entry.tier.icon"
                     alt=""
                     width="36"
                     height="36"
                     class="size-36 object-contain"
-                  >
+                  />
                   <QIcon v-else :name="entry.visual.icon" :size="36" />
                 </template>
                 <h2 :class="['m-0 text-4xl leading-28 font-semibold whitespace-nowrap max-2xs:text-3xl', entry.visual.name]">

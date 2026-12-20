@@ -102,13 +102,13 @@ usePageSeo(() => ({
       <template v-if="confirmed">
         <div class="flex flex-col items-center">
           <div class="h-123 w-276 shrink-0 overflow-hidden">
-            <img
+            <ThemeImg
               src="/img/hero-paiement.webp"
               alt=""
               width="276"
               height="123"
               class="pointer-events-none size-full object-cover"
-            >
+            />
           </div>
 
           <h1

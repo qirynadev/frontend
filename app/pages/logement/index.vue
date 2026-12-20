@@ -87,8 +87,9 @@ usePageSeo(() => ({
           class="relative flex min-h-217 max-xs:min-h-0 w-full flex-col items-start gap-22 rounded-xl border border-border bg-surface-card px-7 pt-7 pb-10 text-left text-text no-underline shadow-card box-border"
         >
           <div class="relative h-112 w-full shrink-0">
-            <NuxtImg
+            <ThemeImg
               v-if="destination.photo"
+              optimize
               :src="destination.photo"
               :alt="destination.country.name"
               width="206"

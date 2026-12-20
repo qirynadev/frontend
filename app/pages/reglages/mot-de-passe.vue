@@ -151,7 +151,7 @@ function toggleShown(id: string) {
               :aria-label="$t('settingsPassword.togglePassword')"
               @click="shown[field.id] = !shown[field.id]"
             >
-              <img src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 object-contain opacity-70">
+              <ThemeImg src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 object-contain opacity-70" />
             </button>
           </span>
         </label>
@@ -204,7 +204,7 @@ function toggleShown(id: string) {
               :aria-label="$t('settingsPassword.togglePassword')"
               @click="shown.confirm = !shown.confirm"
             >
-              <img src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 object-contain opacity-70">
+              <ThemeImg src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 object-contain opacity-70" />
             </button>
           </span>
           <!-- Toujours rendue, même vide : `.rm-match { display: block }` de la

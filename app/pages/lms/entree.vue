@@ -65,7 +65,7 @@ usePageSeo(() => ({
     </QEmptyState>
 
     <div v-else class="flex flex-col gap-22" role="status" aria-live="polite">
-      <p class="m-0 text-[14px] leading-[22.5px] font-medium text-[#0a142f]">{{ $t('lmsEntry.loading') }}</p>
+      <p class="m-0 text-[14px] leading-[22.5px] font-medium text-mpo-heading">{{ $t('lmsEntry.loading') }}</p>
       <QSkeleton variant="rect" :height="180" />
     </div>
   </div>

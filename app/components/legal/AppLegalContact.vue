@@ -15,7 +15,7 @@ const ICON = '/img/icons/legal-hub'
   >
     <span class="flex min-w-0 items-start">
       <span class="mt-2 size-40 shrink-0 overflow-hidden">
-        <img :src="`${ICON}/ic-ril-mail.svg`" alt="" width="40" height="40" class="block size-40" loading="lazy" decoding="async">
+        <ThemeImg :src="`${ICON}/ic-ril-mail.svg`" alt="" width="40" height="40" class="block size-40" loading="lazy" decoding="async" />
       </span>
       <span class="flex min-w-0 flex-1 flex-col pl-16">
         <span class="text-2xl leading-[22.5px] font-semibold text-rml-heading shell:text-[16px] shell:leading-22">
@@ -27,6 +27,6 @@ const ICON = '/img/icons/legal-hub'
         </span>
       </span>
     </span>
-    <img :src="`${ICON}/ic-ril-mail-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" loading="lazy" decoding="async">
+    <ThemeImg :src="`${ICON}/ic-ril-mail-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" loading="lazy" decoding="async" />
   </a>
 </template>

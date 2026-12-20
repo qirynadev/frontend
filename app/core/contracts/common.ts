@@ -112,6 +112,18 @@ export interface SiteSettings {
   logoDark: string | null
   /** Favicon administré (§25). `null` : les icônes statiques de `public/` restent. */
   favicon: string | null
+  /** Images et pictos remplacés depuis le back-office (« Images du site »). */
+  themeImages: Record<string, ThemeImageOverride>
+}
+
+/**
+ * Remplacement d'une image du site, par thème. La clé est l'adresse que le
+ * site emploie d'ordinaire : `/img/hero-inscription.webp`, ou l'URL du
+ * back-office pour une image de contenu (diapositive, domaine…).
+ */
+export interface ThemeImageOverride {
+  light: string | null
+  dark: string | null
 }
 
 /**
@@ -123,6 +135,8 @@ export interface Branding {
   /** Variante pour fond sombre — pied de page desktop. */
   logoDark: string | null
   favicon: string | null
+  /** Lu par `ThemeImg`, sur toutes les pages. */
+  images: Record<string, ThemeImageOverride>
 }
 
 /**

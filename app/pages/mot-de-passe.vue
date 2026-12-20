@@ -234,13 +234,13 @@ usePageSeo(() => ({
         aria-hidden="true"
         class="pointer-events-none absolute top-30 left-185 h-178 w-185 max-3xs:right-0 max-3xs:left-auto max-3xs:h-[clamp(135px,40vw,178px)] max-3xs:w-[clamp(140px,42vw,185px)]"
       >
-        <img
+        <ThemeImg
           src="/img/hero-mot-de-passe.webp"
           alt=""
           width="228"
           height="181"
           class="absolute top-0 -left-25 h-181 w-228 max-w-none object-cover max-3xs:left-[-12%] max-3xs:h-[101.69%] max-3xs:w-[123.24%]"
-        >
+        />
       </div>
     </div>
 

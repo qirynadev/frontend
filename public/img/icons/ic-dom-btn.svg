@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Button" filter="url(#filter0_d_0_42)">
-<path d="M5 17C5 10.3726 10.3726 5 17 5V5C23.6274 5 29 10.3726 29 17V17C29 23.6274 23.6274 29 17 29V29C10.3726 29 5 23.6274 5 17V17Z" fill="white" shape-rendering="crispEdges"/>
+<path d="M5 17C5 10.3726 10.3726 5 17 5V5C23.6274 5 29 10.3726 29 17V17C29 23.6274 23.6274 29 17 29V29C10.3726 29 5 23.6274 5 17V17Z" fill="white"/>
 <path id="Vector" d="M17.75 20.5L21.5 17L17.75 13.5M21.5 17H12.5" stroke="#5E22F6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <defs>

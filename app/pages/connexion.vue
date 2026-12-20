@@ -205,13 +205,13 @@ usePageSeo(() => ({
       <div
         class="relative h-178 w-185 shrink-0 grow-0 basis-185 min-[520px]:h-[clamp(178px,23%,212px)] min-[520px]:w-[clamp(185px,24%,220px)] min-[520px]:basis-[clamp(185px,24%,220px)]"
       >
-        <img
+        <ThemeImg
           src="/img/hero-connexion.webp"
           alt=""
           width="250"
           height="204"
           class="absolute -top-26 -left-41 h-204 w-250 max-w-none object-cover min-[520px]:top-[-14.61%] min-[520px]:left-[-22.16%] min-[520px]:h-[114.61%] min-[520px]:w-[135.14%]"
-        >
+        />
       </div>
     </div>
 

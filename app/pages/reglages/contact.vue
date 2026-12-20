@@ -216,13 +216,13 @@ usePageSeo(() => ({
       <!-- ── Confirmation de demande (Figma 1572:3044) ── -->
       <template v-if="submitted">
         <section class="flex w-full flex-col items-center text-center" role="status">
-          <img
+          <ThemeImg
             :src="`${SUCCESS_ICON}/hero.webp`"
             alt=""
             width="160"
             height="106"
             class="block h-106 w-160 object-contain"
-          >
+          />
           <h1 class="m-0 mt-0 text-5xl leading-[31.25px] font-semibold tracking-[-0.625px] text-text">
             {{ $t('settingsContact.successTitle') }}
           </h1>
@@ -233,7 +233,7 @@ usePageSeo(() => ({
 
         <aside class="box-border flex w-full items-start rounded-[10px] border border-cf-success-border bg-cf-success-bg p-16">
           <span class="mr-12 mt-2 flex size-28 shrink-0 items-center justify-center rounded-full bg-cf-success-dot">
-            <img :src="`${SUCCESS_ICON}/check-banner.svg`" alt="" width="16" height="16" class="block size-16">
+            <ThemeImg :src="`${SUCCESS_ICON}/check-banner.svg`" alt="" width="16" height="16" class="block size-16" />
           </span>
           <div class="min-w-0 flex-1 pt-2">
             <p class="m-0 text-lg leading-[19.25px] font-semibold text-text">
@@ -252,7 +252,7 @@ usePageSeo(() => ({
           <template v-for="(row, index) in summaryRows" :key="row.id">
             <div class="flex w-full items-center">
               <span class="mr-16 flex size-48 shrink-0 items-center justify-center rounded-full bg-cf-summary-icon">
-                <img :src="row.icon" alt="" width="24" height="24" class="block size-24">
+                <ThemeImg :src="row.icon" alt="" width="24" height="24" class="block size-24" />
               </span>
               <div class="min-w-0 flex-1">
                 <p class="m-0 text-lg leading-[18.75px] font-normal text-cf-summary-label">{{ $t(row.labelKey) }}</p>
@@ -271,7 +271,7 @@ usePageSeo(() => ({
           :to="localePath('/')"
           class="box-border flex w-full items-center justify-center gap-10 rounded-[10px] bg-primary-cta px-24 py-16 text-xl leading-[22.5px] font-semibold text-white no-underline"
         >
-          <img :src="`${SUCCESS_ICON}/home.svg`" alt="" width="15" height="15" class="block size-15 shrink-0">
+          <ThemeImg :src="`${SUCCESS_ICON}/home.svg`" alt="" width="15" height="15" class="block size-15 shrink-0" />
           <span>{{ $t('settingsContact.successHomeCta') }}</span>
         </NuxtLink>
       </template>
@@ -316,14 +316,14 @@ usePageSeo(() => ({
                   {{ $t(item.labelKey) }}
                 </option>
               </select>
-              <img
+              <ThemeImg
                 :src="`${FORM_ICON}/ic-cf-chevron.svg`"
                 alt=""
                 width="20"
                 height="20"
                 class="pointer-events-none absolute top-1/2 right-12 size-20 -translate-y-1/2"
                 aria-hidden="true"
-              >
+              />
             </div>
             <p v-if="errors.subject" class="mt-6 mb-0 text-xs leading-16 text-danger">{{ errors.subject }}</p>
           </div>
@@ -435,7 +435,7 @@ usePageSeo(() => ({
             </button>
 
             <p class="m-0 mt-0 flex h-47 items-center justify-center gap-6 text-exact-12-5 leading-[18.75px] text-ca-muted">
-              <img :src="`${FORM_ICON}/ic-cf-lock.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" aria-hidden="true">
+              <ThemeImg :src="`${FORM_ICON}/ic-cf-lock.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" aria-hidden="true" />
               <span>{{ $t('settingsContact.secureNote') }}</span>
             </p>
           </div>

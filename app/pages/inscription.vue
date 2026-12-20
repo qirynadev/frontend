@@ -287,13 +287,13 @@ usePageSeo(() => ({
       </div>
 
       <div class="pointer-events-none absolute top-28 left-165 z-0 h-197 w-205">
-        <img
+        <ThemeImg
           src="/img/hero-inscription.webp"
           alt=""
           width="225"
           height="178"
           class="absolute top-0 -left-20 h-178 w-225 max-w-none object-cover"
-        >
+        />
       </div>
     </div>
 

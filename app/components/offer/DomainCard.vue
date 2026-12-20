@@ -20,7 +20,8 @@ const { n } = useI18n()
     <QMediaRow gap="md">
       <template #leading>
         <QIconCircle tone="primary" size="lg">
-          <NuxtImg
+          <ThemeImg
+            optimize
             v-if="offer.icon"
             :src="offer.icon"
             alt=""

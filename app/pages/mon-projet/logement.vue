@@ -153,13 +153,13 @@ usePageSeo(() => ({
               ]"
               @click="setTab(tab)"
             >
-              <img
+              <ThemeImg
                 class="mpl-tab-icon block size-16 shrink-0 object-contain"
                 :src="tab === 'apercu' ? '/img/icons/ic-lp-tab-eye.svg' : '/img/icons/ic-mpl-tab-calendar.svg'"
                 alt=""
                 width="16"
                 height="16"
-              >
+              />
               <span>{{ tab === 'apercu' ? $t('projectHousing.tabOverview') : $t('projectHousing.tabPlan') }}</span>
             </button>
           </div>
@@ -213,12 +213,12 @@ usePageSeo(() => ({
                     step.status === 'upcoming' ? 'mpl-marker--upcoming border border-mpl-marker-upcoming bg-surface-card text-sm leading-15 font-bold text-mpl-marker-upcoming' : '',
                   ]"
                 >
-                  <img v-if="step.status === 'done'" src="/img/icons/ic-mpl-check.svg" alt="" width="14" height="14" class="block size-14">
+                  <ThemeImg v-if="step.status === 'done'" src="/img/icons/ic-mpl-check.svg" alt="" width="14" height="14" class="block size-14" />
                   <template v-else>{{ step.stepNumber }}</template>
                 </span>
 
                 <span class="mpl-step-icon size-48 shrink-0 overflow-hidden">
-                  <img :src="step.icon" alt="" width="48" height="48" class="block size-48">
+                  <ThemeImg :src="step.icon" alt="" width="48" height="48" class="block size-48" />
                 </span>
 
                 <span class="mpl-step-copy flex min-w-0 flex-1 flex-col gap-2">
@@ -234,7 +234,7 @@ usePageSeo(() => ({
                   </span>
                 </span>
 
-                <img class="mpl-step-chevron block size-20 shrink-0" src="/img/icons/ic-mpl-chevron-step.svg" alt="" width="20" height="20">
+                <ThemeImg class="mpl-step-chevron block size-20 shrink-0" src="/img/icons/ic-mpl-chevron-step.svg" alt="" width="20" height="20" />
               </div>
             </div>
           </div>
@@ -242,13 +242,13 @@ usePageSeo(() => ({
           <!-- Documents utiles -->
           <a href="#" class="mpl-docs mt-20 flex w-full items-center gap-16 rounded-xl border border-mpo-card-border bg-surface-card p-21 text-inherit no-underline shadow-xs box-border">
             <span class="mpl-docs-icon flex size-48 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-mpo-card-border">
-              <img src="/img/icons/ic-mpl-folder.svg" alt="" width="24" height="24" class="block size-24">
+              <ThemeImg src="/img/icons/ic-mpl-folder.svg" alt="" width="24" height="24" class="block size-24" />
             </span>
             <span class="mpl-docs-copy flex min-w-0 flex-1 flex-col gap-4">
               <span class="mpl-docs-title text-2xl leading-[22.5px] font-semibold text-text">{{ $t('projectHousing.docsTitle') }}</span>
               <span class="mpl-docs-desc text-base leading-[16.5px] font-normal text-mpo-heading">{{ $t('projectHousing.docsDesc') }}</span>
             </span>
-            <img class="mpl-docs-chevron block size-20 shrink-0" src="/img/icons/ic-mpl-doc-chevron.svg" alt="" width="20" height="20">
+            <ThemeImg class="mpl-docs-chevron block size-20 shrink-0" src="/img/icons/ic-mpl-doc-chevron.svg" alt="" width="20" height="20" />
           </a>
         </template>
       </PageState>

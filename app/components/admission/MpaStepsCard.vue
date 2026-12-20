@@ -73,7 +73,7 @@ onUnmounted(() => {
 
     <div ref="stepsContainerRef" class="mpa-steps relative flex flex-col gap-16 px-16">
       <div class="mpa-steps-lines pointer-events-none absolute top-0 bottom-0 left-28 w-1" aria-hidden="true">
-        <span ref="purpleLineRef" class="mpa-steps-line mpa-steps-line--purple absolute left-0 w-1 bg-[#cfc0fa]" />
+        <span ref="purpleLineRef" class="mpa-steps-line mpa-steps-line--purple absolute left-0 w-1 bg-step-line" />
         <span ref="greyLineRef" class="mpa-steps-line mpa-steps-line--grey absolute left-0 w-1 bg-border" />
       </div>
 
@@ -94,7 +94,7 @@ onUnmounted(() => {
             step.status === 'upcoming' ? 'mpa-step-marker--upcoming border border-border bg-surface-card text-sm leading-[16.5px] font-medium text-text' : '',
           ]"
         >
-          <img v-if="step.status === 'done'" src="/img/icons/ic-mpa-step-check.svg" alt="" width="10" height="10" class="block size-10">
+          <ThemeImg v-if="step.status === 'done'" src="/img/icons/ic-mpa-step-check.svg" alt="" width="10" height="10" class="block size-10" />
           <template v-else>{{ step.stepNumber }}</template>
         </span>
 
@@ -111,8 +111,8 @@ onUnmounted(() => {
           <span
             :class="[
               'mpa-step-badge rounded-md text-exact-10-5 leading-[15.75px] font-medium whitespace-nowrap',
-              step.status === 'done' ? 'mpa-step-badge--done bg-[#e2f4e5] px-13 py-1 text-[#079b12]' : '',
-              step.status === 'current' ? 'mpa-step-badge--current bg-[#f3efff] px-14 py-1 text-[#4f18f6]' : '',
+              step.status === 'done' ? 'mpa-step-badge--done bg-mpa-step-badge-done-bg px-13 py-1 text-mpa-step-badge-done' : '',
+              step.status === 'current' ? 'mpa-step-badge--current bg-mp-badge-purple-bg px-14 py-1 text-mp-badge-purple' : '',
               step.status === 'upcoming' ? 'mpa-step-badge--soon bg-surface px-12 py-1 text-muted' : '',
             ]"
           >

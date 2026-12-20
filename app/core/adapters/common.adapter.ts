@@ -1,4 +1,4 @@
-import type { Country, FeatureItem, Menu, MenuEntry, MenuSection, Price, SeoMeta, SiteSettings, SocialLink } from '../contracts'
+import type { Country, FeatureItem, Menu, MenuEntry, MenuSection, Price, SeoMeta, SiteSettings, SocialLink, ThemeImageOverride } from '../contracts'
 import { asArray, asRecord, bool, dig, list, num, optionalStr, plainText, str, toUrl } from './primitives'
 
 /**
@@ -132,6 +132,15 @@ function toSocialLink(raw: unknown): SocialLink {
   }
 }
 
+/** `site.theme_images` : entrées sans aucune image écartées. */
+function toThemeImages(raw: unknown): Record<string, ThemeImageOverride> {
+  return Object.fromEntries(
+    Object.entries(asRecord(raw))
+      .map(([key, entry]) => [key, { light: toUrl(dig(entry, 'light')), dark: toUrl(dig(entry, 'dark')) }] as const)
+      .filter(([, images]) => images.light || images.dark),
+  )
+}
+
 export function toSiteSettings(raw: unknown): SiteSettings {
   const source = asRecord(raw)
   return {
@@ -155,5 +164,6 @@ export function toSiteSettings(raw: unknown): SiteSettings {
     logoLight: toUrl(dig(source, 'site.logo_light')),
     logoDark: toUrl(dig(source, 'site.logo_dark')),
     favicon: toUrl(dig(source, 'site.favicon')),
+    themeImages: toThemeImages(dig(source, 'site.theme_images')),
   }
 }

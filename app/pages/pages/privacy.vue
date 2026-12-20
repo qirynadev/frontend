@@ -50,7 +50,7 @@ useContractSeo(() => page.value?.seo, t('settingsLegal.privacyTitle'))
                 {{ $t('legalPage.rightsCta') }}
               </span>
             </span>
-            <img src="/img/icons/legal-hub/ic-ril-chevron.svg" alt="" width="20" height="20" class="ml-8 block size-20">
+            <ThemeImg src="/img/icons/legal-hub/ic-ril-chevron.svg" alt="" width="20" height="20" class="ml-8 block size-20" />
           </NuxtLink>
 
           <AppLegalContact

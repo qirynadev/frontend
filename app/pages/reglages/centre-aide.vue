@@ -60,24 +60,24 @@ usePageSeo(() => ({
 
       <!-- Bandeau support -->
       <aside class="box-border flex w-full items-start rounded-[10px] border border-ca-banner-border bg-ca-banner px-20 py-9">
-        <img
+        <ThemeImg
           :src="`${ICON}/ic-ca-headset.svg`"
           alt=""
           width="56"
           height="56"
           class="mr-16 mt-4 block size-56 shrink-0"
-        >
+        />
         <div class="min-w-0 flex-1">
           <p class="m-0 text-xl leading-[22.5px] font-bold text-ca-heading">
             {{ $t('settingsHelp.bannerTitle') }}
           </p>
           <ul class="m-0 mt-8 list-none space-y-0 p-0">
             <li class="flex items-start">
-              <img :src="`${ICON}/ic-ca-check.svg`" alt="" width="16" height="16" class="mt-2 mr-8 block size-16 shrink-0">
+              <ThemeImg :src="`${ICON}/ic-ca-check.svg`" alt="" width="16" height="16" class="mt-2 mr-8 block size-16 shrink-0" />
               <span class="text-lg leading-[20.25px] font-normal text-ca-item">{{ $t('settingsHelp.bannerItem1') }}</span>
             </li>
             <li class="flex items-start">
-              <img :src="`${ICON}/ic-ca-check.svg`" alt="" width="16" height="16" class="mt-2 mr-8 block size-16 shrink-0">
+              <ThemeImg :src="`${ICON}/ic-ca-check.svg`" alt="" width="16" height="16" class="mt-2 mr-8 block size-16 shrink-0" />
               <span class="text-lg leading-[20.25px] font-normal text-ca-item">{{ $t('settingsHelp.bannerItem2') }}</span>
             </li>
           </ul>
@@ -95,12 +95,12 @@ usePageSeo(() => ({
             :to="localePath('/reglages/contact')"
             class="box-border flex w-full items-center rounded-[10px] border border-ca-row-border bg-surface-card p-16 text-inherit no-underline"
           >
-            <img :src="`${ICON}/ic-ca-message.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-message.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0" />
             <span class="min-w-0 flex-1 pr-8">
               <span class="block text-2xl leading-[22.5px] font-bold text-ca-heading">{{ $t('settingsHelp.messageTitle') }}</span>
               <span class="mt-4 block text-lg leading-[17.875px] font-normal text-ca-muted">{{ $t('settingsHelp.messageDesc') }}</span>
             </span>
-            <img :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
           </NuxtLink>
 
           <!-- WhatsApp -->
@@ -111,7 +111,7 @@ usePageSeo(() => ({
             rel="noopener noreferrer"
             class="box-border flex w-full items-center rounded-[10px] border border-ca-row-border bg-surface-card p-16 text-inherit no-underline"
           >
-            <img :src="`${ICON}/ic-ca-whatsapp.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-whatsapp.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0" />
             <span class="min-w-0 flex-1 pr-8">
               <span class="block text-2xl leading-[22.5px] font-bold text-ca-heading">{{ $t('settingsHelp.whatsappTitle') }}</span>
               <span class="mt-4 block text-lg leading-[17.875px] font-normal text-ca-muted">{{ $t('settingsHelp.whatsappDesc') }}</span>
@@ -119,7 +119,7 @@ usePageSeo(() => ({
             <span class="mr-12 shrink-0 rounded-full bg-ca-online-bg px-10 py-4 text-md leading-[16.5px] font-semibold text-ca-online">
               {{ $t('settingsHelp.whatsappOnline') }}
             </span>
-            <img :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
           </a>
 
           <!-- Être rappelé (pas d’écran encore) -->
@@ -127,30 +127,30 @@ usePageSeo(() => ({
             type="button"
             class="box-border flex w-full cursor-pointer items-center rounded-[10px] border border-ca-row-border bg-surface-card p-16 text-left"
           >
-            <img :src="`${ICON}/ic-ca-phone.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-phone.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0" />
             <span class="min-w-0 flex-1 pr-8">
               <span class="block text-2xl leading-[22.5px] font-bold text-ca-heading">{{ $t('settingsHelp.callbackTitle') }}</span>
               <span class="mt-4 block text-lg leading-[17.875px] font-normal text-ca-muted">{{ $t('settingsHelp.callbackDesc') }}</span>
             </span>
-            <img :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0">
+            <ThemeImg :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
           </button>
         </div>
       </section>
 
       <!-- Sécurité — même typo callout (titre 12 / desc 10) -->
       <aside class="box-border flex w-full items-center gap-16 rounded-xl bg-ca-secure px-9 py-20">
-        <img :src="`${ICON}/ic-ca-shield.svg`" alt="" width="44" height="44" class="block size-44 shrink-0">
+        <ThemeImg :src="`${ICON}/ic-ca-shield.svg`" alt="" width="44" height="44" class="block size-44 shrink-0" />
         <div class="min-w-0 flex-1">
           <p class="m-0 text-base leading-20 font-bold text-ca-heading">{{ $t('settingsHelp.secureTitle') }}</p>
           <p class="m-0 mt-4 text-sm leading-16 font-normal text-ca-muted">{{ $t('settingsHelp.secureDesc') }}</p>
         </div>
-        <img
+        <ThemeImg
           :src="`${ICON}/illu-lock.webp`"
           alt=""
           width="52"
           height="38"
           class="block h-38 w-52 shrink-0 object-contain"
-        >
+        />
       </aside>
     </div>
   </div>
