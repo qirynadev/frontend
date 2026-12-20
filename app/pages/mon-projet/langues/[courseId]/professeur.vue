@@ -20,6 +20,7 @@ import {
 } from '~/config/projet-langue-mock'
 import { planningRepo } from '~/core/repositories'
 import { resolveTeacherAvailability } from '~/utils/teacher-availability'
+import DesktopLanguesProfesseur from '~/desktop-pages/mon-projet-langues-professeur.vue'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -155,7 +156,7 @@ usePageSeo(() => ({
 </script>
 
 <template>
-  <div class="flex w-full flex-col gap-16 pb-22">
+  <div class="flex w-full flex-col gap-16 pb-22 shell:hidden">
     <AppTopBar back back-to="/mon-projet/langues" :gap="0" />
 
     <h1 class="m-0 text-[20px] leading-normal font-semibold tracking-[-0.65px] text-text">
@@ -297,5 +298,17 @@ usePageSeo(() => ({
         </aside>
       </div>
     </PageState>
+  </div>
+
+  <div class="hidden shell:block">
+    <DesktopLanguesProfesseur
+      :teachers="displayTeachers"
+      :loading="isInitialLoading && !isDemo"
+      :error="isDemo ? null : apiError"
+      :on-retry="() => refresh()"
+      :assigning="assigning"
+      :assign-error="assignError"
+      @choose="choose"
+    />
   </div>
 </template>

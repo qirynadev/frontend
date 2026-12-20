@@ -21,7 +21,8 @@ const props = withDefaults(
 )
 
 const localePath = useLocalePath()
-const { t, locale, setLocale } = useI18n()
+const { t, locale } = useI18n()
+const switchSiteLocale = useLocaleSwitch()
 const session = useSessionStore()
 const catalog = useCatalogStore()
 
@@ -32,7 +33,7 @@ const flagSrc = computed(() =>
 )
 
 async function toggleLocale() {
-  await setLocale(locale.value === 'fr' ? 'en' : 'fr')
+  await switchSiteLocale(locale.value === 'fr' ? 'en' : 'fr')
 }
 
 const isAuthLogin = computed(() => props.variant === 'auth')

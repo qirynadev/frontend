@@ -49,6 +49,8 @@ import type { MessageAuthor, MessageThread } from '~/core/contracts/message'
 import type { NotificationItem } from '~/core/contracts/notification'
 import { messageRepo, notificationRepo } from '~/core/repositories'
 import { useNotificationsStore } from '~/core/stores'
+import { SHELL_BREAKPOINT } from '~/composables/useDevice'
+import DesktopMessages from '~/desktop-pages/messages.vue'
 
 definePageMeta({ middleware: 'auth' })
 
@@ -62,8 +64,13 @@ const activeTab = ref<TabId>(route.query.tab === 'notification' ? 'notification'
 const notifPage = ref(1)
 const selected = ref<MessageThread | null>(null)
 
+/**
+ * La bottom sheet Reka se téléporte hors du `shell:hidden` : on ne l’ouvre
+ * que sous le palier desktop. Le fil desktop s’affiche dans le split.
+ */
+const isDesktopShell = useMediaQuery(`(min-width: ${SHELL_BREAKPOINT}px)`)
 const threadOpen = computed({
-  get: () => selected.value !== null,
+  get: () => selected.value !== null && !isDesktopShell.value,
   set: (value: boolean) => { if (!value) selected.value = null },
 })
 
@@ -202,7 +209,7 @@ usePageSeo(() => ({
 </script>
 
 <template>
-  <div class="page-msg flex flex-1 flex-col">
+  <div class="page-msg flex flex-1 flex-col shell:hidden">
     <!-- Gouttières et retrait supérieur fournis par le layout mobile. -->
     <div class="msg-main flex w-full max-w-full flex-col overflow-x-hidden box-border">
       <AppTopBar :back="true" back-to="/" />
@@ -428,6 +435,23 @@ usePageSeo(() => ({
         <img src="/img/msg-secure-lock.webp" alt="" width="116" height="78" class="msg-secure-illus block h-78 w-116 shrink-0 object-contain">
       </aside>
     </div>
+  </div>
+
+  <div class="hidden shell:block">
+    <DesktopMessages
+      v-model:active-tab="activeTab"
+      v-model:notif-page="notifPage"
+      :threads="threads ?? []"
+      :notifications="notifications"
+      :selected="selected"
+      :loading="!!isInitialLoading"
+      :error="apiError"
+      :on-retry="refresh"
+      :unread-total="unreadTotal"
+      :notifications-badge="notificationsBadge"
+      @select-thread="openConversation"
+      @select-notification="openNotification"
+    />
   </div>
 
   <!-- Modale conversation : slide bas→haut + corps scrollable -->

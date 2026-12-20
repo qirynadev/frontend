@@ -9,14 +9,15 @@ withDefaults(
 )
 
 const localePath = useLocalePath()
-const { locale, setLocale } = useI18n()
+const { locale } = useI18n()
+const switchSiteLocale = useLocaleSwitch()
 
 const flagSrc = computed(() =>
   locale.value === 'fr' ? '/img/desktop/flag-en.png' : '/img/desktop/flag-fr.png',
 )
 
 async function toggleLocale() {
-  await setLocale(locale.value === 'fr' ? 'en' : 'fr')
+  await switchSiteLocale(locale.value === 'fr' ? 'en' : 'fr')
 }
 </script>
 

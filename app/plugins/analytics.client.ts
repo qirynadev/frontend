@@ -59,7 +59,8 @@ export default defineNuxtPlugin(async () => {
 
   window.gtag('consent', 'default', DENIED)
   window.gtag('js', new Date())
-  window.gtag('config', analyticsId)
+  // Cookies `_ga` limités à 13 mois (recommandation CNIL, politique cookies du 11/12/2026).
+  window.gtag('config', analyticsId, { cookie_expires: 60 * 60 * 24 * 395 })
 
   const script = document.createElement('script')
   script.async = true
