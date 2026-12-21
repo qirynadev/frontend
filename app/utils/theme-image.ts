@@ -2,14 +2,13 @@ import type { ThemeImageOverride } from '~/core/contracts'
 import { DARK_ICONS } from '~/config/dark-icons'
 import { DARK_IMAGES } from '~/config/dark-images'
 
-const ICONS = '/img/icons/'
-const DARK_ICONS_DIR = '/img/icons-dark/'
+/** Picto du site (`/img/icons/…`, `/img/desktop/…`) dont une version sombre a été générée. */
+const ICON = /^\/img\/(icons|desktop)\/(.+)$/
 
 /** Version sombre livrée avec le site, s'il y en a une. */
 function bundledDark(src: string): string | null {
-  if (src.startsWith(ICONS) && DARK_ICONS.has(src.slice(ICONS.length))) {
-    return DARK_ICONS_DIR + src.slice(ICONS.length)
-  }
+  const icon = ICON.exec(src)
+  if (icon && DARK_ICONS.has(`${icon[1]}/${icon[2]}`)) return `/img/${icon[1]}-dark/${icon[2]}`
   return DARK_IMAGES[src] ?? null
 }
 

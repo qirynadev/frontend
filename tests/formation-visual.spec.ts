@@ -26,7 +26,7 @@ describe('formationVisual', () => {
 
   it('retombe sur l’icône par défaut quand rien n’est reconnu', () => {
     expect(formationVisual({ title: 'Diplôme d’État d’Architecture', grade: '-' }))
-      .toEqual({ icon: 'graduation', bg: 'bg-[#f1f0fe]', fg: 'text-[#552bfc]' })
+      .toEqual({ icon: 'graduation', bg: 'bg-paint-f1f0fe', fg: 'text-ink-552bfc' })
   })
 
   it('donne une teinte différente à chaque type d’une même école', () => {

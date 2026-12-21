@@ -13,10 +13,10 @@ export const desktopLangueFeatures = [
 ] as const
 
 export const desktopLanguePath = [
-  { icon: 'path-1.svg', bg: 'bg-[#faf5ff]', titleKey: 'desktop.langues.path1Title', descKey: 'desktop.langues.path1Desc' },
-  { icon: 'path-2.svg', bg: 'bg-[#f0fdf4]', titleKey: 'desktop.langues.path2Title', descKey: 'desktop.langues.path2Desc' },
-  { icon: 'path-3.svg', bg: 'bg-[#fef2f2]', titleKey: 'desktop.langues.path3Title', descKey: 'desktop.langues.path3Desc' },
-  { icon: 'path-4.svg', bg: 'bg-[#eff6ff]', titleKey: 'desktop.langues.path4Title', descKey: 'desktop.langues.path4Desc' },
+  { icon: 'path-1.svg', bg: 'bg-paint-faf5ff', titleKey: 'desktop.langues.path1Title', descKey: 'desktop.langues.path1Desc' },
+  { icon: 'path-2.svg', bg: 'bg-paint-f0fdf4', titleKey: 'desktop.langues.path2Title', descKey: 'desktop.langues.path2Desc' },
+  { icon: 'path-3.svg', bg: 'bg-paint-fef2f2', titleKey: 'desktop.langues.path3Title', descKey: 'desktop.langues.path3Desc' },
+  { icon: 'path-4.svg', bg: 'bg-paint-eff6ff', titleKey: 'desktop.langues.path4Title', descKey: 'desktop.langues.path4Desc' },
 ] as const
 
 export const desktopLangueDefaultLevels = [
@@ -28,9 +28,9 @@ export const desktopLangueDefaultLevels = [
 export type DesktopLangueLevelVisual = (typeof desktopLangueDefaultLevels)[number]['visual']
 
 export const desktopLangueLevelBadges: Record<DesktopLangueLevelVisual, { labelKey: string, class: string }> = {
-  beginner: { labelKey: 'desktop.langues.badgeBeginner', class: 'bg-[#eaf6eb] text-[#36972e]' },
-  intermediate: { labelKey: 'desktop.langues.badgeIntermediate', class: 'bg-[#fff7ed] text-[#c2410c]' },
-  advanced: { labelKey: 'desktop.langues.badgeAdvanced', class: 'bg-[#fef2f2] text-[#e5002b]' },
+  beginner: { labelKey: 'desktop.langues.badgeBeginner', class: 'bg-paint-eaf6eb text-ink-36972e' },
+  intermediate: { labelKey: 'desktop.langues.badgeIntermediate', class: 'bg-paint-fff7ed text-ink-c2410c' },
+  advanced: { labelKey: 'desktop.langues.badgeAdvanced', class: 'bg-paint-fef2f2 text-ink-e5002b' },
 }
 
 export const desktopLangueFormulaVisuals = [
@@ -38,8 +38,8 @@ export const desktopLangueFormulaVisuals = [
     key: 'everest',
     icon: 'icon-everest.svg',
     check: 'check-red.svg',
-    border: 'border-[#fbc5ce]',
-    button: 'bg-[#fa0e26] py-14 font-medium text-white',
+    border: 'border-line-fbc5ce',
+    button: 'bg-paint-fa0e26 py-14 font-medium text-white',
     popular: true,
     listBorder: false,
   },
@@ -47,8 +47,8 @@ export const desktopLangueFormulaVisuals = [
     key: 'aconcagua',
     icon: 'icon-aconcagua.svg',
     check: 'check-purple.svg',
-    border: 'border-[#f1f5f9]',
-    button: 'border border-[#4318ff] bg-white py-15 font-semibold text-[#4318ff]',
+    border: 'border-line-f1f5f9',
+    button: 'border border-line-4318ff bg-paint-ffffff py-15 font-semibold text-ink-4318ff',
     popular: false,
     listBorder: true,
   },
@@ -56,8 +56,8 @@ export const desktopLangueFormulaVisuals = [
     key: 'kilimandjaro',
     icon: 'icon-kilimandjaro.svg',
     check: 'check-green.svg',
-    border: 'border-[#f1f5f9]',
-    button: 'border border-[#10b981] bg-white py-15 font-semibold text-[#10b981]',
+    border: 'border-line-f1f5f9',
+    button: 'border border-line-10b981 bg-paint-ffffff py-15 font-semibold text-ink-10b981',
     popular: false,
     listBorder: true,
   },

@@ -22,11 +22,11 @@ export interface FormationVisual {
 }
 
 const TEINTES = {
-  violet: { bg: 'bg-[#f1f0fe]', fg: 'text-[#552bfc]' },
-  rouge: { bg: 'bg-[#feeded]', fg: 'text-[#fd0a22]' },
-  vert: { bg: 'bg-[#e8f8eb]', fg: 'text-[#11a951]' },
-  jaune: { bg: 'bg-[#fef7e9]', fg: 'text-[#ffab00]' },
-  bleu: { bg: 'bg-[#eaf1fe]', fg: 'text-[#2d6be4]' },
+  violet: { bg: 'bg-paint-f1f0fe', fg: 'text-ink-552bfc' },
+  rouge: { bg: 'bg-paint-feeded', fg: 'text-ink-fd0a22' },
+  vert: { bg: 'bg-paint-e8f8eb', fg: 'text-ink-11a951' },
+  jaune: { bg: 'bg-paint-fef7e9', fg: 'text-ink-ffab00' },
+  bleu: { bg: 'bg-paint-eaf1fe', fg: 'text-ink-2d6be4' },
 } as const
 
 type Teinte = keyof typeof TEINTES

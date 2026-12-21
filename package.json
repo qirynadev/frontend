@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "icons:dark": "node scripts/generate-dark-icons.mjs",
+    "colors:desktop": "node scripts/desktop-dark-colors.mjs",
     "maquette:sync": "node scripts/sync-maquette.mjs"
   },
   "dependencies": {

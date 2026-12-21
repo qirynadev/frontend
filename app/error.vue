@@ -12,6 +12,7 @@
  * cloche.
  */
 import { homeCategories } from '~/config/home-categories'
+import { useThemeStore } from '~/core/stores'
 
 const props = defineProps<{ error: { statusCode: number, statusMessage?: string } }>()
 
@@ -21,6 +22,13 @@ const localePath = useLocalePath()
 const is404 = computed(() => props.error.statusCode === 404)
 const title = computed(() => (is404.value ? t('errorPage.title404') : t('errorPage.title500')))
 const description = computed(() => (is404.value ? t('errorPage.description404') : t('errorPage.description500')))
+
+/**
+ * Cette page remplace `app.vue` : sans ce rappel, elle perdait `data-theme`
+ * et s'affichait toujours en clair, même avec le thème sombre choisi (2026-12-21).
+ */
+const theme = useThemeStore()
+useHead(() => ({ htmlAttrs: { 'data-theme': theme.htmlAttr } }))
 
 function backHome() {
   clearError({ redirect: localePath('/') })

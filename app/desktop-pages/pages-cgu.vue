@@ -16,7 +16,7 @@ defineProps<{
     <AppLegalHeader :title="title" :intro="intro" :updated="document?.updated" />
 
     <div class="rounded-[16px] bg-rml-rights-info p-24">
-      <p class="m-0 text-[14px] leading-[22px] font-medium text-[#1e1b4b]">
+      <p class="m-0 text-[14px] leading-[22px] font-medium text-ink-1e1b4b">
         {{ $t('legalPage.cguLead') }}
       </p>
     </div>

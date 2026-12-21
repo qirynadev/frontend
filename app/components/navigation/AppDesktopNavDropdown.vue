@@ -71,8 +71,8 @@ watch(() => props.open, (isOpen, _wasOpen, onCleanup) => {
   >
     <button
       type="button"
-      class="relative flex h-full cursor-default items-center whitespace-nowrap border-0 bg-transparent px-10 pt-30 pb-26 text-[15px] font-medium text-[#3f4254] transition-colors duration-150 group-hover:text-[#fc1e3d]"
-      :class="open && 'text-[#fc1e3d]'"
+      class="relative flex h-full cursor-default items-center whitespace-nowrap border-0 bg-transparent px-10 pt-30 pb-26 text-[15px] font-medium text-ink-3f4254 transition-colors duration-150 group-hover:text-ink-fc1e3d"
+      :class="open && 'text-ink-fc1e3d'"
       :aria-expanded="open ? 'true' : 'false'"
       aria-haspopup="menu"
       @click="toggle"
@@ -81,14 +81,14 @@ watch(() => props.open, (isOpen, _wasOpen, onCleanup) => {
     </button>
     <span
       aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-4 origin-center rounded-[5px] bg-[#ff3942] transition-transform duration-500"
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-4 origin-center rounded-[5px] bg-paint-ff3942 transition-transform duration-500"
       :class="open
         ? 'scale-x-100'
         : 'scale-x-0 group-hover:scale-x-100 group-hover:group-has-[.submenu:hover]:scale-x-0'"
     />
 
     <ul
-      class="submenu absolute top-full left-0 z-60 min-w-160 w-max rounded-b-[6px] bg-white py-3 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.4)] transition-all duration-500"
+      class="submenu absolute top-full left-0 z-60 min-w-160 w-max rounded-b-[6px] bg-paint-ffffff py-3 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.4)] transition-all duration-500"
       :class="open
         ? 'visible mt-0 opacity-100'
         : 'invisible mt-10 opacity-0 group-hover:visible group-hover:mt-0 group-hover:opacity-100'"
@@ -96,13 +96,13 @@ watch(() => props.open, (isOpen, _wasOpen, onCleanup) => {
     >
       <li
         aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 h-4 origin-center scale-x-0 rounded-[5px] bg-[#ff3942] transition-transform duration-500 group-hover:group-has-[.submenu:hover]:scale-x-100"
+        class="pointer-events-none absolute inset-x-0 top-0 h-4 origin-center scale-x-0 rounded-[5px] bg-paint-ff3942 transition-transform duration-500 group-hover:group-has-[.submenu:hover]:scale-x-100"
       />
       <li v-for="item in items" :key="item.href + item.title" class="m-0 list-none p-0">
         <NuxtLink
           :to="localePath(item.href)"
           role="menuitem"
-          class="flex w-full items-center gap-10 px-20 py-9 text-[14px] font-normal tracking-normal text-[#0a1330] no-underline transition-all duration-500 hover:bg-[#f8f9fa] hover:font-bold"
+          class="flex w-full items-center gap-10 px-20 py-9 text-[14px] font-normal tracking-normal text-ink-0a1330 no-underline transition-all duration-500 hover:bg-paint-f8f9fa hover:font-bold"
         >
           <QIcon
             v-if="item.flagIcon"
@@ -110,7 +110,7 @@ watch(() => props.open, (isOpen, _wasOpen, onCleanup) => {
             :size="20"
             class="shrink-0 rounded-full object-cover shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]"
           />
-          <img
+          <ThemeImg
             v-else-if="item.flagUrl"
             :src="item.flagUrl"
             alt=""
@@ -118,8 +118,7 @@ watch(() => props.open, (isOpen, _wasOpen, onCleanup) => {
             height="20"
             class="size-20 shrink-0 rounded-full object-cover shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]"
             loading="lazy"
-            decoding="async"
-          >
+            decoding="async" />
           {{ item.title }}
         </NuxtLink>
       </li>

@@ -49,8 +49,8 @@ const champs = computed(() => [
 
 <template>
   <AppDesktopReglagesShell :title="$t('settingsPersonal.title')" :intro="$t('settingsPersonal.intro')">
-    <section class="flex w-full flex-col gap-20 rounded-[16px] border border-[#f9fafb] bg-white p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
-      <h2 class="m-0 text-[16px] leading-24 font-semibold text-[#151515]">
+    <section class="flex w-full flex-col gap-20 rounded-[16px] border border-line-f9fafb bg-paint-ffffff p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
+      <h2 class="m-0 text-[16px] leading-24 font-semibold text-ink-151515">
         {{ $t('settingsPersonal.infoTitle') }}
       </h2>
 
@@ -63,12 +63,12 @@ const champs = computed(() => [
         >
           <span
             v-if="champ.icon === 'person'"
-            class="flex size-46 shrink-0 items-center justify-center rounded-[12px] bg-[#f8f8fc]"
+            class="flex size-46 shrink-0 items-center justify-center rounded-[12px] bg-paint-f8f8fc"
             aria-hidden="true"
           >
-            <img :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="block" loading="lazy" decoding="async">
+            <ThemeImg :src="`${ICON}/ic-rp-person.svg`" alt="" width="20" height="19" class="block" loading="lazy" decoding="async" />
           </span>
-          <img
+          <ThemeImg
             v-else
             :src="`${ICON}/ic-rp-${champ.icon}-tile.svg`"
             alt=""
@@ -76,17 +76,16 @@ const champs = computed(() => [
             height="46"
             class="block size-46 shrink-0"
             loading="lazy"
-            decoding="async"
-          >
+            decoding="async" />
           <span class="flex min-w-0 flex-1 flex-col items-start">
-            <span class="text-[11px] leading-[16.5px] font-medium text-[#6b7280]">{{ $t(champ.labelKey) }}</span>
-            <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white px-12">
+            <span class="text-[11px] leading-[16.5px] font-medium text-ink-6b7280">{{ $t(champ.labelKey) }}</span>
+            <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-line-e5e7eb bg-paint-ffffff px-12">
               <input
                 :id="`desk-rp-${champ.id}`"
                 v-model="champ.model.value"
                 :type="champ.type"
                 :autocomplete="champ.autocomplete"
-                class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-[#151515] outline-0"
+                class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-ink-151515 outline-0"
               >
             </span>
           </span>
@@ -94,16 +93,16 @@ const champs = computed(() => [
 
         <!-- E-mail : lecture seule, l'API ne prend pas en charge son changement ici -->
         <label class="col-span-2 flex items-end gap-12" for="desk-rp-email">
-          <img :src="`${ICON}/ic-rp-email-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async">
+          <ThemeImg :src="`${ICON}/ic-rp-email-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async" />
           <span class="flex min-w-0 flex-1 flex-col items-start">
-            <span class="text-[11px] leading-[16.5px] font-medium text-[#6b7280]">{{ $t('settingsPersonal.email') }}</span>
-            <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-[#f8f8fc] px-12">
+            <span class="text-[11px] leading-[16.5px] font-medium text-ink-6b7280">{{ $t('settingsPersonal.email') }}</span>
+            <span class="mt-4 box-border flex h-46 w-full items-center overflow-hidden rounded-[12px] border border-line-e5e7eb bg-paint-f8f8fc px-12">
               <input
                 id="desk-rp-email"
                 :value="email"
                 type="email"
                 disabled
-                class="min-w-0 flex-1 cursor-not-allowed border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-[#6b7280] outline-0"
+                class="min-w-0 flex-1 cursor-not-allowed border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-ink-6b7280 outline-0"
               >
             </span>
           </span>
@@ -111,49 +110,49 @@ const champs = computed(() => [
 
         <!-- Pays : identifiant réel (lc_country_id), choisi par recherche -->
         <label class="flex items-end gap-12" for="desk-rp-country">
-          <img :src="`${ICON}/ic-rp-pin-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async">
+          <ThemeImg :src="`${ICON}/ic-rp-pin-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async" />
           <span class="flex min-w-0 flex-1 flex-col items-start">
-            <span class="text-[11px] leading-[16.5px] font-medium text-[#6b7280]">{{ $t('settingsPersonal.country') }}</span>
+            <span class="text-[11px] leading-[16.5px] font-medium text-ink-6b7280">{{ $t('settingsPersonal.country') }}</span>
             <button
               id="desk-rp-country"
               type="button"
               aria-haspopup="dialog"
-              class="mt-4 box-border flex h-46 w-full cursor-pointer items-center gap-8 overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white px-12 text-left"
+              class="mt-4 box-border flex h-46 w-full cursor-pointer items-center gap-8 overflow-hidden rounded-[12px] border border-line-e5e7eb bg-paint-ffffff px-12 text-left"
               @click="selecteurPaysOuvert = true"
             >
               <span v-if="paysChoisi" class="shrink-0 text-[15px] leading-none" aria-hidden="true">{{ drapeauEmoji(paysChoisi.code) }}</span>
-              <span :class="['min-w-0 flex-1 truncate text-[13px] leading-20 font-medium', paysChoisi ? 'text-[#151515]' : 'text-[#6b7280]']">
+              <span :class="['min-w-0 flex-1 truncate text-[13px] leading-20 font-medium', paysChoisi ? 'text-ink-151515' : 'text-ink-6b7280']">
                 {{ paysChoisi?.name ?? $t('settingsPersonal.countryPlaceholder') }}
               </span>
-              <QIcon name="chevron-down" :size="16" class="shrink-0 text-[#6b7280]" />
+              <QIcon name="chevron-down" :size="16" class="shrink-0 text-ink-6b7280" />
             </button>
           </span>
         </label>
 
         <!-- Téléphone : indicatif choisi par recherche, recomposé à l'envoi -->
         <label class="flex items-end gap-12" for="desk-rp-phone">
-          <img :src="`${ICON}/ic-rp-phone-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async">
+          <ThemeImg :src="`${ICON}/ic-rp-phone-tile.svg`" alt="" width="46" height="46" class="block size-46 shrink-0" loading="lazy" decoding="async" />
           <span class="flex min-w-0 flex-1 flex-col items-start">
-            <span class="text-[11px] leading-[16.5px] font-medium text-[#6b7280]">{{ $t('settingsPersonal.phone') }}</span>
-            <span class="mt-4 box-border flex h-46 w-full items-center gap-8 overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white px-12">
+            <span class="text-[11px] leading-[16.5px] font-medium text-ink-6b7280">{{ $t('settingsPersonal.phone') }}</span>
+            <span class="mt-4 box-border flex h-46 w-full items-center gap-8 overflow-hidden rounded-[12px] border border-line-e5e7eb bg-paint-ffffff px-12">
               <button
                 type="button"
                 aria-haspopup="dialog"
                 :aria-label="libelleIndicatif"
-                class="flex shrink-0 cursor-pointer items-center gap-4 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium tabular-nums text-[#151515]"
+                class="flex shrink-0 cursor-pointer items-center gap-4 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium tabular-nums text-ink-151515"
                 @click="selecteurIndicatifOuvert = true"
               >
                 <span v-if="paysIndicatif" class="text-[15px] leading-none" aria-hidden="true">{{ drapeauEmoji(paysIndicatif.code) }}</span>
                 <span>{{ phoneCode ? `+${phoneCode}` : '—' }}</span>
-                <QIcon name="chevron-down" :size="14" class="text-[#6b7280]" />
+                <QIcon name="chevron-down" :size="14" class="text-ink-6b7280" />
               </button>
-              <span class="h-20 w-px shrink-0 bg-[#e5e7eb]" aria-hidden="true" />
+              <span class="h-20 w-px shrink-0 bg-paint-e5e7eb" aria-hidden="true" />
               <input
                 id="desk-rp-phone"
                 v-model="phone"
                 type="tel"
                 autocomplete="tel"
-                class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-[#151515] outline-0"
+                class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[13px] leading-20 font-medium text-ink-151515 outline-0"
               >
             </span>
           </span>
@@ -174,21 +173,21 @@ const champs = computed(() => [
 
     <button
       type="button"
-      class="flex w-full cursor-pointer items-center rounded-[16px] border border-[#f9fafb] bg-white p-24 text-left shadow-[0_0_3px_rgba(0,0,0,0.12)]"
+      class="flex w-full cursor-pointer items-center rounded-[16px] border border-line-f9fafb bg-paint-ffffff p-24 text-left shadow-[0_0_3px_rgba(0,0,0,0.12)]"
       @click="emit('delete-account')"
     >
-      <span class="mr-16 flex size-48 shrink-0 items-center justify-center rounded-[12px] bg-[#fef2f2]">
-        <img :src="`${ICON}/ic-rp-trash.svg`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async">
+      <span class="mr-16 flex size-48 shrink-0 items-center justify-center rounded-[12px] bg-paint-fef2f2">
+        <ThemeImg :src="`${ICON}/ic-rp-trash.svg`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async" />
       </span>
       <span class="min-w-0 flex-1">
-        <span class="block text-[14px] leading-20 font-semibold text-[#151515]">
+        <span class="block text-[14px] leading-20 font-semibold text-ink-151515">
           {{ $t('settingsPersonal.deleteTitle') }}
         </span>
-        <span class="mt-4 block text-[12px] leading-16 text-[#6b7280]">
+        <span class="mt-4 block text-[12px] leading-16 text-ink-6b7280">
           {{ $t('settingsPersonal.deleteDesc') }}
         </span>
       </span>
-      <img :src="`${ICON}/ic-rp-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" loading="lazy" decoding="async">
+      <ThemeImg :src="`${ICON}/ic-rp-chevron.svg`" alt="" width="20" height="20" class="ml-8 block size-20 shrink-0" loading="lazy" decoding="async" />
     </button>
 
     <CountryPickerSheet
