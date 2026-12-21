@@ -96,29 +96,28 @@ const navItems = computed(() =>
 
 <template>
   <header
-    class="sticky top-0 z-50 box-border w-full overflow-visible bg-white"
+    class="sticky top-0 z-50 box-border w-full overflow-visible bg-paint-ffffff"
     :class="isAuthScreen
-      ? 'flex h-80 items-stretch border-b border-[#f1f1f3] bg-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-sm'
-      : 'h-80 border-b border-[rgba(229,232,240,0.85)]'"
+      ? 'flex h-80 items-stretch border-b border-line-f1f1f3 bg-paint-ffffff/70 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-sm'
+      : 'h-80 border-b border-line-e5e8f0/85'"
   >
     <!-- Auth : barre pleine largeur, logo / CTAs dans la colonne boxed (comme l’accueil). -->
     <div v-if="isAuthScreen" class="desktop-boxed flex h-full min-w-0 items-stretch justify-between">
       <NuxtLink :to="localePath('/')" class="flex shrink-0 items-center self-center no-underline" :aria-label="$t('nav.home')">
-        <img
+        <ThemeImg
           src="/img/desktop/logo-nav.png"
           alt="Qiryna"
           width="174"
           height="65"
           class="block h-65 w-auto max-w-174 object-contain"
           loading="lazy"
-          decoding="async"
-        >
+          decoding="async" />
       </NuxtLink>
       <div class="flex shrink-0 items-center self-center gap-20">
         <template v-if="isAuthLogin">
           <NuxtLink
             :to="localePath('/mot-de-passe')"
-            class="text-2xl leading-[22.5px] font-medium tracking-[-0.24px] text-[#1f2937] no-underline"
+            class="text-2xl leading-[22.5px] font-medium tracking-[-0.24px] text-ink-1f2937 no-underline"
           >
             {{ $t('auth.forgotPassword') }}
           </NuxtLink>
@@ -130,26 +129,26 @@ const navItems = computed(() =>
           </NuxtLink>
         </template>
         <template v-else>
-          <span class="text-2xl leading-[22.5px] font-medium tracking-[-0.24px] text-[#1f2937]">
+          <span class="text-2xl leading-[22.5px] font-medium tracking-[-0.24px] text-ink-1f2937">
             {{ $t('desktop.nav.alreadyAccount') }}
           </span>
           <NuxtLink
             :to="localePath('/connexion')"
-            class="inline-flex w-126 items-center justify-center rounded-[10px] border border-[#fc1333] bg-[#fdfdfd] px-16 py-10 text-xl leading-20 font-semibold tracking-[-0.154px] text-[#fc1333] no-underline"
+            class="inline-flex w-126 items-center justify-center rounded-[10px] border border-line-fc1333 bg-paint-fdfdfd px-16 py-10 text-xl leading-20 font-semibold tracking-[-0.154px] text-ink-fc1333 no-underline"
           >
             {{ $t('auth.signIn') }}
           </NuxtLink>
         </template>
         <button
           type="button"
-          class="flex cursor-pointer items-center justify-center border-0 bg-[#fbfbfd] shadow-[0_0_2.5px_rgba(0,0,0,0.04)]"
+          class="flex cursor-pointer items-center justify-center border-0 bg-paint-fbfbfd shadow-[0_0_2.5px_rgba(0,0,0,0.04)]"
           :class="isAuthReset
             ? 'h-38 w-66 shrink-0 gap-10 rounded-[10px] px-6 py-5'
             : 'size-38 rounded-full p-5'"
           :aria-label="$t('desktop.nav.language')"
           @click="toggleLocale"
         >
-          <img :src="flagSrc" alt="" width="28" height="28" class="size-28 shrink-0 rounded-full object-cover" loading="lazy" decoding="async">
+          <ThemeImg :src="flagSrc" alt="" width="28" height="28" class="size-28 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
         </button>
       </div>
     </div>
@@ -161,15 +160,14 @@ const navItems = computed(() =>
         class="relative z-1 flex shrink-0 items-center no-underline"
         :aria-label="$t('nav.home')"
       >
-        <img
+        <ThemeImg
           src="/img/desktop/logo-nav.png"
           alt="Qiryna"
           width="174"
           height="65"
           class="block h-65 w-auto max-w-174 object-contain"
           loading="lazy"
-          decoding="async"
-        >
+          decoding="async" />
       </NuxtLink>
 
       <nav
@@ -195,9 +193,9 @@ const navItems = computed(() =>
       <div class="relative z-1 ml-auto flex h-full shrink-0 items-center gap-20">
         <NuxtLink
           :to="localePath('/orientation')"
-          class="flex h-40 items-center justify-center gap-8 rounded-full bg-[#fc1e3d] px-20 text-[15px] font-semibold whitespace-nowrap text-white no-underline transition-colors duration-150 hover:bg-[#e2122f]"
+          class="flex h-40 items-center justify-center gap-8 rounded-full bg-paint-fc1e3d px-20 text-[15px] font-semibold whitespace-nowrap text-white no-underline transition-colors duration-150 hover:bg-paint-e2122f"
         >
-          <img src="/img/desktop/nav/logo-nav-icone.png" alt="" width="16" height="16" class="size-16 shrink-0" loading="lazy" decoding="async">
+          <ThemeImg src="/img/desktop/nav/logo-nav-icone.png" alt="" width="16" height="16" class="size-16 shrink-0" loading="lazy" decoding="async" />
           {{ $t('desktop.nav.orientation') }}
         </NuxtLink>
 
@@ -207,25 +205,24 @@ const navItems = computed(() =>
           :aria-label="$t('desktop.nav.language')"
           @click="toggleLocale"
         >
-          <img :src="flagSrc" alt="" width="26" height="26" class="size-26 shrink-0 rounded-full object-cover" loading="lazy" decoding="async">
+          <ThemeImg :src="flagSrc" alt="" width="26" height="26" class="size-26 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
         </button>
 
         <AppDesktopAccountMenu v-if="session.isAuthenticated" />
         <NuxtLink
           v-else
           :to="localePath('/connexion')"
-          class="flex size-40 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#fef2f2] no-underline"
+          class="flex size-40 shrink-0 items-center justify-center overflow-hidden rounded-full bg-paint-fef2f2 no-underline"
           :aria-label="$t('auth.signIn')"
         >
-          <img
+          <ThemeImg
             src="/img/icons/reglages-profil/ic-rp-avatar-user.svg"
             alt=""
             width="20"
             height="20"
             class="block size-20"
             loading="lazy"
-            decoding="async"
-          >
+            decoding="async" />
         </NuxtLink>
       </div>
     </div>

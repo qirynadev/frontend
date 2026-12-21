@@ -30,8 +30,8 @@ const emit = defineEmits<{
   save: []
 }>()
 
-const levelClass = { weak: 'text-[#e71816]', medium: 'text-[#d97706]', strong: 'text-[#279848]' }
-const barClass = { weak: 'bg-[#e71816]', medium: 'bg-[#d97706]', strong: 'bg-[#279848]' }
+const levelClass = { weak: 'text-ink-e71816', medium: 'text-ink-d97706', strong: 'text-ink-279848' }
+const barClass = { weak: 'bg-paint-e71816', medium: 'bg-paint-d97706', strong: 'bg-paint-279848' }
 const levelKey = {
   weak: 'settingsPassword.levelWeak',
   medium: 'settingsPassword.levelMedium',
@@ -41,10 +41,10 @@ const levelKey = {
 
 <template>
   <AppDesktopReglagesShell :title="$t('settingsPassword.title')" :intro="$t('settingsPassword.intro')">
-    <form class="flex w-full flex-col gap-20 rounded-[16px] border border-[#f9fafb] bg-white p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]" @submit.prevent>
+    <form class="flex w-full flex-col gap-20 rounded-[16px] border border-line-f9fafb bg-paint-ffffff p-32 shadow-[0_0_3px_rgba(0,0,0,0.12)]" @submit.prevent>
       <label class="flex w-full flex-col">
-        <span class="text-[14px] leading-20 font-medium text-[#040c3d]">{{ $t('settingsPassword.currentLabel') }}</span>
-        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-[#e2e8f0] bg-white p-8">
+        <span class="text-[14px] leading-20 font-medium text-ink-040c3d">{{ $t('settingsPassword.currentLabel') }}</span>
+        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-line-e2e8f0 bg-paint-ffffff p-8">
           <QIcon name="ic-rm-lock" :size="36" class="mr-10 shrink-0" />
           <input
             :value="current"
@@ -60,14 +60,14 @@ const levelKey = {
             :aria-label="$t('settingsPassword.togglePassword')"
             @click="emit('toggle', 'current')"
           >
-            <img src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async">
+            <ThemeImg src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async" />
           </button>
         </span>
       </label>
 
       <label class="flex w-full flex-col">
-        <span class="text-[14px] leading-20 font-medium text-[#040c3d]">{{ $t('settingsPassword.newLabel') }}</span>
-        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-[#e2e8f0] bg-white p-8">
+        <span class="text-[14px] leading-20 font-medium text-ink-040c3d">{{ $t('settingsPassword.newLabel') }}</span>
+        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-line-e2e8f0 bg-paint-ffffff p-8">
           <QIcon name="ic-rm-lock" :size="36" class="mr-10 shrink-0" />
           <input
             :value="next"
@@ -83,13 +83,13 @@ const levelKey = {
             :aria-label="$t('settingsPassword.togglePassword')"
             @click="emit('toggle', 'next')"
           >
-            <img src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async">
+            <ThemeImg src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async" />
           </button>
         </span>
       </label>
 
       <div class="w-full">
-        <p class="m-0 text-[12px] leading-18 font-medium text-[#65738f]">
+        <p class="m-0 text-[12px] leading-18 font-medium text-ink-65738f">
           {{ $t('settingsPassword.strengthLabel') }}
           <strong :class="['font-bold', levelClass[level]]">{{ $t(levelKey[level]) }}</strong>
         </p>
@@ -97,19 +97,19 @@ const levelKey = {
           <span
             v-for="bar in 6"
             :key="bar"
-            :class="['h-6 rounded-full', bar <= score ? barClass[level] : 'bg-[#eef0f4]']"
+            :class="['h-6 rounded-full', bar <= score ? barClass[level] : 'bg-paint-eef0f4']"
           />
         </div>
         <ul class="mt-16 mb-0 ml-0 grid list-none grid-cols-2 gap-x-16 gap-y-8 p-0">
           <li
             v-for="rule in rules"
             :key="rule.id"
-            :class="['flex items-start gap-8 text-[12px] font-medium', rule.ok ? 'text-[#279848]' : 'text-[#65738f]']"
+            :class="['flex items-start gap-8 text-[12px] font-medium', rule.ok ? 'text-ink-279848' : 'text-ink-65738f']"
           >
             <span
               :class="[
                 'mt-2 size-14 shrink-0 rounded-full border',
-                rule.ok ? 'border-[#279848] bg-[#279848]' : 'border-[#d1d5db] bg-white',
+                rule.ok ? 'border-line-279848 bg-paint-279848' : 'border-line-d1d5db bg-paint-ffffff',
               ]"
             />
             {{ $t(rule.labelKey) }}
@@ -118,8 +118,8 @@ const levelKey = {
       </div>
 
       <label class="flex w-full flex-col">
-        <span class="text-[14px] leading-20 font-medium text-[#040c3d]">{{ $t('settingsPassword.confirmLabel') }}</span>
-        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-[#e2e8f0] bg-white p-8">
+        <span class="text-[14px] leading-20 font-medium text-ink-040c3d">{{ $t('settingsPassword.confirmLabel') }}</span>
+        <span class="relative mt-6 flex w-full items-center rounded-[12px] border border-line-e2e8f0 bg-paint-ffffff p-8">
           <QIcon name="ic-rm-lock" :size="36" class="mr-10 shrink-0" />
           <input
             :value="confirm"
@@ -135,20 +135,20 @@ const levelKey = {
             :aria-label="$t('settingsPassword.togglePassword')"
             @click="emit('toggle', 'confirm')"
           >
-            <img src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async">
+            <ThemeImg src="/img/icons/ic-eye.svg" alt="" width="20" height="20" class="block size-20 opacity-70" loading="lazy" decoding="async" />
           </button>
         </span>
         <span
           :class="[
             'mt-8 block text-[12px] leading-18 font-medium',
-            match === null ? '' : match ? 'text-[#279848]' : 'text-[#e71816]',
+            match === null ? '' : match ? 'text-ink-279848' : 'text-ink-e71816',
           ]"
         >{{ match === null ? '' : match ? $t('settingsPassword.matchOk') : $t('settingsPassword.matchError') }}</span>
       </label>
 
-      <aside class="flex items-center gap-16 rounded-[12px] bg-[#f8f8fc] px-16 py-12">
+      <aside class="flex items-center gap-16 rounded-[12px] bg-paint-f8f8fc px-16 py-12">
         <QIcon name="ic-rm-tip" :size="44" class="shrink-0" />
-        <p class="m-0 text-[12px] leading-16 text-[#151515]">{{ $t('settingsPassword.tipText') }}</p>
+        <p class="m-0 text-[12px] leading-16 text-ink-151515">{{ $t('settingsPassword.tipText') }}</p>
       </aside>
 
       <QAlert v-if="errorMessage" tone="danger" :message="errorMessage" />
@@ -156,7 +156,7 @@ const levelKey = {
       <button
         type="submit"
         :disabled="saving"
-        class="flex w-full cursor-pointer items-center justify-center rounded-[12px] border-0 bg-[#ff1b40] py-14 text-[14px] leading-20 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+        class="flex w-full cursor-pointer items-center justify-center rounded-[12px] border-0 bg-paint-ff1b40 py-14 text-[14px] leading-20 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
         @click="emit('save')"
       >
         {{ saving ? $t('settingsPassword.saving') : $t('settingsPassword.save') }}

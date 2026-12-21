@@ -1,5 +1,7 @@
 /**
- * Variantes sombres des pictogrammes de `public/img/icons/`.
+ * Variantes sombres des pictogrammes de `public/img/icons/` (écrans mobiles)
+ * et de `public/img/desktop/` (écrans ordinateur), écrites dans
+ * `public/img/icons-dark/` et `public/img/desktop-dark/`.
  *
  *   npm run icons:dark            régénère `public/img/icons-dark/` et la liste
  *   npm run icons:dark -- --check échoue si la liste n'est plus à jour
@@ -17,8 +19,8 @@
  * | trait de couleur trop foncé | même teinte, éclaircie jusqu'à 4,5:1 |
  * | glyphe blanc sur fond de couleur | inchangé |
  *
- * Seuls les pictos employés hors écrans ordinateur sont traités, et seuls ceux
- * qui changent vraiment produisent un fichier. Un dessin sur mesure se pose
+ * Seuls les pictos employés par le site sont traités, et seuls ceux qui
+ * changent vraiment produisent un fichier. Un dessin sur mesure se pose
  * dans `MANUAL` (le script n'y touche plus) ou se téléverse depuis le
  * back-office (« Images du site »), qui l'emporte toujours.
  */
@@ -27,14 +29,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const ICONS = path.join(ROOT, 'public/img/icons')
-const OUT = path.join(ROOT, 'public/img/icons-dark')
+const IMG = path.join(ROOT, 'public/img')
+/** Dossier des pictos clairs → dossier de leurs versions sombres. */
+const ROOTS = { icons: 'icons-dark', desktop: 'desktop-dark' }
 const MANIFEST = path.join(ROOT, 'app/config/dark-icons.ts')
 
 /** Pictos dont la version sombre est dessinée à la main : jamais réécrits. */
 const MANUAL = new Set([])
 /** Pictos à laisser tels quels : drapeaux, marques, et ceux posés sur une carte de couleur. */
-const SKIP = /(^|\/)(flags\/|flag-|ic-(google|facebook|linkedin|apple|whatsapp))|mpl-langue\/next-cal|mpl-creneau\/calendar/
+const SKIP = /(^|\/)(flags\/|flag-|ic-(google|facebook|linkedin|apple|whatsapp))|mpl-langue\/next-cal|mpl-creneau\/calendar|^desktop\/legacy\//
 
 /** Surface la plus claire sur laquelle un picto est posé en sombre (`--color-surface-2`). */
 const SURFACE = '#1c1c1c'
@@ -193,7 +196,7 @@ export function darken(svg) {
     .replaceAll(' shape-rendering="crispEdges"', '')
 }
 
-// ─── Pictos employés par les écrans mobiles ────────────────────────
+// ─── Pictos employés par le site ───────────────────────────────────
 function walk(dir, test, found = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
@@ -203,20 +206,21 @@ function walk(dir, test, found = []) {
   return found
 }
 
-function mobileSources() {
+function siteSources() {
   return walk(path.join(ROOT, 'app'), (name) => /\.(vue|ts)$/.test(name))
-    .filter((file) => !/desktop-pages|AppDesktop|[\\/]dev[\\/]|dark-icons\.ts/.test(file))
+    .filter((file) => !/[\\/]dev[\\/]|dark-icons\.ts/.test(file))
     .map((file) => fs.readFileSync(file, 'utf8'))
     .join('\n')
 }
 
 function run() {
-  const source = mobileSources()
+  const source = siteSources()
   const names = []
   const outputs = new Map()
 
-  for (const file of walk(ICONS, (name) => name.endsWith('.svg'))) {
-    const name = path.relative(ICONS, file).replaceAll('\\', '/')
+  const lights = Object.keys(ROOTS).flatMap((dir) => walk(path.join(IMG, dir), (name) => name.endsWith('.svg')))
+  for (const file of lights) {
+    const name = path.relative(IMG, file).replaceAll('\\', '/')
     if (SKIP.test(name)) continue
     const base = path.basename(name, '.svg')
     if (!new RegExp(`(?<![\\w-])${base}(?![\\w-])`).test(source)) continue
@@ -233,7 +237,8 @@ function run() {
   names.sort()
 
   const manifest = `/**
- * Pictos qui ont une version sombre dans \`public/img/icons-dark/\`.
+ * Pictos qui ont une version sombre (\`icons/x.svg\` → \`/img/icons-dark/x.svg\`,
+ * \`desktop/x.svg\` → \`/img/desktop-dark/x.svg\`).
  * Généré par \`npm run icons:dark\` : ne pas modifier à la main.
  */
 export const DARK_ICONS: ReadonlySet<string> = new Set([
@@ -250,14 +255,20 @@ ${names.map((name) => `  '${name}',`).join('\n')}
     return
   }
 
-  if (fs.existsSync(OUT)) {
+  const darkPath = (name) => {
+    const [dir, ...rest] = name.split('/')
+    return path.join(IMG, ROOTS[dir], ...rest)
+  }
+  for (const [dir, out] of Object.entries(ROOTS)) {
+    const OUT = path.join(IMG, out)
+    if (!fs.existsSync(OUT)) continue
     for (const file of walk(OUT, (name) => name.endsWith('.svg'))) {
-      const name = path.relative(OUT, file).replaceAll('\\', '/')
+      const name = `${dir}/${path.relative(OUT, file).replaceAll('\\', '/')}`
       if (!MANUAL.has(name) && !outputs.has(name)) fs.rmSync(file)
     }
   }
   for (const [name, svg] of outputs) {
-    const target = path.join(OUT, name)
+    const target = darkPath(name)
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.writeFileSync(target, svg)
   }

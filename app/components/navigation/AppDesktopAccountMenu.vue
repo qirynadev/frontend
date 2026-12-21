@@ -52,12 +52,12 @@ function onKeydown(event: KeyboardEvent) {
   <div ref="root" class="relative" @keydown="onKeydown">
     <button
       type="button"
-      class="flex size-40 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-[#fef2f2] p-0 text-xl leading-20 font-semibold tracking-[-0.154px] text-desktop-brand"
+      class="flex size-40 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-paint-fef2f2 p-0 text-xl leading-20 font-semibold tracking-[-0.154px] text-desktop-brand"
       :aria-expanded="open"
       :aria-label="$t('nav.account')"
       @click="toggle"
     >
-      <img
+      <ThemeImg
         v-if="photoUrl"
         :src="photoUrl"
         alt=""
@@ -65,13 +65,12 @@ function onKeydown(event: KeyboardEvent) {
         height="40"
         class="block size-full object-cover"
         loading="lazy"
-        decoding="async"
-      >
+        decoding="async" />
       <span v-else>{{ initials }}</span>
     </button>
 
     <div
-      class="absolute top-[calc(100%+10px)] right-0 z-60 w-220 origin-top-right rounded-[16px] border border-[#f3f4f6] bg-white p-8 shadow-[0_16px_40px_rgba(26,29,43,0.12)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity"
+      class="absolute top-[calc(100%+10px)] right-0 z-60 w-220 origin-top-right rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff p-8 shadow-[0_16px_40px_rgba(26,29,43,0.12)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-opacity"
       :class="open
         ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
         : 'pointer-events-none -translate-y-6 scale-95 opacity-0'"
@@ -80,7 +79,7 @@ function onKeydown(event: KeyboardEvent) {
     >
       <NuxtLink
         :to="localePath('/mon-projet')"
-        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-[#1a1d2b] no-underline transition-colors duration-150 hover:bg-[#fef2f2]"
+        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-ink-1a1d2b no-underline transition-colors duration-150 hover:bg-paint-fef2f2"
         role="menuitem"
         @click="close"
       >
@@ -88,7 +87,7 @@ function onKeydown(event: KeyboardEvent) {
       </NuxtLink>
       <NuxtLink
         :to="localePath('/messages')"
-        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-[#1a1d2b] no-underline transition-colors duration-150 hover:bg-[#fef2f2]"
+        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-ink-1a1d2b no-underline transition-colors duration-150 hover:bg-paint-fef2f2"
         role="menuitem"
         @click="close"
       >
@@ -96,16 +95,16 @@ function onKeydown(event: KeyboardEvent) {
       </NuxtLink>
       <NuxtLink
         :to="localePath('/reglages')"
-        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-[#1a1d2b] no-underline transition-colors duration-150 hover:bg-[#fef2f2]"
+        class="flex items-center rounded-[12px] px-14 py-12 text-[14px] leading-20 font-medium text-ink-1a1d2b no-underline transition-colors duration-150 hover:bg-paint-fef2f2"
         role="menuitem"
         @click="close"
       >
         {{ $t('menu.settings') }}
       </NuxtLink>
-      <span aria-hidden="true" class="mx-10 my-4 block h-px bg-[#f3f4f6]" />
+      <span aria-hidden="true" class="mx-10 my-4 block h-px bg-paint-f3f4f6" />
       <button
         type="button"
-        class="flex w-full cursor-pointer items-center rounded-[12px] border-0 bg-transparent px-14 py-12 text-left text-[14px] leading-20 font-medium text-[#ed1c24] transition-colors duration-150 hover:bg-[#fef2f2]"
+        class="flex w-full cursor-pointer items-center rounded-[12px] border-0 bg-transparent px-14 py-12 text-left text-[14px] leading-20 font-medium text-ink-ed1c24 transition-colors duration-150 hover:bg-paint-fef2f2"
         role="menuitem"
         @click="onLogout"
       >

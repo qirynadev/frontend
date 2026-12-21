@@ -11,7 +11,8 @@ import { useCatalogStore } from '~/core/stores'
 import { useBotGuard } from '~/composables/useBotGuard'
 
 const ASSET = '/img/desktop/legacy'
-const LOGO_LOCAL = '/img/desktop/logo-nav.png'
+// Logo à texte clair, fait pour le fond sombre du bandeau (2026-12-21).
+const LOGO_LOCAL = '/img/desktop/logo-nav-dark.png'
 const VISIBLE = 6
 const localePath = useLocalePath()
 const catalog = useCatalogStore()
@@ -108,22 +109,21 @@ async function onNewsletterSubmit() {
 
 <template>
   <footer class="w-full">
-    <img
+    <ThemeImg
       :src="`${ASSET}/courbe-footer.png`"
       alt=""
       width="1360"
       height="89"
       loading="lazy"
       decoding="async"
-      class="block h-auto w-full"
-    >
+      class="block h-auto w-full" />
 
-    <div class="bg-[#273c66]">
+    <div class="bg-paint-273c66">
       <div class="mx-auto max-w-[1100px] px-16 pb-32">
         <!-- Carrousel partenaires -->
         <div
           v-if="showCarousel"
-          class="relative z-0 top-[-100px] rounded-md bg-white px-56 pt-50 pb-30 shadow-[1px_1px_12px_#5555553b]"
+          class="relative z-0 top-[-100px] rounded-md bg-paint-ffffff px-56 pt-50 pb-30 shadow-[1px_1px_12px_#5555553b]"
           @mouseenter="paused = true"
           @mouseleave="paused = false"
         >
@@ -145,41 +145,41 @@ async function onNewsletterSubmit() {
                   rel="noopener noreferrer"
                   class="flex h-full items-center justify-center"
                 >
-                  <img :src="partner.logo!" :alt="partner.name" class="max-h-87 max-w-full object-contain">
+                  <ThemeImg :src="partner.logo!" :alt="partner.name" class="max-h-87 max-w-full object-contain" />
                 </a>
-                <img
+                <ThemeImg
                   v-else
                   :src="partner.logo!"
                   :alt="partner.name"
-                  class="max-h-87 max-w-full object-contain"
-                >
+                  class="max-h-87 max-w-full object-contain" />
               </div>
             </div>
           </div>
           <button
             v-if="showArrows"
             type="button"
-            class="absolute top-1/2 left-12 flex size-36 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e5e7eb] bg-white p-0 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+            class="absolute top-1/2 left-12 flex size-36 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line-e5e7eb bg-paint-ffffff p-0 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
             :aria-label="$t('ds.pager.previous')"
             @click="go(-1)"
           >
             <span class="size-20 overflow-clip">
-              <img src="/img/desktop/domaines/nav-prev.svg" alt="" width="20" height="20" class="block size-full">
+              <ThemeImg src="/img/desktop/domaines/nav-prev.svg" alt="" width="20" height="20" class="block size-full" />
             </span>
           </button>
           <button
             v-if="showArrows"
             type="button"
-            class="absolute top-1/2 right-12 flex size-36 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#e5e7eb] bg-white p-0 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+            class="absolute top-1/2 right-12 flex size-36 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line-e5e7eb bg-paint-ffffff p-0 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
             :aria-label="$t('ds.pager.next')"
             @click="go(1)"
           >
             <span class="size-20 overflow-clip">
-              <img src="/img/desktop/domaines/nav-next.svg" alt="" width="20" height="20" class="block size-full">
+              <ThemeImg src="/img/desktop/domaines/nav-next.svg" alt="" width="20" height="20" class="block size-full" />
             </span>
           </button>
         </div>
 
+        <!-- couleurs-fixes : bandeau bleu marine, identique dans les deux thèmes -->
         <div :class="showCarousel ? 'mt-[-45px]' : 'pt-48'">
           <div class="relative flex items-start justify-between px-4">
             <div class="w-1/4 shrink-0">
@@ -327,6 +327,7 @@ async function onNewsletterSubmit() {
             </div>
           </div>
         </div>
+        <!-- /couleurs-fixes -->
       </div>
     </div>
   </footer>

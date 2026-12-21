@@ -210,29 +210,29 @@ function scrollToFormulas(event?: Event) {
 </script>
 
 <template>
-  <div class="desktop-boxed bg-[#fefefe]">
+  <div class="desktop-boxed bg-paint-fefefe">
     <div class="mx-auto flex w-1400 flex-col items-start py-11 pb-32">
       <div class="flex w-full items-start gap-24">
         <div class="flex w-939 shrink-0 flex-col">
-          <div class="flex h-427 w-939 shrink-0 items-start gap-20 overflow-clip rounded-[10px] bg-white">
+          <div class="flex h-427 w-939 shrink-0 items-start gap-20 overflow-clip rounded-[10px] bg-paint-ffffff">
           <div class="flex h-427 w-505 shrink-0 flex-col pt-52">
             <div class="flex w-full flex-col gap-20">
-              <span class="inline-flex h-36 w-fit items-center gap-8 rounded-[8px] bg-[#f6f6fe] px-16 py-8 text-[13px] leading-[19.5px] font-medium text-[#1a1d2b]">
-                <img :src="`${ASSET}/badge.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async">
+              <span class="inline-flex h-36 w-fit items-center gap-8 rounded-[8px] bg-paint-f6f6fe px-16 py-8 text-[13px] leading-[19.5px] font-medium text-ink-1a1d2b">
+                <ThemeImg :src="`${ASSET}/badge.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async" />
                 {{ texte('badge') ?? $t('desktop.langues.badge') }}
               </span>
-              <h1 v-if="titre" class="m-0 text-[46px] leading-[54px] font-semibold tracking-[-1.2px] whitespace-pre-line text-black">
+              <h1 v-if="titre" class="m-0 text-[46px] leading-[54px] font-semibold tracking-[-1.2px] whitespace-pre-line text-ink-000000">
                 <span
                   v-for="(segment, index) in titre"
                   :key="index"
-                  :class="segment.emphasis ? 'text-[#fd1d36]' : ''"
+                  :class="segment.emphasis ? 'text-ink-fd1d36' : ''"
                 >{{ segment.text }}</span>
               </h1>
-              <h1 v-else class="m-0 text-[46px] leading-[54px] font-semibold tracking-[-1.2px] text-black">
+              <h1 v-else class="m-0 text-[46px] leading-[54px] font-semibold tracking-[-1.2px] text-ink-000000">
                 {{ $t('desktop.langues.landingTitle', { leLanguage: leLanguage(languageName, locale) }) }}
-                <span class="block text-[#fd1d36]">{{ $t('desktop.langues.landingAccent') }}</span>
+                <span class="block text-ink-fd1d36">{{ $t('desktop.langues.landingAccent') }}</span>
               </h1>
-              <p class="m-0 w-full pr-8 text-[18px] leading-[28px] whitespace-pre-line text-black">
+              <p class="m-0 w-full pr-8 text-[18px] leading-[28px] whitespace-pre-line text-ink-000000">
                 {{ texte('description') ?? $t('desktop.langues.landingDesc', { ofLanguage: deLanguage(languageName, locale) }) }}
               </p>
             </div>
@@ -242,40 +242,38 @@ function scrollToFormulas(event?: Event) {
                 :key="feat.titleKey"
                 class="flex flex-col items-center"
               >
-                <img :src="feat.image ?? `${ASSET}/${feat.icon}`" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
-                <p class="m-0 w-full pt-12 text-center text-[10px] leading-[15px] font-bold text-[#1a1d2b]">
+                <ThemeImg :src="feat.image ?? `${ASSET}/${feat.icon}`" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
+                <p class="m-0 w-full pt-12 text-center text-[10px] leading-[15px] font-bold text-ink-1a1d2b">
                   {{ feat.titre }}
                 </p>
               </div>
             </div>
           </div>
           <div class="relative h-427 w-414 shrink-0 overflow-hidden">
-            <img
+            <ThemeImg
               :src="page?.heroImage ?? `${ASSET}/hero.png`"
               alt=""
               width="414"
               height="427"
               class="block h-427 w-414 object-cover object-top"
               loading="lazy"
-              decoding="async"
-            >
+              decoding="async" />
           </div>
         </div>
 
         <section id="formules" class="w-full scroll-mt-92 pt-36">
           <div class="relative flex items-start">
-            <h2 class="m-0 text-[16px] leading-28 font-semibold whitespace-nowrap text-[#1b254b]">
+            <h2 class="m-0 text-[16px] leading-28 font-semibold whitespace-nowrap text-ink-1b254b">
               {{ texte('formulas_title') ?? $t('desktop.langues.formulasHeading') }}
             </h2>
-            <img
+            <ThemeImg
               :src="`${FORMULES}/formula-arrow.png`"
               alt=""
               width="86"
               height="62"
               class="pointer-events-none absolute top-0 left-[285px] h-62 w-86 object-contain"
               loading="lazy"
-              decoding="async"
-            >
+              decoding="async" />
           </div>
 
           <QAlert
@@ -296,67 +294,64 @@ function scrollToFormulas(event?: Event) {
             <article
               v-for="card in formulaCards"
               :key="card.tier.id"
-              class="relative flex min-w-px flex-1 flex-col justify-between rounded-[10px] border bg-white p-25 transition-[box-shadow] duration-200"
+              class="relative flex min-w-px flex-1 flex-col justify-between rounded-[10px] border bg-paint-ffffff p-25 transition-[box-shadow] duration-200"
               :class="[card.visual.border, highlightFormulas && 'q-formula-flash shadow-[0_0_0_3px_#ed1c24]']"
             >
               <span
                 v-if="card.visual.popular"
-                class="absolute top-[-1px] right-[-1px] inline-flex items-center rounded-tr-[10px] rounded-bl-[10px] bg-[#e5002b] px-12 py-4"
+                class="absolute top-[-1px] right-[-1px] inline-flex items-center rounded-tr-[10px] rounded-bl-[10px] bg-paint-e5002b px-12 py-4"
               >
-                <img
+                <ThemeImg
                   :src="`${FORMULES}/badge-star.svg`"
                   alt=""
                   width="9"
                   height="8"
                   class="block h-[8.433px] w-[8.739px] shrink-0"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
                 <span class="pl-4 text-[9px] leading-[13.5px] font-black text-white">
                   {{ $t('desktop.langues.formulaPopular') }}
                 </span>
               </span>
               <div class="flex w-full flex-col gap-16">
                 <div class="flex items-start gap-16">
-                  <img
+                  <ThemeImg
                     :src="`${FORMULES}/${card.visual.icon}`"
                     alt=""
                     width="48"
                     height="48"
                     class="block size-48 shrink-0"
                     loading="lazy"
-                    decoding="async"
-                  >
+                    decoding="async" />
                   <div class="flex min-w-px flex-1 flex-col gap-2">
-                    <h3 class="m-0 text-[16px] leading-24 font-black text-[#1b254b]">{{ card.tier.name }}</h3>
-                    <p class="m-0 whitespace-pre-line text-[10px] leading-[15px] font-medium text-black">{{ card.tagline }}</p>
+                    <h3 class="m-0 text-[16px] leading-24 font-black text-ink-1b254b">{{ card.tier.name }}</h3>
+                    <p class="m-0 whitespace-pre-line text-[10px] leading-[15px] font-medium text-ink-000000">{{ card.tagline }}</p>
                   </div>
                 </div>
                 <ul
                   class="m-0 flex list-none flex-col gap-10 p-0"
-                  :class="card.visual.listBorder ? 'border-t border-[#f8fafc] pt-17' : 'pt-16'"
+                  :class="card.visual.listBorder ? 'border-t border-line-f8fafc pt-17' : 'pt-16'"
                 >
                   <li
                     v-for="feature in card.features"
                     :key="feature"
                     class="flex items-start"
                   >
-                    <img
+                    <ThemeImg
                       :src="`${FORMULES}/${card.visual.check}`"
                       alt=""
                       width="14"
                       height="14"
                       class="mt-1 block size-14 shrink-0"
                       loading="lazy"
-                      decoding="async"
-                    >
-                    <span class="pl-8 text-[12px] leading-16 text-black">{{ feature }}</span>
+                      decoding="async" />
+                    <span class="pl-8 text-[12px] leading-16 text-ink-000000">{{ feature }}</span>
                   </li>
                 </ul>
               </div>
               <div class="flex w-full flex-col gap-16 pt-22">
                 <div class="flex flex-col items-center pt-16">
-                  <p class="m-0 text-center text-[24px] leading-32 font-semibold whitespace-nowrap text-[#1b254b]">
+                  <p class="m-0 text-center text-[24px] leading-32 font-semibold whitespace-nowrap text-ink-1b254b">
                     {{ n(card.tier.price.amount, 'currency') }}
                   </p>
                 </div>
@@ -404,20 +399,20 @@ function scrollToFormulas(event?: Event) {
         </div>
 
         <aside class="flex h-[621px] w-437 shrink-0 flex-col gap-20">
-          <div class="flex w-full flex-col gap-16 rounded-[10px] border border-[#f4f5f7] bg-white p-25">
+          <div class="flex w-full flex-col gap-16 rounded-[10px] border border-line-f4f5f7 bg-paint-ffffff p-25">
             <div>
-              <h2 v-if="titreNiveau" class="m-0 whitespace-nowrap text-[22px] leading-28 font-semibold text-[#1a1d2b]">
+              <h2 v-if="titreNiveau" class="m-0 whitespace-nowrap text-[22px] leading-28 font-semibold text-ink-1a1d2b">
                 <span
                   v-for="(segment, index) in titreNiveau"
                   :key="index"
-                  :class="segment.emphasis ? 'text-[#ed1c24]' : ''"
+                  :class="segment.emphasis ? 'text-ink-ed1c24' : ''"
                 >{{ segment.text }}</span>
               </h2>
-              <h2 v-else class="m-0 whitespace-nowrap text-[22px] leading-28 font-semibold text-[#1a1d2b]">
+              <h2 v-else class="m-0 whitespace-nowrap text-[22px] leading-28 font-semibold text-ink-1a1d2b">
                 {{ $t('desktop.langues.levelTitle1') }}
-                <span class="text-[#ed1c24]"> {{ $t('desktop.langues.levelTitle2') }}</span>
+                <span class="text-ink-ed1c24"> {{ $t('desktop.langues.levelTitle2') }}</span>
               </h2>
-              <p class="m-0 w-358 pt-8 text-[14px] leading-21 text-[#090909]">
+              <p class="m-0 w-358 pt-8 text-[14px] leading-21 text-ink-090909">
                 {{ texte('level_text') ?? $t('desktop.langues.levelSubtitle') }}
               </p>
             </div>
@@ -430,12 +425,12 @@ function scrollToFormulas(event?: Event) {
                 :aria-checked="selectedLevel === level.id"
                 class="flex w-full cursor-pointer items-center justify-between rounded-[10px] border p-17 text-left"
                 :class="selectedLevel === level.id
-                  ? 'border-[#e5002b]'
-                  : level.visual === 'advanced' ? 'border-[#f1f5f9]' : 'border-[#f2f4f6]'"
+                  ? 'border-line-e5002b'
+                  : level.visual === 'advanced' ? 'border-line-f1f5f9' : 'border-line-f2f4f6'"
                 @click="selectedLevel = level.id"
               >
                 <span class="flex items-center">
-                  <img
+                  <ThemeImg
                     v-if="level.visual === 'beginner'"
                     :src="`${ASSET}/level-1.svg`"
                     alt=""
@@ -443,12 +438,11 @@ function scrollToFormulas(event?: Event) {
                     height="36"
                     class="block size-36 shrink-0"
                     loading="lazy"
-                    decoding="async"
-                  >
+                    decoding="async" />
                   <span
                     v-else
                     class="flex size-36 shrink-0 items-center justify-center rounded-full text-[11px] text-white"
-                    :class="level.visual === 'intermediate' ? 'bg-[#fda801]' : 'bg-[#fd1326]'"
+                    :class="level.visual === 'intermediate' ? 'bg-paint-fda801' : 'bg-paint-fd1326'"
                   >
                     <span v-if="level.visual === 'intermediate'" class="leading-24">★★</span>
                     <span v-else class="flex flex-col items-center leading-10">
@@ -457,38 +451,38 @@ function scrollToFormulas(event?: Event) {
                     </span>
                   </span>
                   <span class="flex flex-col items-start gap-4 pl-14">
-                    <span class="text-[12px] leading-16 font-semibold text-black">{{ level.name }}</span>
-                    <span class="text-[10px] leading-[15px] whitespace-nowrap text-black">{{ level.desc }}</span>
+                    <span class="text-[12px] leading-16 font-semibold text-ink-000000">{{ level.name }}</span>
+                    <span class="text-[10px] leading-[15px] whitespace-nowrap text-ink-000000">{{ level.desc }}</span>
                   </span>
                 </span>
                 <span
                   class="flex size-20 shrink-0 items-center justify-center rounded-full"
                   :class="selectedLevel === level.id
-                    ? 'border-4 border-[#e5002b] bg-white p-4'
-                    : 'border border-[#cbd5e1] bg-white'"
+                    ? 'border-4 border-line-e5002b bg-paint-ffffff p-4'
+                    : 'border border-line-cbd5e1 bg-paint-ffffff'"
                 >
-                  <span v-if="selectedLevel === level.id" class="size-6 rounded-full bg-[#e5002b]" />
+                  <span v-if="selectedLevel === level.id" class="size-6 rounded-full bg-paint-e5002b" />
                 </span>
               </button>
             </div>
             <a
               href="#formules"
-              class="flex h-51 w-358 cursor-pointer items-center justify-center gap-8 rounded-[12px] bg-[#ed1c24] py-14 text-center text-[15px] leading-[22.5px] font-bold text-white no-underline shadow-[0_1px_1px_rgba(239,68,68,0.2)]"
+              class="flex h-51 w-358 cursor-pointer items-center justify-center gap-8 rounded-[12px] bg-paint-ed1c24 py-14 text-center text-[15px] leading-[22.5px] font-bold text-white no-underline shadow-[0_1px_1px_rgba(239,68,68,0.2)]"
               @click.prevent="scrollToFormulas"
             >
               {{ texte('cta_label') ?? $t('desktop.langues.cta') }}
-              <img :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async" />
             </a>
           </div>
 
           <div class="flex w-full flex-col">
-            <p class="m-0 flex items-center gap-8 text-[13px] leading-[19.5px] font-medium text-[#3e3e3e]">
-              <img :src="`${ASSET}/shield.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async">
+            <p class="m-0 flex items-center gap-8 text-[13px] leading-[19.5px] font-medium text-ink-3e3e3e">
+              <ThemeImg :src="`${ASSET}/shield.svg`" alt="" width="16" height="16" class="block size-16 shrink-0" loading="lazy" decoding="async" />
               {{ texte('trust_text') ?? $t('desktop.langues.trust') }}
             </p>
             <div class="flex items-center pt-20">
               <div class="flex items-start gap-2 overflow-clip">
-                <img
+                <ThemeImg
                   v-for="index in 4"
                   :key="index"
                   :src="`${ASSET}/avatar-${index}.jpg`"
@@ -497,12 +491,11 @@ function scrollToFormulas(event?: Event) {
                   height="32"
                   class="size-32 shrink-0 rounded-full object-cover shadow-[0_0_0_2px_white]"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
               </div>
               <div class="flex items-center pl-16">
-                <span class="text-[12px] leading-16 font-extrabold text-black">{{ texte('rating') ?? $t('desktop.langues.rating') }}</span>
-                <span class="pl-8 text-[12px] leading-16 text-[#fbbf24]">★★★★★</span>
+                <span class="text-[12px] leading-16 font-extrabold text-ink-000000">{{ texte('rating') ?? $t('desktop.langues.rating') }}</span>
+                <span class="pl-8 text-[12px] leading-16 text-ink-fbbf24">★★★★★</span>
               </div>
             </div>
           </div>
@@ -511,35 +504,34 @@ function scrollToFormulas(event?: Event) {
 
 
       <div class="w-full pt-24">
-        <div class="flex w-full flex-col rounded-[16px] border border-[#f0f2f6] bg-white px-32 py-24">
-          <h2 class="m-0 text-[17px] leading-[27px] font-bold text-[#1a1d2b]">
+        <div class="flex w-full flex-col rounded-[16px] border border-line-f0f2f6 bg-paint-ffffff px-32 py-24">
+          <h2 class="m-0 text-[17px] leading-[27px] font-bold text-ink-1a1d2b">
             {{ texte('path_title') ?? $t('desktop.langues.pathTitle') }}
           </h2>
           <div class="flex w-full items-center gap-16 pt-24">
             <template v-for="(step, index) in etapes" :key="step.titleKey">
               <div class="flex min-w-0 flex-1 items-center gap-16">
-                <img v-if="step.image" :src="step.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
+                <ThemeImg v-if="step.image" :src="step.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
                 <span v-else class="flex size-48 shrink-0 items-center justify-center rounded-full" :class="step.bg">
-                  <img :src="`${ASSET}/${step.icon}`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async">
+                  <ThemeImg :src="`${ASSET}/${step.icon}`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async" />
                 </span>
                 <div class="flex w-[214.5px] min-w-0 flex-col">
-                  <p class="m-0 text-[13px] leading-[19.5px] font-semibold text-[#1a1d2b]">{{ step.titre }}</p>
-                  <p class="m-0 w-207 pt-2 pr-8 text-[11px] leading-[13.75px] text-[#6b7280]">{{ step.texte }}</p>
+                  <p class="m-0 text-[13px] leading-[19.5px] font-semibold text-ink-1a1d2b">{{ step.titre }}</p>
+                  <p class="m-0 w-207 pt-2 pr-8 text-[11px] leading-[13.75px] text-ink-6b7280">{{ step.texte }}</p>
                 </div>
               </div>
               <span
                 v-if="index < etapes.length - 1"
                 class="relative size-[11.667px] shrink-0"
               >
-                <img
+                <ThemeImg
                   :src="`${ASSET}/chevron.svg`"
                   alt=""
                   width="13"
                   height="13"
                   class="absolute -inset-[7.14%] max-w-none"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
               </span>
             </template>
           </div>

@@ -30,12 +30,12 @@ export const VISUELS_DOMAINE: Record<string, DomainVisuel> = {
   'classes-prepa': { icon: `${DESTINATION_ASSET}/domain/prepa.svg`, kind: 'fill' },
   'prepa': { icon: `${DESTINATION_ASSET}/domain/prepa.svg`, kind: 'fill' },
   'classe-prepa': { icon: `${DESTINATION_ASSET}/domain/prepa.svg`, kind: 'fill' },
-  'medecine': { icon: `${DESTINATION_ASSET}/domain/medecine.svg`, kind: 'circle', bg: 'bg-[#f3f5fe]' },
-  'management': { icon: `${DESTINATION_ASSET}/domain/management.svg`, kind: 'circle', bg: 'bg-[#eaf6e8]' },
+  'medecine': { icon: `${DESTINATION_ASSET}/domain/medecine.svg`, kind: 'circle', bg: 'bg-paint-f3f5fe' },
+  'management': { icon: `${DESTINATION_ASSET}/domain/management.svg`, kind: 'circle', bg: 'bg-paint-eaf6e8' },
   'ingenierie': { icon: `${DESTINATION_ASSET}/domain/ingenierie.svg`, kind: 'fill' },
-  'sciences-politiques': { icon: `${DESTINATION_ASSET}/domain/sciences-politiques.svg`, kind: 'circle', bg: 'bg-[#f4edff]' },
-  'droit': { icon: `${DESTINATION_ASSET}/domain/droit.svg`, kind: 'circle', bg: 'bg-[#fcf0f0]' },
-  'architecture': { icon: `${DESTINATION_ASSET}/domain/architecture.svg`, kind: 'circle', bg: 'bg-[#f3f9f7]' },
+  'sciences-politiques': { icon: `${DESTINATION_ASSET}/domain/sciences-politiques.svg`, kind: 'circle', bg: 'bg-paint-f4edff' },
+  'droit': { icon: `${DESTINATION_ASSET}/domain/droit.svg`, kind: 'circle', bg: 'bg-paint-fcf0f0' },
+  'architecture': { icon: `${DESTINATION_ASSET}/domain/architecture.svg`, kind: 'circle', bg: 'bg-paint-f3f9f7' },
 }
 
 /** Icônes des quatre statistiques, par position — l'API n'en fournit pas. */

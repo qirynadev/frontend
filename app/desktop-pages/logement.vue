@@ -70,9 +70,9 @@ const titre = computed(() => {
 
 /** Trois chiffres du bandeau ; le premier compte les pays tant qu'il n'est pas saisi. */
 const chiffres = computed(() => [
-  { bg: 'bg-[#fff7ed]', icon: 'house-choice.svg', value: String(list.value.length || '-'), labelKey: 'desktop.logement.statCountries' },
-  { bg: 'bg-[#ecf8ef]', icon: 'house-secure.svg', value: t('desktop.logement.statSecureValue'), labelKey: 'desktop.logement.statSecureLabel' },
-  { bg: 'bg-[#fef0e5]', icon: 'house-support.svg', value: t('desktop.logement.statSupportValue'), labelKey: 'desktop.logement.statSupportLabel' },
+  { bg: 'bg-paint-fff7ed', icon: 'house-choice.svg', value: String(list.value.length || '-'), labelKey: 'desktop.logement.statCountries' },
+  { bg: 'bg-paint-ecf8ef', icon: 'house-secure.svg', value: t('desktop.logement.statSecureValue'), labelKey: 'desktop.logement.statSecureLabel' },
+  { bg: 'bg-paint-fef0e5', icon: 'house-support.svg', value: t('desktop.logement.statSupportValue'), labelKey: 'desktop.logement.statSupportLabel' },
 ].map((stat, index) => ({
   ...stat,
   image: icone('stats', index),
@@ -151,44 +151,44 @@ function checkoutOptions(): Record<string, string> {
 </script>
 
 <template>
-  <div class="desktop-boxed flex w-full flex-col gap-24 pt-20 pb-32 text-[#1a1d2b]">
+  <div class="desktop-boxed flex w-full flex-col gap-24 pt-20 pb-32 text-ink-1a1d2b">
     <div class="desktop-split gap-32">
       <div class="flex min-w-0 flex-1 flex-col gap-32">
         <section class="flex items-center gap-32">
           <div class="flex min-w-0 flex-1 flex-col">
-            <span class="inline-flex w-fit items-center gap-8 rounded-[6px] bg-[#fff1f2] px-12 py-4 text-[11px] leading-[16.5px] font-bold tracking-[0.4px] text-[#ed1c24]">
-              <img :src="`${HOME}/badge-housing.svg`" alt="" width="14" height="14" class="block size-14" loading="lazy" decoding="async">
+            <span class="inline-flex w-fit items-center gap-8 rounded-[6px] bg-paint-fff1f2 px-12 py-4 text-[11px] leading-[16.5px] font-bold tracking-[0.4px] text-ink-ed1c24">
+              <ThemeImg :src="`${HOME}/badge-housing.svg`" alt="" width="14" height="14" class="block size-14" loading="lazy" decoding="async" />
               {{ texte('badge') ?? $t('desktop.home.housing.badge') }}
             </span>
             <h1 v-if="titre" class="m-0 pt-16 text-[36px] leading-[44px] font-semibold whitespace-pre-line">
               <span
                 v-for="(segment, index) in titre"
                 :key="index"
-                :class="segment.emphasis ? 'text-[#ed1c24]' : ''"
+                :class="segment.emphasis ? 'text-ink-ed1c24' : ''"
               >{{ segment.text }}</span>
             </h1>
             <h1 v-else class="m-0 pt-16 text-[36px] leading-[44px] font-semibold">
               <span>{{ $t('desktop.home.housing.titleBefore') }}</span>
-              <span class="text-[#ed1c24]">{{ $t('desktop.home.housing.titleAccent') }}</span>
+              <span class="text-ink-ed1c24">{{ $t('desktop.home.housing.titleAccent') }}</span>
             </h1>
-            <p class="m-0 max-w-520 pt-16 text-[15px] leading-[22.5px] whitespace-pre-line text-[#3e3e3e]">
+            <p class="m-0 max-w-520 pt-16 text-[15px] leading-[22.5px] whitespace-pre-line text-ink-3e3e3e">
               {{ texte('description') ?? $t('desktop.home.housing.desc') }}
             </p>
             <div class="flex items-center gap-24 pt-28">
               <div v-for="stat in chiffres" :key="stat.labelKey" class="flex items-center gap-12">
-                <img v-if="stat.image" :src="stat.image" alt="" width="40" height="40" class="block size-40 shrink-0" loading="lazy" decoding="async">
+                <ThemeImg v-if="stat.image" :src="stat.image" alt="" width="40" height="40" class="block size-40 shrink-0" loading="lazy" decoding="async" />
                 <span v-else class="flex size-40 items-center justify-center rounded-full" :class="stat.bg">
-                  <img :src="`${HOME}/${stat.icon}`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async">
+                  <ThemeImg :src="`${HOME}/${stat.icon}`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async" />
                 </span>
                 <div>
                   <p class="m-0 text-[14px] leading-[17.5px] font-bold">{{ stat.value }}</p>
-                  <p class="m-0 text-[12px] leading-[15px] text-[#3e3e3e]">{{ stat.label }}</p>
+                  <p class="m-0 text-[12px] leading-[15px] text-ink-3e3e3e">{{ stat.label }}</p>
                 </div>
               </div>
             </div>
           </div>
-          <div class="relative w-420 shrink-0 overflow-hidden rounded-[24px] bg-white">
-            <img :src="page?.heroImage ?? `${HOME}/housing-photo.jpg`" alt="" width="1024" height="906" class="block h-auto w-full" loading="lazy" decoding="async">
+          <div class="relative w-420 shrink-0 overflow-hidden rounded-[24px] bg-paint-ffffff">
+            <ThemeImg :src="page?.heroImage ?? `${HOME}/housing-photo.jpg`" alt="" width="1024" height="906" class="block h-auto w-full" loading="lazy" decoding="async" />
           </div>
         </section>
 
@@ -198,20 +198,20 @@ function checkoutOptions(): Record<string, string> {
             <article
               v-for="pain in difficultes"
               :key="pain.id"
-              class="flex min-w-0 flex-1 items-center gap-12 rounded-[12px] border border-[#f3f4f6] bg-white px-16 py-14"
+              class="flex min-w-0 flex-1 items-center gap-12 rounded-[12px] border border-line-f3f4f6 bg-paint-ffffff px-16 py-14"
             >
-              <img :src="pain.image ?? `${ICON}/${pain.icon}`" alt="" width="40" height="40" class="block size-40 shrink-0" loading="lazy" decoding="async">
+              <ThemeImg :src="pain.image ?? `${ICON}/${pain.icon}`" alt="" width="40" height="40" class="block size-40 shrink-0" loading="lazy" decoding="async" />
               <p class="m-0 text-[13px] leading-[18px] font-medium whitespace-pre-line">{{ pain.label }}</p>
             </article>
           </div>
         </section>
 
-        <section class="rounded-[16px] border border-[#f0f2f6] bg-white px-24 py-24">
-          <h2 class="m-0 text-[17px] leading-[27px] font-bold text-[#1a1d2b]">{{ texte('method_title') ?? $t('housing.intro.methodTitle') }}</h2>
+        <section class="rounded-[16px] border border-line-f0f2f6 bg-paint-ffffff px-24 py-24">
+          <h2 class="m-0 text-[17px] leading-[27px] font-bold text-ink-1a1d2b">{{ texte('method_title') ?? $t('housing.intro.methodTitle') }}</h2>
           <div class="flex w-full items-center gap-16 pt-24">
             <template v-for="(step, index) in methode" :key="step.id">
               <div class="flex min-w-0 flex-1 items-center gap-16">
-                <img v-if="step.image" :src="step.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
+                <ThemeImg v-if="step.image" :src="step.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
                 <span v-else class="flex size-48 shrink-0 items-center justify-center rounded-full" :class="step.bg">
                   <span
                     class="size-20 shrink-0"
@@ -229,33 +229,32 @@ function checkoutOptions(): Record<string, string> {
                   />
                 </span>
                 <div class="flex min-w-0 flex-col">
-                  <p class="m-0 text-[13px] leading-[19.5px] font-semibold text-[#1a1d2b]">{{ step.titre }}</p>
-                  <p class="m-0 pt-2 pr-8 text-[11px] leading-[13.75px] whitespace-pre-line text-[#6b7280]">{{ step.texte }}</p>
+                  <p class="m-0 text-[13px] leading-[19.5px] font-semibold text-ink-1a1d2b">{{ step.titre }}</p>
+                  <p class="m-0 pt-2 pr-8 text-[11px] leading-[13.75px] whitespace-pre-line text-ink-6b7280">{{ step.texte }}</p>
                 </div>
               </div>
               <span
                 v-if="index < methode.length - 1"
                 class="relative size-[11.667px] shrink-0"
               >
-                <img
+                <ThemeImg
                   src="/img/desktop/langues/chevron.svg"
                   alt=""
                   width="13"
                   height="13"
                   class="absolute -inset-[7.14%] max-w-none"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
               </span>
             </template>
           </div>
         </section>
 
-        <section id="formules-logement" class="rounded-[16px] border border-[#f0f2f6] bg-white px-16 pt-15 pb-32">
+        <section id="formules-logement" class="rounded-[16px] border border-line-f0f2f6 bg-paint-ffffff px-16 pt-15 pb-32">
           <h2 class="m-0 text-center text-[24px] leading-32 font-semibold">
             {{ texte('formulas_title') ?? $t('offer.title') }}
           </h2>
-          <p class="m-0 pt-4 text-center text-[15px] leading-[22.5px] text-[#404040]">
+          <p class="m-0 pt-4 text-center text-[15px] leading-[22.5px] text-ink-404040">
             {{ sousTitreFormules }}
           </p>
 
@@ -278,32 +277,32 @@ function checkoutOptions(): Record<string, string> {
               <article
                 v-for="entry in tiers"
                 :key="entry.tier.id"
-                class="relative flex min-w-0 flex-1 flex-col rounded-[16px] border bg-white p-24"
+                class="relative flex min-w-0 flex-1 flex-col rounded-[16px] border bg-paint-ffffff p-24"
                 :class="entry.visual.card"
               >
                 <span
                   v-if="entry.visual.popular"
-                  class="absolute top-[-1px] right-0 inline-flex items-center gap-4 rounded-tr-[16px] rounded-bl-[4px] bg-[#ed1c24] px-12 py-4 text-[11px] leading-[16.5px] font-bold text-white"
+                  class="absolute top-[-1px] right-0 inline-flex items-center gap-4 rounded-tr-[16px] rounded-bl-[4px] bg-paint-ed1c24 px-12 py-4 text-[11px] leading-[16.5px] font-bold text-white"
                 >
                   {{ $t('housing.offers.ribbon') }}
                 </span>
                 <div class="flex flex-col items-center">
                   <span class="flex size-48 items-center justify-center rounded-full" :class="entry.visual.iconBg">
-                    <img :src="`${HOME}/${entry.visual.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async">
+                    <ThemeImg :src="`${HOME}/${entry.visual.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async" />
                   </span>
                   <h3 class="m-0 pt-12 text-[20px] leading-28 font-semibold" :class="entry.visual.name">
                     {{ entry.tier.name }}
                   </h3>
-                  <p class="m-0 pt-4 text-center text-[12px] leading-18 font-medium text-[#393939]">
+                  <p class="m-0 pt-4 text-center text-[12px] leading-18 font-medium text-ink-393939">
                     {{ entry.tagline }}
                   </p>
-                  <p class="m-0 pt-8 text-[11px] leading-16 font-semibold text-[#6b7280]">
+                  <p class="m-0 pt-8 text-[11px] leading-16 font-semibold text-ink-6b7280">
                     {{ $t(entry.badgeKey) }}
                   </p>
                 </div>
                 <ul v-if="entry.tier.features.length > 0" class="m-0 flex flex-1 list-none flex-col gap-8 p-0 pt-20">
                   <li v-for="feature in entry.tier.features" :key="feature" class="flex items-start gap-10 text-[13px] leading-[16.25px]">
-                    <img :src="entry.visual.check" alt="" width="14" height="14" class="mt-1 block size-14 shrink-0" loading="lazy" decoding="async">
+                    <ThemeImg :src="entry.visual.check" alt="" width="14" height="14" class="mt-1 block size-14 shrink-0" loading="lazy" decoding="async" />
                     <span class="min-w-0">{{ feature }}</span>
                   </li>
                 </ul>
@@ -335,29 +334,29 @@ function checkoutOptions(): Record<string, string> {
           </PageState>
         </section>
 
-        <div class="flex rounded-[16px] border border-[#f0f2f6] bg-white px-32 py-20 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+        <div class="flex rounded-[16px] border border-line-f0f2f6 bg-paint-ffffff px-32 py-20 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
           <div
             v-for="(item, index) in engagements"
             :key="item.titleKey"
             class="flex min-w-0 flex-1 items-center gap-16"
-            :class="index > 0 ? 'border-l border-[#f0f2f6] pl-32' : ''"
+            :class="index > 0 ? 'border-l border-line-f0f2f6 pl-32' : ''"
           >
-            <img v-if="item.image" :src="item.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
+            <ThemeImg v-if="item.image" :src="item.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
             <span v-else class="flex size-48 shrink-0 items-center justify-center rounded-full" :class="item.bg">
-              <img :src="`${HOME}/${item.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async">
+              <ThemeImg :src="`${HOME}/${item.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async" />
             </span>
             <div class="min-w-0">
               <p class="m-0 text-[14px] leading-21 font-bold">{{ item.titre }}</p>
-              <p class="m-0 text-[13px] leading-[19.5px] text-[#525252]">{{ item.texte }}</p>
+              <p class="m-0 text-[13px] leading-[19.5px] text-ink-525252">{{ item.texte }}</p>
             </div>
           </div>
         </div>
       </div>
 
       <aside class="desktop-rail flex flex-col">
-        <div class="rounded-[16px] border border-[#f3f4f6] bg-white p-24">
+        <div class="rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff p-24">
           <h2 class="m-0 text-[17px] leading-[25.5px] font-bold">{{ texte('types_title') ?? $t('desktop.logement.typeTitle') }}</h2>
-          <p class="m-0 pt-4 text-[13px] leading-[19.5px] text-[#202020]">{{ texte('types_text') ?? $t('desktop.logement.typeSubtitle') }}</p>
+          <p class="m-0 pt-4 text-[13px] leading-[19.5px] text-ink-202020">{{ texte('types_text') ?? $t('desktop.logement.typeSubtitle') }}</p>
           <div class="flex flex-col gap-12 pt-24" role="radiogroup" :aria-label="$t('desktop.logement.typeTitle')">
             <button
               v-for="item in typesLogement"
@@ -365,36 +364,36 @@ function checkoutOptions(): Record<string, string> {
               type="button"
               role="radio"
               :aria-checked="selectedType === item.id"
-              class="relative flex w-full cursor-pointer items-center gap-16 rounded-[16px] border bg-white p-12 text-left"
-              :class="selectedType === item.id ? 'border-[#fe5358]' : 'border-[#f2f4f8]'"
+              class="relative flex w-full cursor-pointer items-center gap-16 rounded-[16px] border bg-paint-ffffff p-12 text-left"
+              :class="selectedType === item.id ? 'border-line-fe5358' : 'border-line-f2f4f8'"
               @click="selectedType = item.id"
             >
-              <img v-if="item.image" :src="item.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
+              <ThemeImg v-if="item.image" :src="item.image" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
               <span v-else class="flex size-48 shrink-0 items-center justify-center overflow-hidden rounded-full" :class="item.iconBg">
-                <img :src="`${HOME}/${item.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async">
+                <ThemeImg :src="`${HOME}/${item.icon}`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async" />
               </span>
               <span class="min-w-0 flex-1 pr-28">
                 <span class="block text-[15px] leading-[22.5px] font-semibold">{{ item.titre }}</span>
-                <span class="mt-2 block text-[12px] leading-[15px] text-[#6b7280]">{{ item.texte }}</span>
+                <span class="mt-2 block text-[12px] leading-[15px] text-ink-6b7280">{{ item.texte }}</span>
               </span>
               <span
                 class="absolute top-1/2 right-16 size-20 -translate-y-1/2 rounded-full border box-border"
-                :class="selectedType === item.id ? 'border-[#f60914]' : 'border-[#e5e7eb]'"
+                :class="selectedType === item.id ? 'border-line-f60914' : 'border-line-e5e7eb'"
                 aria-hidden="true"
               >
-                <span v-if="selectedType === item.id" class="absolute inset-[4px] rounded-full bg-[#f60914]" />
+                <span v-if="selectedType === item.id" class="absolute inset-[4px] rounded-full bg-paint-f60914" />
               </span>
             </button>
           </div>
         </div>
 
-        <div class="mt-24 flex items-start gap-16 rounded-[16px] bg-[#fef2f3] p-24">
-          <img v-if="icone('engage', 0)" :src="icone('engage', 0)!" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async">
-          <span v-else class="flex size-48 shrink-0 items-center justify-center rounded-full bg-[#fee9ea]">
-            <img :src="`${ICON}/engage-shield.svg`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async">
+        <div class="mt-24 flex items-start gap-16 rounded-[16px] bg-paint-fef2f3 p-24">
+          <ThemeImg v-if="icone('engage', 0)" :src="icone('engage', 0)!" alt="" width="48" height="48" class="block size-48 shrink-0" loading="lazy" decoding="async" />
+          <span v-else class="flex size-48 shrink-0 items-center justify-center rounded-full bg-paint-fee9ea">
+            <ThemeImg :src="`${ICON}/engage-shield.svg`" alt="" width="20" height="20" class="block size-20" loading="lazy" decoding="async" />
           </span>
           <div>
-            <p class="m-0 text-[15px] leading-[22.5px] font-bold text-[#252525]">{{ texte('engage_title') ?? $t('housing.intro.engageTitle') }}</p>
+            <p class="m-0 text-[15px] leading-[22.5px] font-bold text-ink-252525">{{ texte('engage_title') ?? $t('housing.intro.engageTitle') }}</p>
             <p class="m-0 pt-4 text-[13px] leading-[21px] whitespace-pre-line">{{ texte('engage_text') ?? $t('housing.intro.engageDesc') }}</p>
           </div>
         </div>

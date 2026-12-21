@@ -38,17 +38,17 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
 
 <template>
   <!-- Canevas 1728 · gutters 150 des deux côtés · image 748 fixe · pas de `lg:`. -->
-  <div class="desktop-canvas flex min-h-0 flex-row overflow-hidden bg-white pr-[var(--q-desktop-gutter)]">
+  <div class="desktop-canvas flex min-h-0 flex-row overflow-hidden bg-paint-ffffff pr-[var(--q-desktop-gutter)]">
     <section
-      class="box-border flex h-full w-[calc(var(--q-desktop-gutter)+680px)] shrink-0 flex-col justify-center overflow-y-auto bg-white py-24 pr-32 pl-[var(--q-desktop-gutter)]"
+      class="box-border flex h-full w-[calc(var(--q-desktop-gutter)+680px)] shrink-0 flex-col justify-center overflow-y-auto bg-paint-ffffff py-24 pr-32 pl-[var(--q-desktop-gutter)]"
     >
       <div class="flex w-full flex-col gap-7">
         <div class="w-full">
-          <h1 class="m-0 text-[43px] leading-40 font-semibold whitespace-nowrap text-black">
+          <h1 class="m-0 text-[43px] leading-40 font-semibold whitespace-nowrap text-ink-000000">
             {{ $t('desktop.auth.welcomeBefore') }}
-            <span class="text-[#fd1d36]">{{ $t('desktop.auth.welcomeAccent') }}</span>
+            <span class="text-ink-fd1d36">{{ $t('desktop.auth.welcomeAccent') }}</span>
           </h1>
-          <p class="m-0 pt-12 text-exact-16 leading-[19.5px] font-medium whitespace-nowrap text-black">
+          <p class="m-0 pt-12 text-exact-16 leading-[19.5px] font-medium whitespace-nowrap text-ink-000000">
             {{ $t('desktop.auth.welcomeDesc') }}
           </p>
         </div>
@@ -78,7 +78,7 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
         </QAlert>
 
         <div class="flex w-full flex-col gap-12 pt-24">
-          <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-black">
+          <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-ink-000000">
             {{ $t('desktop.auth.socialTitle') }}
           </p>
           <div class="flex gap-10">
@@ -96,15 +96,15 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
         </div>
 
         <div class="flex items-center py-20">
-          <span aria-hidden="true" class="h-px flex-1 bg-[#e3e5ef]" />
-          <span class="px-14 text-base leading-16 font-semibold text-[#646b8c] uppercase">{{ $t('auth.or') }}</span>
-          <span aria-hidden="true" class="h-px flex-1 bg-[#e3e5ef]" />
+          <span aria-hidden="true" class="h-px flex-1 bg-paint-e3e5ef" />
+          <span class="px-14 text-base leading-16 font-semibold text-ink-646b8c uppercase">{{ $t('auth.or') }}</span>
+          <span aria-hidden="true" class="h-px flex-1 bg-paint-e3e5ef" />
         </div>
 
         <form class="w-full" novalidate @submit.prevent="emit('submit')">
           <div class="flex flex-col gap-18">
             <div class="flex flex-col gap-16">
-              <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-black">
+              <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-ink-000000">
                 {{ $t('desktop.auth.emailTitle') }}
               </p>
               <div class="flex flex-col">
@@ -143,10 +143,10 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
             </div>
 
             <div class="flex items-center justify-between pt-4">
-              <label class="flex cursor-pointer items-center gap-8 text-md leading-[16.5px] font-semibold text-black">
+              <label class="flex cursor-pointer items-center gap-8 text-md leading-[16.5px] font-semibold text-ink-000000">
                 <input
                   type="checkbox"
-                  class="size-16 accent-[#fe1334]"
+                  class="size-16 accent-ink-fe1334"
                   :checked="rememberMe"
                   @change="emit('update:rememberMe', ($event.target as HTMLInputElement).checked)"
                 >
@@ -154,7 +154,7 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
               </label>
               <NuxtLink
                 :to="localePath('/mot-de-passe')"
-                class="text-xl leading-[16.5px] font-medium text-[#0051bd] no-underline"
+                class="text-xl leading-[16.5px] font-medium text-ink-0051bd no-underline"
               >
                 {{ $t('auth.forgotPassword') }}
               </NuxtLink>
@@ -163,7 +163,7 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
             <button
               type="submit"
               :disabled="submitting"
-              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-[#fc1333] px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-paint-fc1333 px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               <QSpinner v-if="submitting" size="sm" class="text-white" />
               <template v-else>
@@ -179,7 +179,7 @@ const socialOrder: SocialProvider[] = ['facebook', 'google', 'linkedin']
         </div>
 
         <!-- 567:6028 -->
-        <p class="m-0 flex items-center justify-center gap-8 pt-32 text-lg leading-16 font-medium text-[#535a83]">
+        <p class="m-0 flex items-center justify-center gap-8 pt-32 text-lg leading-16 font-medium text-ink-535a83">
           <QIcon name="ic-shield" :size="26" />
           {{ $t('desktop.auth.secureNote') }}
         </p>

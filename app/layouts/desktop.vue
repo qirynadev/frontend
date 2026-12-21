@@ -27,7 +27,7 @@ const shellAuthColumn = computed(() =>
     id="q-shell-desktop"
     class="flex flex-col"
     :class="[
-      shellAuthCard ? 'bg-[#f2f1f6]' : 'bg-white',
+      shellAuthCard ? 'bg-paint-f2f1f6' : 'bg-paint-ffffff',
       showFooter ? '' : 'is-locked',
     ]"
   >

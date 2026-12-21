@@ -98,46 +98,45 @@ function actionWhen(iso: string | null): string | null {
       <div class="flex flex-wrap items-start gap-32">
         <!-- Colonne gauche -->
         <div class="flex min-w-0 flex-[1_1_560px] flex-col">
-          <section class="relative h-211 w-full overflow-hidden rounded-[16px] border border-[#f5f7f9] bg-white">
+          <section class="relative h-211 w-full overflow-hidden rounded-[16px] border border-line-f5f7f9 bg-paint-ffffff">
             <div class="absolute top-66 left-32 z-1 flex max-w-576 flex-col">
               <div class="flex items-center gap-12">
                 <span class="relative h-40 w-36 shrink-0 overflow-hidden">
-                  <img
+                  <ThemeImg
                     src="/img/desktop/logo-nav.png"
                     alt=""
                     width="36"
                     height="40"
                     loading="lazy"
                     decoding="async"
-                    class="absolute top-[-13%] left-0 block h-[125%] w-[372%] max-w-none object-cover"
-                  >
+                    class="absolute top-[-13%] left-0 block h-[125%] w-[372%] max-w-none object-cover" />
                 </span>
-                <h1 class="m-0 text-[30px] leading-36 font-bold text-[#1a1d2b]">
+                <h1 class="m-0 text-[30px] leading-36 font-bold text-ink-1a1d2b">
                   {{ $t('myProject.title') }}
                 </h1>
               </div>
-              <p class="m-0 mt-16 max-w-[475px] text-[17px] leading-[27.625px] font-normal text-[#1a1d2b]">
+              <p class="m-0 mt-16 max-w-[475px] text-[17px] leading-[27.625px] font-normal text-ink-1a1d2b">
                 {{ $t('desktop.monProjet.introLine1') }}<br>
                 {{ $t('desktop.monProjet.introLine2') }}
               </p>
             </div>
             <div class="pointer-events-none absolute top-[-20px] right-0 h-269 w-[min(345px,42%)] overflow-hidden" aria-hidden="true">
-              <NuxtImg
+              <ThemeImg
+                optimize
                 :src="`${ASSET}/hero.png`"
                 alt=""
                 width="345"
                 height="269"
                 format="webp"
-                class="block size-full object-contain object-center"
-              />
+                class="block size-full object-contain object-center" />
             </div>
           </section>
 
-          <div class="mt-16 flex w-full flex-col overflow-hidden rounded-[16px] border border-[#f3f4f6] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+          <div class="mt-16 flex w-full flex-col overflow-hidden rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
             <article
               v-for="(item, index) in cards"
               :key="item.id"
-              class="flex items-center gap-24 border-[#f9fafb]"
+              class="flex items-center gap-24 border-line-f9fafb"
               :class="[
                 index === 0 ? 'p-24' : 'px-24 py-10',
                 index < cards.length - 1 ? 'border-b border-solid' : '',
@@ -151,27 +150,26 @@ function actionWhen(iso: string | null): string | null {
                   class="overflow-clip"
                   :class="chrome(item).iconKind === 'badge' ? 'size-64' : 'size-32'"
                 >
-                  <img
+                  <ThemeImg
                     :src="chrome(item).icon"
                     alt=""
                     :width="chrome(item).iconKind === 'badge' ? 64 : 32"
                     :height="chrome(item).iconKind === 'badge' ? 64 : 32"
                     class="block size-full"
                     loading="lazy"
-                    decoding="async"
-                  >
+                    decoding="async" />
                 </span>
               </span>
 
               <div class="flex min-w-0 flex-1 flex-wrap items-center gap-16">
                 <div class="flex min-w-0 flex-1 flex-col">
                   <div class="flex flex-wrap items-center gap-12">
-                    <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-[#1a1d2b]">
+                    <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-ink-1a1d2b">
                       {{ $t(chrome(item).titleKey) }}
                     </h2>
                     <span
                       v-if="isDone(item)"
-                      class="rounded-[6px] bg-[#dcfce7] px-10 py-2 text-[11px] leading-[16.5px] font-semibold text-[#15803d]"
+                      class="rounded-[6px] bg-paint-dcfce7 px-10 py-2 text-[11px] leading-[16.5px] font-semibold text-ink-15803d"
                     >
                       {{ $t('myProject.statusDone') }}
                     </span>
@@ -186,19 +184,19 @@ function actionWhen(iso: string | null): string | null {
                       {{ $t(item.statusKey) }}
                     </span>
                   </div>
-                  <p class="m-0 mt-6 max-w-[240px] text-[14px] leading-[17.5px] font-medium text-[rgba(26,29,43,0.8)] whitespace-pre-line">
+                  <p class="m-0 mt-6 max-w-[240px] text-[14px] leading-[17.5px] font-medium text-ink-1a1d2b/80 whitespace-pre-line">
                     {{ item.sub }}
                   </p>
-                  <p v-if="item.advisorName" class="m-0 mt-12 flex items-center gap-6 text-[12px] leading-18 font-normal text-[#6b7280]">
+                  <p v-if="item.advisorName" class="m-0 mt-12 flex items-center gap-6 text-[12px] leading-18 font-normal text-ink-6b7280">
                     <span class="size-14 shrink-0 overflow-clip">
-                      <img :src="`${ASSET}/icon-advisor.svg`" alt="" width="14" height="14" class="block size-full" loading="lazy" decoding="async">
+                      <ThemeImg :src="`${ASSET}/icon-advisor.svg`" alt="" width="14" height="14" class="block size-full" loading="lazy" decoding="async" />
                     </span>
                     {{ $t('desktop.monProjet.advisor', { name: item.advisorName }) }}
                   </p>
                 </div>
 
                 <div class="flex min-w-80 flex-1 items-center gap-16">
-                  <span class="h-6 min-w-0 flex-1 overflow-hidden rounded-full bg-[#f3f4f6]">
+                  <span class="h-6 min-w-0 flex-1 overflow-hidden rounded-full bg-paint-f3f4f6">
                     <span
                       class="block h-6 rounded-full"
                       :style="{
@@ -207,7 +205,7 @@ function actionWhen(iso: string | null): string | null {
                       }"
                     />
                   </span>
-                  <span class="w-36 shrink-0 text-right text-[14px] leading-20 font-bold text-[#1a1d2b]">
+                  <span class="w-36 shrink-0 text-right text-[14px] leading-20 font-bold text-ink-1a1d2b">
                     {{ item.progressPercent ?? 0 }}%
                   </span>
                 </div>
@@ -217,14 +215,14 @@ function actionWhen(iso: string | null): string | null {
                     :is="item.hasOrder ? NuxtLink : 'span'"
                     :to="item.hasOrder ? localePath(item.to) : undefined"
                     class="inline-flex items-center justify-center gap-8 rounded-[10px] border border-solid px-20 py-10 text-[14px] leading-20 font-semibold no-underline"
-                    :class="item.hasOrder ? 'border-[#fc8994] text-[#fd001a]' : 'cursor-default border-[#e5e7eb] text-[#9ca3af]'"
+                    :class="item.hasOrder ? 'border-line-fc8994 text-ink-fd001a' : 'cursor-default border-line-e5e7eb text-ink-9ca3af'"
                   >
                     {{ $t('desktop.monProjet.seeDetails') }}
                     <span v-if="item.hasOrder" class="size-16 shrink-0 overflow-clip">
-                      <img :src="`${ASSET}/icon-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+                      <ThemeImg :src="`${ASSET}/icon-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
                     </span>
                   </component>
-                  <p v-if="item.updatedAt" class="m-0 mt-8 text-[12px] leading-18 font-medium text-[#303030]">
+                  <p v-if="item.updatedAt" class="m-0 mt-8 text-[12px] leading-18 font-medium text-ink-303030">
                     {{ $t('myProject.updatedDaysAgo', daysSince(item.updatedAt)) }}
                   </p>
                 </div>
@@ -235,20 +233,20 @@ function actionWhen(iso: string | null): string | null {
 
         <!-- Colonne droite -->
         <div class="flex w-full min-w-0 flex-[1_1_320px] flex-col max-w-[429px]">
-          <section class="rounded-[16px] border border-[#f3f5fb] bg-white p-24 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-            <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-[#1a1d2b]">
+          <section class="rounded-[16px] border border-line-f3f5fb bg-paint-ffffff p-24 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+            <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-ink-1a1d2b">
               {{ $t('desktop.monProjet.overview') }}
             </h2>
             <div class="mt-24 flex items-center gap-24">
               <div
                 class="relative size-[110px] shrink-0 rounded-full"
-                :style="{ background: `conic-gradient(#ef4444 ${props.globalPercent}%, #f3f4f6 0)` }"
+                :style="{ background: `conic-gradient(#ef4444 ${props.globalPercent}%, var(--color-paint-f3f4f6) 0)` }"
                 role="img"
                 :aria-label="`${props.globalPercent}%`"
               >
-                <div class="absolute inset-[12px] flex flex-col items-center justify-center rounded-full bg-white">
-                  <span class="text-[20px] leading-32 font-semibold text-[#1a1d2b]">{{ props.globalPercent }}%</span>
-                  <span class="max-w-59 text-center text-[8px] leading-[13.75px] font-medium text-[#9ca3af]">
+                <div class="absolute inset-[12px] flex flex-col items-center justify-center rounded-full bg-paint-ffffff">
+                  <span class="text-[20px] leading-32 font-semibold text-ink-1a1d2b">{{ props.globalPercent }}%</span>
+                  <span class="max-w-59 text-center text-[8px] leading-[13.75px] font-medium text-ink-9ca3af">
                     {{ $t('desktop.monProjet.globalProgress') }}
                   </span>
                 </div>
@@ -261,11 +259,11 @@ function actionWhen(iso: string | null): string | null {
                 >
                   <span class="flex min-w-0 items-center gap-10">
                     <span class="size-10 shrink-0 rounded-full" :style="{ background: row.dot }" />
-                    <span class="truncate text-[13px] leading-[19.5px] font-medium text-[#1a1d2b]">
+                    <span class="truncate text-[13px] leading-[19.5px] font-medium text-ink-1a1d2b">
                       {{ $t(row.legendKey) }}
                     </span>
                   </span>
-                  <span class="shrink-0 text-[13px] leading-[19.5px] font-bold text-[#1a1d2b]">
+                  <span class="shrink-0 text-[13px] leading-[19.5px] font-bold text-ink-1a1d2b">
                     {{ row.percent }}%
                   </span>
                 </li>
@@ -273,18 +271,18 @@ function actionWhen(iso: string | null): string | null {
             </div>
           </section>
 
-          <section class="mt-24 flex flex-col rounded-[16px] border border-[#f3f4f6] bg-white p-24 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-            <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-[#1a1d2b]">
+          <section class="mt-24 flex flex-col rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff p-24 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+            <h2 class="m-0 text-[17px] leading-[25.5px] font-bold text-ink-1a1d2b">
               {{ $t('desktop.monProjet.nextActions') }}
             </h2>
-            <p v-if="nextActions.length === 0" class="m-0 mt-24 text-[13px] leading-[19.5px] text-[#6b7280]">
+            <p v-if="nextActions.length === 0" class="m-0 mt-24 text-[13px] leading-[19.5px] text-ink-6b7280">
               {{ $t('desktop.monProjet.emptyActions') }}
             </p>
             <ul v-else class="m-0 mt-24 flex list-none flex-col p-0">
               <li
                 v-for="(item, index) in nextActions"
                 :key="item.id"
-                class="border-[#eaeaf5]"
+                class="border-line-eaeaf5"
                 :class="index > 0 ? 'mt-10 border-t border-solid pt-16' : ''"
               >
                 <component
@@ -298,34 +296,33 @@ function actionWhen(iso: string | null): string | null {
                     :style="{ background: chrome(item).actionIconBg }"
                   >
                     <span class="size-20 overflow-clip">
-                      <img
+                      <ThemeImg
                         :src="chrome(item).actionIcon"
                         alt=""
                         width="20"
                         height="20"
                         class="block size-full"
                         loading="lazy"
-                        decoding="async"
-                      >
+                        decoding="async" />
                     </span>
                   </span>
                   <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="text-[13px] leading-[19.5px] font-bold text-[#1a1d2b]">
+                    <span class="text-[13px] leading-[19.5px] font-bold text-ink-1a1d2b">
                       {{ $t(chrome(item).titleKey) }}
                     </span>
-                    <span class="mt-2 truncate text-[12px] leading-18 font-normal text-[#2c2c2c]">
+                    <span class="mt-2 truncate text-[12px] leading-18 font-normal text-ink-2c2c2c">
                       {{ item.sub }}
                     </span>
                   </span>
                   <span class="flex shrink-0 items-center gap-12">
-                    <span v-if="actionWhen(item.updatedAt)" class="flex items-center gap-6 text-[11px] leading-[16.5px] font-medium text-[#2c2c2c]">
+                    <span v-if="actionWhen(item.updatedAt)" class="flex items-center gap-6 text-[11px] leading-[16.5px] font-medium text-ink-2c2c2c">
                       <span class="size-12 overflow-clip">
-                        <img :src="`${ASSET}/icon-clock.svg`" alt="" width="12" height="12" class="block size-full" loading="lazy" decoding="async">
+                        <ThemeImg :src="`${ASSET}/icon-clock.svg`" alt="" width="12" height="12" class="block size-full" loading="lazy" decoding="async" />
                       </span>
                       {{ actionWhen(item.updatedAt) }}
                     </span>
                     <span v-if="item.hasOrder" class="size-16 overflow-clip">
-                      <img :src="`${ASSET}/icon-chevron.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+                      <ThemeImg :src="`${ASSET}/icon-chevron.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
                     </span>
                   </span>
                 </component>
@@ -335,25 +332,25 @@ function actionWhen(iso: string | null): string | null {
         </div>
       </div>
 
-      <aside class="relative mt-18 flex min-h-137 items-center justify-between gap-24 overflow-hidden rounded-[24px] border border-[#fef2f2] bg-gradient-to-r from-[#fdf0f1] to-[#fef5f5] py-32 pl-32 pr-180 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+      <aside class="relative mt-18 flex min-h-137 items-center justify-between gap-24 overflow-hidden rounded-[24px] border border-line-fef2f2 bg-gradient-to-r from-paint-fdf0f1 to-paint-fef5f5 py-32 pl-32 pr-180 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
         <div class="flex min-w-0 items-center gap-20">
           <span class="shrink-0 text-[56px] leading-84" aria-hidden="true">🏆</span>
           <div class="min-w-0">
-            <p class="m-0 text-[20px] leading-28 font-bold text-[#1a1d2b]">
+            <p class="m-0 text-[20px] leading-28 font-bold text-ink-1a1d2b">
               {{ $t('desktop.monProjet.ctaTitle') }}
             </p>
-            <p class="m-0 mt-4 text-[15px] leading-[22.5px] font-normal text-[rgba(26,29,43,0.7)]">
+            <p class="m-0 mt-4 text-[15px] leading-[22.5px] font-normal text-ink-1a1d2b/70">
               {{ $t('desktop.monProjet.ctaDesc') }}
             </p>
           </div>
         </div>
         <NuxtLink
           :to="localePath('/')"
-          class="relative z-1 inline-flex shrink-0 items-center justify-center gap-8 rounded-[12px] bg-[#f8011f] px-24 py-12 text-[16px] leading-24 font-semibold text-white no-underline shadow-[0_1px_1px_rgba(239,68,68,0.2)]"
+          class="relative z-1 inline-flex shrink-0 items-center justify-center gap-8 rounded-[12px] bg-paint-f8011f px-24 py-12 text-[16px] leading-24 font-semibold text-white no-underline shadow-[0_1px_1px_rgba(239,68,68,0.2)]"
         >
           {{ $t('desktop.monProjet.ctaButton') }}
           <span class="size-20 overflow-clip">
-            <img :src="`${ASSET}/icon-cta-arrow.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+            <ThemeImg :src="`${ASSET}/icon-cta-arrow.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
           </span>
         </NuxtLink>
         <div class="pointer-events-none absolute top-25 right-32 flex opacity-80" aria-hidden="true">
