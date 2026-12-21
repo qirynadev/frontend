@@ -80,7 +80,7 @@ const domaines = computed(() =>
       titre: area.title,
       icone: visuel?.icon ?? area.icon,
       /** Sans visuel de maquette, l'icône administrée est posée telle quelle. */
-      pastille: visuel?.kind === 'circle' ? (visuel.bg ?? 'bg-[#f3f5fe]') : null,
+      pastille: visuel?.kind === 'circle' ? (visuel.bg ?? 'bg-paint-f3f5fe') : null,
     }
   }),
 )
@@ -157,7 +157,7 @@ const logosEcoles = computed(() => {
 </script>
 
 <template>
-  <div class="flex w-full flex-col items-center bg-white pb-30 text-[#1a1d2b]">
+  <div class="flex w-full flex-col items-center bg-paint-ffffff pb-30 text-ink-1a1d2b">
     <!--
       Hero 503 · chevauche le bloc suivant de 36 px. Colonne flex : le contenu
       prend toute la hauteur (un `h-full` ne s'appliquait pas sous un simple
@@ -165,8 +165,8 @@ const logosEcoles = computed(() => {
       Centrage vertical dans la partie visible : 32 px en haut, 32 + 36 px en bas
       pour le chevauchement.
     -->
-    <section class="relative mb-[-36px] flex min-h-[503px] w-full flex-col overflow-hidden bg-white">
-      <img
+    <section class="relative mb-[-36px] flex min-h-[503px] w-full flex-col overflow-hidden bg-paint-ffffff">
+      <ThemeImg
         v-if="destination.image"
         :src="destination.image"
         alt=""
@@ -174,8 +174,12 @@ const logosEcoles = computed(() => {
         height="503"
         class="pointer-events-none absolute inset-0 block size-full object-cover object-center"
         fetchpriority="high"
-        decoding="async"
-      >
+        decoding="async" />
+      <!-- Thème sombre : le titre devient clair, un voile sur la gauche de la photo le garde lisible (2026-12-21). -->
+      <div
+        v-if="destination.image"
+        class="q-theme-dark pointer-events-none absolute inset-0 bg-linear-to-r from-black/80 via-black/45 to-transparent"
+        aria-hidden="true" />
 
       <div class="desktop-boxed desktop-split relative flex-1 items-center justify-between pt-32 pb-68">
         <div class="flex min-w-0 flex-1 max-w-672 flex-col items-start justify-center pr-64">
@@ -184,21 +188,21 @@ const logosEcoles = computed(() => {
               <span
                 v-for="(segment, index) in titre"
                 :key="index"
-                :class="segment.emphasis ? 'text-[#ff1b40]' : 'text-[#1a1a1a]'"
+                :class="segment.emphasis ? 'text-ink-ff1b40' : 'text-ink-1a1a1a'"
               >{{ segment.text }}</span>
             </h1>
 
             <div class="flex w-full flex-col items-start gap-19">
-              <p v-if="destination.tagline" class="m-0 w-full max-w-504 text-[18px] leading-26 font-medium tracking-[-0.32px] text-black">
+              <p v-if="destination.tagline" class="m-0 w-full max-w-504 text-[18px] leading-26 font-medium tracking-[-0.32px] text-ink-000000">
                 {{ destination.tagline }}
               </p>
               <NuxtLink
                 :to="lienEcolesCta"
-                class="inline-flex items-center gap-12 rounded-[12px] bg-[#ff1b40] px-28 py-16 text-[16px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
+                class="inline-flex items-center gap-12 rounded-[12px] bg-paint-ff1b40 px-28 py-16 text-[16px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
               >
                 {{ textes.ctaLabel ?? $t('desktop.destinationPays.ctaExplore') }}
                 <span class="size-20 shrink-0 overflow-clip">
-                  <img :src="`${DESTINATION_ASSET}/arrow-right.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+                  <ThemeImg :src="`${DESTINATION_ASSET}/arrow-right.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
                 </span>
               </NuxtLink>
             </div>
@@ -206,11 +210,11 @@ const logosEcoles = computed(() => {
         </div>
 
         <!-- Panneau domaines : titres et liens réels -->
-        <aside v-if="domaines.length > 0" class="flex desktop-rail flex-col items-center gap-8 rounded-[9px] border border-[#d1d5db] bg-white px-16 pt-21 pb-16 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-          <h2 class="m-0 w-full text-center text-[20px] leading-28 font-semibold tracking-[-0.46px] text-[#040c3d]">
+        <aside v-if="domaines.length > 0" class="flex desktop-rail flex-col items-center gap-8 rounded-[9px] border border-line-d1d5db bg-paint-ffffff px-16 pt-21 pb-16 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+          <h2 class="m-0 w-full text-center text-[20px] leading-28 font-semibold tracking-[-0.46px] text-ink-040c3d">
             {{ textes.domainsTitle ?? $t('desktop.destinationPays.domainsTitle') }}
           </h2>
-          <p class="m-0 w-full text-center text-[14px] leading-21 font-medium tracking-[-0.154px] text-black">
+          <p class="m-0 w-full text-center text-[14px] leading-21 font-medium tracking-[-0.154px] text-ink-000000">
             {{ textes.domainsText ?? $t('desktop.destinationPays.domainsDesc') }}
           </p>
 
@@ -219,28 +223,28 @@ const logosEcoles = computed(() => {
               v-for="domaine in domaines"
               :key="domaine.id"
               :to="lienDomaine(domaine.slug)"
-              class="flex items-center gap-8 rounded-[10px] border border-[#d1d5db] bg-white px-10 py-12 text-inherit no-underline"
+              class="flex items-center gap-8 rounded-[10px] border border-line-d1d5db bg-paint-ffffff px-10 py-12 text-inherit no-underline"
             >
               <span
                 v-if="domaine.pastille"
                 :class="['flex size-32 shrink-0 items-center justify-center rounded-full', domaine.pastille]"
               >
-                <img v-if="domaine.icone" :src="domaine.icone" alt="" width="18" height="18" class="block size-18 object-contain" loading="lazy" decoding="async">
+                <ThemeImg v-if="domaine.icone" :src="domaine.icone" alt="" width="18" height="18" class="block size-18 object-contain" loading="lazy" decoding="async" />
               </span>
               <span v-else class="size-32 shrink-0 overflow-clip">
-                <img v-if="domaine.icone" :src="domaine.icone" alt="" width="32" height="32" class="block size-full object-contain" loading="lazy" decoding="async">
+                <ThemeImg v-if="domaine.icone" :src="domaine.icone" alt="" width="32" height="32" class="block size-full object-contain" loading="lazy" decoding="async" />
               </span>
 
               <span class="flex min-w-0 flex-1 flex-col">
-                <span class="truncate text-[13px] leading-[17.5px] font-semibold text-[#040c3d]">{{ domaine.titre }}</span>
-                <span class="text-[11px] leading-14 font-normal text-[#6b7280]">
+                <span class="truncate text-[13px] leading-[17.5px] font-semibold text-ink-040c3d">{{ domaine.titre }}</span>
+                <span class="text-[11px] leading-14 font-normal text-ink-6b7280">
                   {{ $t('desktop.destinationPays.domainSchools', { count: areas.find(a => a.slug === domaine.slug)?.schoolCount ?? 0 }) }}
                 </span>
               </span>
 
               <span class="flex h-16 w-20 shrink-0 items-center justify-center pr-4">
                 <span class="relative size-16 overflow-clip">
-                  <img :src="`${DESTINATION_ASSET}/domain/chevron.svg`" alt="" width="6" height="10" class="absolute top-1/4 left-[37.5%] h-1/2 w-1/4 max-w-none" loading="lazy" decoding="async">
+                  <ThemeImg :src="`${DESTINATION_ASSET}/domain/chevron.svg`" alt="" width="6" height="10" class="absolute top-1/4 left-[37.5%] h-1/2 w-1/4 max-w-none" loading="lazy" decoding="async" />
                 </span>
               </span>
             </NuxtLink>
@@ -252,23 +256,23 @@ const logosEcoles = computed(() => {
     <!-- Stats + pourquoi + réassurance | écoles + CTA -->
     <div class="desktop-boxed desktop-split relative z-10 w-full items-stretch">
       <div class="flex min-w-0 flex-1 flex-col gap-25">
-        <div v-if="statistiques.length > 0" class="flex w-full items-center justify-center gap-15 rounded-[9px] border border-[#d1d5db] bg-white px-21 py-18 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+        <div v-if="statistiques.length > 0" class="flex w-full items-center justify-center gap-15 rounded-[9px] border border-line-d1d5db bg-paint-ffffff px-21 py-18 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
           <template v-for="(stat, index) in statistiques" :key="stat.label">
-            <div v-if="index > 0" class="h-64 w-px shrink-0 bg-[#d1d5db]" aria-hidden="true" />
+            <div v-if="index > 0" class="h-64 w-px shrink-0 bg-paint-d1d5db" aria-hidden="true" />
             <div class="flex min-w-0 flex-1 items-start justify-center gap-10">
               <span class="size-45 shrink-0 overflow-clip">
-                <img :src="stat.icone" alt="" width="45" height="45" class="block size-full" loading="lazy" decoding="async">
+                <ThemeImg :src="stat.icone" alt="" width="45" height="45" class="block size-full" loading="lazy" decoding="async" />
               </span>
               <div class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                <p class="m-0 text-[16px] leading-26 font-semibold tracking-[0.208px] text-[#040c3d]">{{ stat.value }}</p>
-                <p class="m-0 text-[14px] leading-15 font-normal text-black">{{ stat.label }}</p>
+                <p class="m-0 text-[16px] leading-26 font-semibold tracking-[0.208px] text-ink-040c3d">{{ stat.value }}</p>
+                <p class="m-0 text-[14px] leading-15 font-normal text-ink-000000">{{ stat.label }}</p>
               </div>
             </div>
           </template>
         </div>
 
         <div class="flex w-full flex-col gap-20">
-          <h2 class="m-0 text-[20px] leading-28 font-semibold tracking-[-0.46px] text-[#040c3d]">
+          <h2 class="m-0 text-[20px] leading-28 font-semibold tracking-[-0.46px] text-ink-040c3d">
             {{ textes.whyTitle ?? $t('desktop.destinationPays.whyTitle', { pays: destination.title }) }}
           </h2>
 
@@ -277,37 +281,37 @@ const logosEcoles = computed(() => {
             <article
               v-for="argument in argumentsPays"
               :key="argument.titre"
-              class="flex flex-col gap-8 rounded-[16px] border border-[#d1d5db] bg-white p-16 first:rounded-[9px]"
+              class="flex flex-col gap-8 rounded-[16px] border border-line-d1d5db bg-paint-ffffff p-16 first:rounded-[9px]"
             >
               <div class="flex items-center gap-6">
                 <span class="size-36 shrink-0 overflow-clip">
-                  <img :src="argument.icone" alt="" width="36" height="36" class="block size-full" loading="lazy" decoding="async">
+                  <ThemeImg :src="argument.icone" alt="" width="36" height="36" class="block size-full" loading="lazy" decoding="async" />
                 </span>
-                <h3 class="m-0 min-w-0 text-[13px] leading-16 font-bold tracking-[-0.5px] whitespace-nowrap text-[#040c3d]">
+                <h3 class="m-0 min-w-0 text-[13px] leading-16 font-bold tracking-[-0.5px] whitespace-nowrap text-ink-040c3d">
                   {{ argument.titre }}
                 </h3>
               </div>
-              <p class="m-0 text-[14px] leading-[19.5px] font-normal text-black">{{ argument.description }}</p>
+              <p class="m-0 text-[14px] leading-[19.5px] font-normal text-ink-000000">{{ argument.description }}</p>
             </article>
           </div>
-          <div v-else-if="destination.description" class="rounded-[16px] border border-[#f3f4f6] bg-white p-24">
+          <div v-else-if="destination.description" class="rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff p-24">
             <RichText :content="destination.description" size="sm" class="block" />
           </div>
         </div>
 
         <div
-          class="flex min-h-108 min-w-0 w-full items-center rounded-[9px] border border-[#d1d5db] bg-white px-21 py-18"
+          class="flex min-h-108 min-w-0 w-full items-center rounded-[9px] border border-line-d1d5db bg-paint-ffffff px-21 py-18"
           :aria-label="$t('trust.label')"
         >
           <div class="flex min-w-0 w-full items-center">
             <template v-for="(item, index) in reassurance" :key="item.labelKey">
               <div
                 v-if="index > 0"
-                class="h-49 w-px shrink-0 bg-[#d1d5db]"
+                class="h-49 w-px shrink-0 bg-paint-d1d5db"
                 aria-hidden="true"
               />
               <div class="flex min-w-0 flex-1 items-center justify-center gap-12">
-                <img
+                <ThemeImg
                   v-if="item.image"
                   :src="item.image"
                   alt=""
@@ -315,16 +319,15 @@ const logosEcoles = computed(() => {
                   height="40"
                   class="block size-40 shrink-0"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
                 <span
                   v-else
                   class="flex size-40 shrink-0 items-center justify-center"
-                  :class="item.circled ? 'rounded-full bg-[#def5e3]' : ''"
+                  :class="item.circled ? 'rounded-full bg-paint-def5e3' : ''"
                 >
                   <QIcon :name="item.icon" :size="item.circled ? 24 : 40" />
                 </span>
-                <p class="m-0 text-[14px] leading-[18px] font-semibold text-[#040c3d]">
+                <p class="m-0 text-[14px] leading-[18px] font-semibold text-ink-040c3d">
                   {{ item.label }}
                 </p>
               </div>
@@ -334,45 +337,45 @@ const logosEcoles = computed(() => {
       </div>
 
       <div class="flex desktop-rail flex-col justify-between gap-25">
-        <aside v-if="logosEcoles.length > 0" class="flex flex-1 flex-col gap-32 rounded-[9px] border border-[#d1d5db] bg-white px-16 pt-21 pb-16 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-          <h2 class="m-0 text-center text-[20px] leading-[25.5px] font-semibold tracking-[-0.442px] text-[#040c3d]">
+        <aside v-if="logosEcoles.length > 0" class="flex flex-1 flex-col gap-32 rounded-[9px] border border-line-d1d5db bg-paint-ffffff px-16 pt-21 pb-16 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+          <h2 class="m-0 text-center text-[20px] leading-[25.5px] font-semibold tracking-[-0.442px] text-ink-040c3d">
             {{ textes.schoolsTitle ?? $t('desktop.destinationPays.schoolsTitle', { pays: destination.title }) }}
           </h2>
           <div class="grid grid-cols-4 gap-12">
             <div
               v-for="ecole in logosEcoles"
               :key="ecole.id"
-              class="flex h-95 items-center justify-center rounded-[12px] border border-[#d1d5db] bg-white p-5"
+              class="flex h-95 items-center justify-center rounded-[12px] border border-line-d1d5db bg-paint-ffffff p-5"
               :title="ecole.title"
             >
-              <img v-if="ecole.logo" :src="ecole.logo" :alt="ecole.title" class="max-h-56 max-w-full object-contain" loading="lazy" decoding="async">
-              <span v-else class="text-center text-[11px] leading-14 font-semibold text-[#040c3d]">{{ ecole.title }}</span>
+              <ThemeImg v-if="ecole.logo" :src="ecole.logo" :alt="ecole.title" class="max-h-56 max-w-full object-contain" loading="lazy" decoding="async" />
+              <span v-else class="text-center text-[11px] leading-14 font-semibold text-ink-040c3d">{{ ecole.title }}</span>
             </div>
           </div>
         </aside>
 
-        <div class="relative flex min-h-108 items-center justify-between overflow-hidden rounded-[9px] bg-[#192339] px-16 py-18 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]">
+        <div class="relative flex min-h-108 items-center justify-between overflow-hidden rounded-[9px] bg-paint-192339 px-16 py-18 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]">
           <div class="pointer-events-none absolute top-0 right-0 size-160 rounded-full bg-white/5 blur-[20px]" aria-hidden="true" />
           <div class="flex min-w-0 flex-1 items-center gap-10">
             <span class="size-40 shrink-0 overflow-clip">
-              <img :src="`${DESTINATION_ASSET}/cta-icon.png`" alt="" width="40" height="40" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${DESTINATION_ASSET}/cta-icon.png`" alt="" width="40" height="40" class="block size-full" loading="lazy" decoding="async" />
             </span>
             <div class="flex min-w-0 flex-col gap-4">
               <p class="m-0 text-[14px] leading-18 font-normal tracking-[-0.24px] text-white">
                 {{ textes.bannerTitle ?? $t('desktop.destinationPays.ctaTitle') }}
               </p>
-              <p class="m-0 text-[13px] leading-16 font-normal tracking-[-0.078px] text-[#9ca3af]">
+              <p class="m-0 text-[13px] leading-16 font-normal tracking-[-0.078px] text-ink-9ca3af">
                 {{ textes.bannerText ?? $t('desktop.destinationPays.ctaDesc') }}
               </p>
             </div>
           </div>
           <NuxtLink
             :to="lienEcolesCta"
-            class="inline-flex shrink-0 items-center gap-8 rounded-[12px] bg-[#ff1b40] px-16 py-10 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
+            class="inline-flex shrink-0 items-center gap-8 rounded-[12px] bg-paint-ff1b40 px-16 py-10 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
           >
             {{ textes.bannerButton ?? $t('desktop.destinationPays.ctaButton') }}
             <span class="size-16 shrink-0 overflow-clip">
-              <img :src="`${DESTINATION_ASSET}/cta-pin.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${DESTINATION_ASSET}/cta-pin.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </NuxtLink>
         </div>

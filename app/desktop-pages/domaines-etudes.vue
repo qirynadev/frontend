@@ -135,10 +135,10 @@ function goPage(page: number) {
 }
 
 const trustItems = [
-  { icon: `${ASSET}/trust-1.svg`, bg: 'bg-[#ecfdf5]', titleKey: 'desktop.domaines.trust1Title', descKey: 'desktop.domaines.trust1Desc' },
-  { icon: `${ASSET}/trust-2.svg`, bg: 'bg-[#faf5ff]', titleKey: 'desktop.domaines.trust2Title', descKey: 'desktop.domaines.trust2Desc' },
-  { icon: `${ASSET}/trust-3.svg`, bg: 'bg-[#fff7ed]', titleKey: 'desktop.domaines.trust3Title', descKey: 'desktop.domaines.trust3Desc' },
-  { icon: `${ASSET}/trust-4.svg`, bg: 'bg-[#eff6ff]', titleKey: 'desktop.domaines.trust4Title', descKey: 'desktop.domaines.trust4Desc' },
+  { icon: `${ASSET}/trust-1.svg`, bg: 'bg-paint-ecfdf5', titleKey: 'desktop.domaines.trust1Title', descKey: 'desktop.domaines.trust1Desc' },
+  { icon: `${ASSET}/trust-2.svg`, bg: 'bg-paint-faf5ff', titleKey: 'desktop.domaines.trust2Title', descKey: 'desktop.domaines.trust2Desc' },
+  { icon: `${ASSET}/trust-3.svg`, bg: 'bg-paint-fff7ed', titleKey: 'desktop.domaines.trust3Title', descKey: 'desktop.domaines.trust3Desc' },
+  { icon: `${ASSET}/trust-4.svg`, bg: 'bg-paint-eff6ff', titleKey: 'desktop.domaines.trust4Title', descKey: 'desktop.domaines.trust4Desc' },
 ] as const
 
 </script>
@@ -149,14 +149,14 @@ const trustItems = [
     <div class="flex min-w-0 flex-1 flex-col gap-32 pr-25">
       <div class="flex w-full items-start justify-between">
         <div class="flex items-center gap-16">
-          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-[16px] bg-[#eef2ff]">
-            <img :src="`${ASSET}/header-icon.svg`" alt="" width="28" height="28" class="block size-28" loading="lazy" decoding="async">
+          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-[16px] bg-paint-eef2ff">
+            <ThemeImg :src="`${ASSET}/header-icon.svg`" alt="" width="28" height="28" class="block size-28" loading="lazy" decoding="async" />
           </span>
           <div class="flex flex-col gap-4">
-            <h1 class="m-0 text-[25px] leading-32 font-bold tracking-[-0.6px] text-black">
+            <h1 class="m-0 text-[25px] leading-32 font-bold tracking-[-0.6px] text-ink-000000">
               {{ title || $t('desktop.domaines.title') }}
             </h1>
-            <p class="m-0 text-[16px] leading-20 font-medium tracking-[-0.154px] text-[#6b7280]">
+            <p class="m-0 text-[16px] leading-20 font-medium tracking-[-0.154px] text-ink-6b7280">
               {{ subtitle || $t('desktop.domaines.subtitle') }}
             </p>
           </div>
@@ -164,26 +164,26 @@ const trustItems = [
         <div class="flex items-center gap-8">
           <button
             type="button"
-            class="flex size-40 shrink-0 items-center justify-center rounded-full border border-[#e5e7eb] bg-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+            class="flex size-40 shrink-0 items-center justify-center rounded-full border border-line-e5e7eb bg-paint-ffffff shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
             :aria-label="$t('desktop.domaines.prevDomains')"
             :disabled="!canShiftTabs || tabOffset === 0"
             :class="!canShiftTabs || tabOffset === 0 ? 'opacity-40' : 'cursor-pointer'"
             @click="prevTabs"
           >
             <span class="size-20 overflow-clip">
-              <img :src="`${ASSET}/nav-prev.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/nav-prev.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </button>
           <button
             type="button"
-            class="flex size-40 shrink-0 items-center justify-center rounded-full border border-[#e5e7eb] bg-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+            class="flex size-40 shrink-0 items-center justify-center rounded-full border border-line-e5e7eb bg-paint-ffffff shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
             :aria-label="$t('desktop.domaines.nextDomains')"
             :disabled="!canShiftTabs || tabOffset >= maxOffset"
             :class="!canShiftTabs || tabOffset >= maxOffset ? 'opacity-40' : 'cursor-pointer'"
             @click="nextTabs"
           >
             <span class="size-20 overflow-clip">
-              <img :src="`${ASSET}/nav-next.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/nav-next.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </button>
         </div>
@@ -193,12 +193,12 @@ const trustItems = [
         <button
           v-if="activeArea"
           type="button"
-          class="flex h-50 w-[calc((100%-36px)/4)] shrink-0 items-center justify-center gap-8 rounded-[6px] border border-[#232a4a] bg-[#232a4a] px-12 py-15 text-[16px] leading-20 font-medium tracking-[-0.154px] text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+          class="flex h-50 w-[calc((100%-36px)/4)] shrink-0 items-center justify-center gap-8 rounded-[6px] border border-line-232a4a bg-paint-232a4a px-12 py-15 text-[16px] leading-20 font-medium tracking-[-0.154px] text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
         >
           <Transition name="domain-pin" mode="out-in">
             <span :key="activeArea.id" class="flex min-w-0 items-center justify-center gap-8">
               <span class="size-16 shrink-0 overflow-clip">
-                <img
+                <ThemeImg
                   :src="tabIcon(activeArea)"
                   alt=""
                   width="16"
@@ -206,8 +206,7 @@ const trustItems = [
                   class="block size-full"
                   :class="invertTabIcon(activeArea) ? 'brightness-0 invert' : ''"
                   loading="lazy"
-                  decoding="async"
-                >
+                  decoding="async" />
               </span>
               <span class="truncate">{{ activeArea.title }}</span>
             </span>
@@ -228,20 +227,19 @@ const trustItems = [
                 v-for="area in trackAreas"
                 :key="area.id"
                 type="button"
-                class="flex h-50 shrink-0 cursor-pointer items-center justify-center gap-8 rounded-[6px] border border-[#f3f4f6] bg-white px-12 py-15 text-[16px] leading-20 font-medium tracking-[-0.154px] text-black shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+                class="flex h-50 shrink-0 cursor-pointer items-center justify-center gap-8 rounded-[6px] border border-line-f3f4f6 bg-paint-ffffff px-12 py-15 text-[16px] leading-20 font-medium tracking-[-0.154px] text-ink-000000 shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
                 :style="{ width: `calc((100cqw - ${(windowSize - 1) * 12}px) / ${windowSize})` }"
                 @click="selectDomain(area.slug)"
               >
                 <span class="size-16 shrink-0 overflow-clip">
-                  <img
+                  <ThemeImg
                     :src="tabIcon(area)"
                     alt=""
                     width="16"
                     height="16"
                     class="block size-full"
                     loading="lazy"
-                    decoding="async"
-                  >
+                    decoding="async" />
                 </span>
                 <span class="truncate">{{ area.title }}</span>
               </button>
@@ -279,26 +277,27 @@ const trustItems = [
           >
           <NuxtLink
             :to="schoolHref(school)"
-            class="relative flex w-full items-center gap-24 rounded-[8px] bg-white p-25 text-inherit no-underline transition-[border-color,box-shadow] duration-200"
+            class="relative flex w-full items-center gap-24 rounded-[8px] bg-paint-ffffff p-25 text-inherit no-underline transition-[border-color,box-shadow] duration-200"
             :class="promptSelect && index === 0
-              ? 'border border-[#ff1b40] shadow-[0_0_0_3px_rgba(255,27,64,0.22)]'
-              : 'border border-[#f3f4f6] shadow-[0_0_2px_rgba(0,0,0,0.1)]'"
+              ? 'border border-line-ff1b40 shadow-[0_0_0_3px_rgba(255,27,64,0.22)]'
+              : 'border border-line-f3f4f6 shadow-[0_0_2px_rgba(0,0,0,0.1)]'"
           >
             <div
               v-if="promptSelect && index === 0"
               role="status"
               class="pointer-events-none absolute top-12 right-72 z-20 flex flex-col items-end"
             >
-              <p class="m-0 rounded-[8px] bg-[#192339] px-12 py-8 text-[13px] leading-16 font-medium text-white shadow-[0_4px_12px_rgba(0,0,0,0.16)]">
+              <p class="m-0 rounded-[8px] bg-paint-192339 px-12 py-8 text-[13px] leading-16 font-medium text-white shadow-[0_4px_12px_rgba(0,0,0,0.16)]">
                 {{ $t('desktop.domaines.selectSchoolHint') }}
               </p>
               <span
-                class="mr-16 size-0 border-x-6 border-t-8 border-x-transparent border-t-[#192339]"
+                class="mr-16 size-0 border-x-6 border-t-8 border-x-transparent border-t-line-192339"
                 aria-hidden="true"
               />
             </div>
-            <div class="flex size-128 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-white">
-              <NuxtImg
+            <div class="flex size-128 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-paint-ffffff">
+              <ThemeImg
+                optimize
                 v-if="school.logo"
                 :src="school.logo"
                 :alt="school.title"
@@ -307,37 +306,36 @@ const trustItems = [
                 format="webp"
                 fit="contain"
                 background="white"
-                class="max-h-full max-w-full object-contain"
-              />
+                class="max-h-full max-w-full object-contain" />
               <QIcon v-else name="building" :size="40" class="text-muted" />
             </div>
 
             <div class="flex min-w-0 flex-1 flex-col gap-8">
-              <h2 class="m-0 w-full truncate text-[18px] leading-28 font-semibold tracking-[-0.45px] text-black">
+              <h2 class="m-0 w-full truncate text-[18px] leading-28 font-semibold tracking-[-0.45px] text-ink-000000">
                 {{ school.title }}
               </h2>
               <p
                 v-if="school.excerpt"
-                class="m-0 line-clamp-3 pr-32 text-[13px] leading-[21.13px] font-medium tracking-[-0.078px] text-[#161616]"
+                class="m-0 line-clamp-3 pr-32 text-[13px] leading-[21.13px] font-medium tracking-[-0.078px] text-ink-161616"
               >
                 {{ school.excerpt }}
               </p>
               <div class="flex flex-wrap items-center gap-24 pt-8">
-                <span v-if="locationLabel(school)" class="flex items-center gap-6 text-[12px] leading-18 font-medium text-[#65738f]">
+                <span v-if="locationLabel(school)" class="flex items-center gap-6 text-[12px] leading-18 font-medium text-ink-65738f">
                   <span class="size-14 shrink-0 overflow-clip">
-                    <img :src="`${ASSET}/pin.svg`" alt="" width="14" height="14" class="block size-full" loading="lazy" decoding="async">
+                    <ThemeImg :src="`${ASSET}/pin.svg`" alt="" width="14" height="14" class="block size-full" loading="lazy" decoding="async" />
                   </span>
                   {{ locationLabel(school) }}
                 </span>
-                <span v-if="school.foundedYear !== null" class="flex items-center gap-6 text-[12px] leading-18 font-medium whitespace-nowrap text-[#65738f]">
+                <span v-if="school.foundedYear !== null" class="flex items-center gap-6 text-[12px] leading-18 font-medium whitespace-nowrap text-ink-65738f">
                   <span class="size-14 shrink-0 overflow-clip">
-                    <img loading="lazy" decoding="async" :src="`${ASSET}/calendar.svg`" alt="" width="14" height="14" class="block size-full">
+                    <ThemeImg loading="lazy" decoding="async" :src="`${ASSET}/calendar.svg`" alt="" width="14" height="14" class="block size-full" />
                   </span>
                   {{ $t('school.list.foundedYear', { year: school.foundedYear }) }}
                 </span>
-                <span v-if="school.studentCount !== null" class="flex items-center gap-6 text-[12px] leading-18 font-medium whitespace-nowrap text-[#65738f]">
+                <span v-if="school.studentCount !== null" class="flex items-center gap-6 text-[12px] leading-18 font-medium whitespace-nowrap text-ink-65738f">
                   <span class="flex size-14 shrink-0 items-center justify-center overflow-clip">
-                    <img loading="lazy" decoding="async" :src="`${ASSET}/students.svg`" alt="" width="13" height="12" class="block">
+                    <ThemeImg loading="lazy" decoding="async" :src="`${ASSET}/students.svg`" alt="" width="13" height="12" class="block" />
                   </span>
                   {{ $t('school.list.students', { count: n(school.studentCount, 'decimal') }) }}
                 </span>
@@ -348,7 +346,7 @@ const trustItems = [
               class="flex size-40 shrink-0 items-center justify-center overflow-clip"
               :aria-label="$t('desktop.domaines.openSchool')"
             >
-              <img :src="`${ASSET}/card-arrow.svg`" alt="" width="40" height="40" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/card-arrow.svg`" alt="" width="40" height="40" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </NuxtLink>
           </div>
@@ -367,8 +365,8 @@ const trustItems = [
             :aria-current="item === page ? 'page' : undefined"
             class="flex size-40 shrink-0 cursor-pointer items-center justify-center rounded-full text-[14px] leading-20 tracking-[-0.154px]"
             :class="item === page
-              ? 'bg-[#ff1b40] font-normal text-white shadow-[0_4px_6px_-1px_#fecaca,0_2px_4px_-2px_#fecaca]'
-              : 'border border-[#e5e7eb] bg-white font-medium text-[#040c3d]'"
+              ? 'bg-paint-ff1b40 font-normal text-white shadow-[0_4px_6px_-1px_#fecaca,0_2px_4px_-2px_#fecaca]'
+              : 'border border-line-e5e7eb bg-paint-ffffff font-medium text-ink-040c3d'"
             @click="goPage(item)"
           >
             {{ item }}
@@ -376,12 +374,12 @@ const trustItems = [
           <button
             v-if="page < totalPages"
             type="button"
-            class="flex size-40 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#e5e7eb] bg-white"
+            class="flex size-40 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-e5e7eb bg-paint-ffffff"
             :aria-label="$t('desktop.domaines.nextPage')"
             @click="goPage(page + 1)"
           >
             <span class="size-20 overflow-clip">
-              <img :src="`${ASSET}/pager-next.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/pager-next.svg`" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </button>
         </nav>
@@ -390,27 +388,27 @@ const trustItems = [
 
     <!-- Colonne droite 404 -->
     <aside class="desktop-rail-md flex flex-col gap-19">
-      <div class="flex w-full flex-col gap-8 rounded-[8px] border border-[#f9fafb] bg-[#fcfcfe] px-13 pt-33 pb-14 shadow-[0_0_2px_rgba(0,0,0,0.1)]">
-        <h2 class="m-0 text-[20px] leading-28 font-semibold tracking-[-0.45px] text-black">
+      <div class="flex w-full flex-col gap-8 rounded-[8px] border border-line-f9fafb bg-paint-fcfcfe px-13 pt-33 pb-14 shadow-[0_0_2px_rgba(0,0,0,0.1)]">
+        <h2 class="m-0 text-[20px] leading-28 font-semibold tracking-[-0.45px] text-ink-000000">
           {{ $t('desktop.domaines.trustTitle') }}
         </h2>
-        <p class="m-0 text-[13px] leading-[19.5px] tracking-[-0.078px] text-[#6b7280]">
+        <p class="m-0 text-[13px] leading-[19.5px] tracking-[-0.078px] text-ink-6b7280">
           {{ $t('desktop.domaines.trustLead') }}
         </p>
-        <div class="flex w-full flex-col gap-15 rounded-[16px] bg-white py-16 shadow-[0_0_2px_rgba(0,0,0,0.1)]">
+        <div class="flex w-full flex-col gap-15 rounded-[16px] bg-paint-ffffff py-16 shadow-[0_0_2px_rgba(0,0,0,0.1)]">
           <template v-for="(item, index) in trustItems" :key="item.titleKey">
-            <div v-if="index > 0" class="h-px w-full bg-[#f3f4f6]" aria-hidden="true" />
+            <div v-if="index > 0" class="h-px w-full bg-paint-f3f4f6" aria-hidden="true" />
             <div class="flex items-start gap-16 px-16">
               <span :class="['flex size-40 shrink-0 items-center justify-center overflow-clip rounded-full', item.bg]">
                 <span class="size-20 overflow-clip">
-                  <img :src="item.icon" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async">
+                  <ThemeImg :src="item.icon" alt="" width="20" height="20" class="block size-full" loading="lazy" decoding="async" />
                 </span>
               </span>
               <div class="flex min-w-0 flex-1 flex-col gap-4">
-                <p class="m-0 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-black">
+                <p class="m-0 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-ink-000000">
                   {{ $t(item.titleKey) }}
                 </p>
-                <p class="m-0 text-[12px] leading-[19.5px] text-[#65738f]">
+                <p class="m-0 text-[12px] leading-[19.5px] text-ink-65738f">
                   {{ $t(item.descKey) }}
                 </p>
               </div>
@@ -419,30 +417,30 @@ const trustItems = [
         </div>
       </div>
 
-      <div class="flex w-full flex-col items-center gap-8 rounded-[8px] border border-[#fee2e2] bg-[#fff0f2] p-33">
+      <div class="flex w-full flex-col items-center gap-8 rounded-[8px] border border-line-fee2e2 bg-paint-fff0f2 p-33">
         <div class="flex w-full items-start gap-16">
-          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-full bg-[#fbe7e9] shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-full bg-paint-fbe7e9 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
             <span class="size-24 overflow-clip">
-              <img :src="`${ASSET}/cta-headset.svg`" alt="" width="24" height="24" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/cta-headset.svg`" alt="" width="24" height="24" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </span>
           <div class="flex min-w-0 flex-1 flex-col gap-8 pt-8">
-            <p class="m-0 text-[18px] leading-28 font-semibold tracking-[-0.45px] text-[#040c3d]">
+            <p class="m-0 text-[18px] leading-28 font-semibold tracking-[-0.45px] text-ink-040c3d">
               {{ $t('desktop.domaines.helpTitle') }}
             </p>
-            <p class="m-0 pb-16 text-[13px] leading-[19.5px] tracking-[-0.078px] text-[#040c3d]">
+            <p class="m-0 pb-16 text-[13px] leading-[19.5px] tracking-[-0.078px] text-ink-040c3d">
               {{ $t('desktop.domaines.helpDesc') }}
             </p>
           </div>
         </div>
         <button
           type="button"
-          class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-[12px] border-0 bg-[#ff1b40] py-14 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white"
+          class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-[12px] border-0 bg-paint-ff1b40 py-14 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white"
           @click="promptSchoolSelect"
         >
           {{ $t('desktop.domaines.helpCta') }}
           <span class="size-16 shrink-0 overflow-clip">
-            <img :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+            <ThemeImg :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
           </span>
         </button>
       </div>

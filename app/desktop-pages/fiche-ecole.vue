@@ -81,8 +81,9 @@ function similarLocation(item: SchoolSummary) {
   <div class="desktop-boxed desktop-split gap-23 pt-32 pb-32">
     <div class="flex min-w-0 flex-1 flex-col gap-23">
       <!-- Héros -->
-      <div class="relative h-407 w-full overflow-hidden rounded-[16px] bg-[#0a1128] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-        <NuxtImg
+      <div class="relative h-407 w-full overflow-hidden rounded-[16px] bg-paint-0a1128 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+        <ThemeImg
+          optimize
           v-if="school.image"
           :src="school.image"
           :alt="school.title"
@@ -90,35 +91,35 @@ function similarLocation(item: SchoolSummary) {
           height="407"
           format="webp"
           sizes="1062px"
-          class="pointer-events-none absolute inset-0 size-full object-cover"
-        />
+          class="pointer-events-none absolute inset-0 size-full object-cover" />
         <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(10,17,40,0.9)] via-[rgba(10,17,40,0.4)] to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-paint-0a1128/90 via-paint-0a1128/40 to-transparent"
           aria-hidden="true"
         />
 
         <div class="absolute right-20 top-20 z-1 flex items-center gap-12">
           <button
             type="button"
-            class="flex size-40 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+            class="flex size-40 cursor-pointer items-center justify-center rounded-full bg-paint-ffffff shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
             :aria-label="$t('school.detail.share')"
             @click="emit('share')"
           >
             <span class="size-16 overflow-clip">
-              <img :src="`${ASSET}/share.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/share.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </button>
         </div>
 
         <div class="absolute inset-x-0 bottom-0 z-1 flex items-end gap-36 px-32 pb-24">
-          <div class="flex h-198 w-189 shrink-0 items-center justify-center rounded-[16px] bg-white px-16 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]">
+          <div class="flex h-198 w-189 shrink-0 items-center justify-center rounded-[16px] bg-paint-ffffff px-16 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)]">
             <!--
               Tout le cadre (189 × 198, moins `px-16`) : l'ancien plafond 150 × 52
               réduisait un logo carré (la plupart) à 52 px de haut, perdu au milieu
               du blanc. Un logo large garde toute la largeur, un logo carré ou haut
               occupe la hauteur.
             -->
-            <NuxtImg
+            <ThemeImg
+              optimize
               v-if="school.logo"
               :src="school.logo"
               :alt="school.title"
@@ -127,8 +128,7 @@ function similarLocation(item: SchoolSummary) {
               format="webp"
               fit="contain"
               background="white"
-              class="max-h-166 max-w-157 object-contain"
-            />
+              class="max-h-166 max-w-157 object-contain" />
             <QIcon v-else name="building" :size="40" class="text-muted" />
           </div>
           <div class="flex min-w-0 flex-1 flex-col gap-19 pb-20">
@@ -140,7 +140,7 @@ function similarLocation(item: SchoolSummary) {
               class="m-0 flex items-center gap-8 text-[16px] leading-20 font-medium tracking-[-0.154px] text-white/90"
             >
               <span class="size-16 shrink-0 overflow-clip">
-                <img :src="`${ASSET}/pin.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+                <ThemeImg :src="`${ASSET}/pin.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
               </span>
               {{ locationLabel }}
             </p>
@@ -169,9 +169,9 @@ function similarLocation(item: SchoolSummary) {
       />
 
       <!-- Onglets + contenu -->
-      <div class="flex w-full flex-col gap-31 rounded-[16px] border border-[#f9fafb] bg-white p-33 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
+      <div class="flex w-full flex-col gap-31 rounded-[16px] border border-line-f9fafb bg-paint-ffffff p-33 shadow-[0_0_3px_rgba(0,0,0,0.12)]">
         <div
-          class="flex w-full rounded-[14px] border border-[#f8f8fc] bg-[#fdfdfd] p-1 box-border"
+          class="flex w-full rounded-[14px] border border-line-f8f8fc bg-paint-fdfdfd p-1 box-border"
           role="tablist"
           :aria-label="$t('school.detail.tabsLabel')"
         >
@@ -183,8 +183,8 @@ function similarLocation(item: SchoolSummary) {
             :aria-selected="activeTab === tab.value"
             class="flex flex-1 cursor-pointer items-center justify-center gap-8 rounded-xl border px-12 py-12 text-[20px] leading-20 font-semibold tracking-[-0.154px] whitespace-nowrap box-border transition-colors duration-150"
             :class="activeTab === tab.value
-              ? 'border-[#e2dff5] bg-[#f8f7ff] text-[#2d00fc]'
-              : 'border-transparent bg-transparent text-black'"
+              ? 'border-line-e2dff5 bg-paint-f8f7ff text-ink-2d00fc'
+              : 'border-transparent bg-transparent text-ink-000000'"
             @click="activeTab = tab.value"
           >
             <QIcon :name="tab.icon" :size="16" class="shrink-0" />
@@ -196,30 +196,30 @@ function similarLocation(item: SchoolSummary) {
           <RichText
             v-if="school.presentation"
             :content="school.presentation"
-            class="text-[16px] leading-[22.75px] tracking-[-0.154px] text-[#252525] [&_p]:text-[16px] [&_p]:leading-[22.75px] [&_p]:text-[#252525]"
+            class="text-[16px] leading-[22.75px] tracking-[-0.154px] text-ink-252525 [&_p]:text-[16px] [&_p]:leading-[22.75px] [&_p]:text-ink-252525"
           />
-          <p v-else class="m-0 text-[16px] leading-[22.75px] text-[#252525]">
+          <p v-else class="m-0 text-[16px] leading-[22.75px] text-ink-252525">
             {{ $t('school.detail.emptyDescription') }}
           </p>
         </div>
 
         <div v-show="activeTab === 'formations'" class="flex w-full flex-col gap-16">
-          <p v-if="formations.length === 0" class="m-0 text-[16px] leading-[22.75px] text-[#252525]">
+          <p v-if="formations.length === 0" class="m-0 text-[16px] leading-[22.75px] text-ink-252525">
             {{ $t('school.detail.emptyDescription') }}
           </p>
           <button
             v-for="formation in formations"
             :key="formation.title"
             type="button"
-            class="flex w-full cursor-pointer items-start gap-16 rounded-[12px] border border-[#f3f4f6] bg-white p-20 text-left shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+            class="flex w-full cursor-pointer items-start gap-16 rounded-[12px] border border-line-f3f4f6 bg-paint-ffffff p-20 text-left shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
             @click="emit('select-formation', formation)"
           >
             <span :class="['flex size-44 shrink-0 items-center justify-center rounded-full', formationVisual(formation).bg]">
               <QIcon :name="formationVisual(formation).icon" :size="22" :class="formationVisual(formation).fg" />
             </span>
             <div class="min-w-0 flex-1">
-              <h3 class="m-0 text-[16px] leading-20 font-semibold text-[#040c3d]">{{ formation.title }}</h3>
-              <div class="flex flex-wrap items-center gap-12 pt-6 text-[13px] leading-[16.5px] font-medium text-[#65738f]">
+              <h3 class="m-0 text-[16px] leading-20 font-semibold text-ink-040c3d">{{ formation.title }}</h3>
+              <div class="flex flex-wrap items-center gap-12 pt-6 text-[13px] leading-[16.5px] font-medium text-ink-65738f">
                 <span class="flex items-center gap-6 whitespace-nowrap">
                   <QIcon name="ic-ed-grad" :size="12" :height="9" />
                   <span>{{ formation.grade }}</span>
@@ -238,7 +238,7 @@ function similarLocation(item: SchoolSummary) {
           <RichText
             v-if="strengthsHtml"
             :content="strengthsHtml"
-            class="text-[16px] leading-[22.75px] tracking-[-0.154px] text-[#252525] [&_p]:text-[16px] [&_p]:leading-[22.75px] [&_p]:text-[#252525]"
+            class="text-[16px] leading-[22.75px] tracking-[-0.154px] text-ink-252525 [&_p]:text-[16px] [&_p]:leading-[22.75px] [&_p]:text-ink-252525"
           />
         </div>
       </div>
@@ -248,9 +248,9 @@ function similarLocation(item: SchoolSummary) {
     <aside class="desktop-rail-sm flex flex-col gap-23">
       <div
         v-if="similarSchools.length > 0"
-        class="flex w-full flex-col gap-12 rounded-[16px] border border-[#f9fafb] bg-white px-33 pt-30 pb-14 shadow-[0_0_3px_rgba(0,0,0,0.12)]"
+        class="flex w-full flex-col gap-12 rounded-[16px] border border-line-f9fafb bg-paint-ffffff px-33 pt-30 pb-14 shadow-[0_0_3px_rgba(0,0,0,0.12)]"
       >
-        <h2 class="m-0 text-[20px] leading-[25.5px] font-semibold tracking-[-0.442px] text-[#040c3d]">
+        <h2 class="m-0 text-[20px] leading-[25.5px] font-semibold tracking-[-0.442px] text-ink-040c3d">
           {{ $t('desktop.ficheEcole.similarTitle') }}
         </h2>
         <div class="flex w-full flex-col">
@@ -258,10 +258,11 @@ function similarLocation(item: SchoolSummary) {
             v-for="item in similarSchools"
             :key="item.id"
             :to="similarHref(item)"
-            class="flex items-center gap-16 border-b border-[#efeff1] py-11 text-inherit no-underline last:border-b-0"
+            class="flex items-center gap-16 border-b border-line-efeff1 py-11 text-inherit no-underline last:border-b-0"
           >
-            <div class="flex size-52 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-[#f3f4f6] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-              <NuxtImg
+            <div class="flex size-52 shrink-0 items-center justify-center overflow-hidden rounded-[12px] border border-line-f3f4f6 bg-paint-ffffff shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+              <ThemeImg
+                optimize
                 v-if="item.logo"
                 :src="item.logo"
                 :alt="item.title"
@@ -270,17 +271,16 @@ function similarLocation(item: SchoolSummary) {
                 format="webp"
                 fit="contain"
                 background="white"
-                class="max-h-40 max-w-40 object-contain"
-              />
+                class="max-h-40 max-w-40 object-contain" />
               <QIcon v-else name="building" :size="20" class="text-muted" />
             </div>
             <div class="flex min-w-0 flex-col gap-4">
-              <p class="m-0 truncate text-[13px] leading-[16.25px] font-semibold tracking-[-0.078px] text-[#151515]">
+              <p class="m-0 truncate text-[13px] leading-[16.25px] font-semibold tracking-[-0.078px] text-ink-151515">
                 {{ item.title }}
               </p>
               <p
                 v-if="similarLocation(item)"
-                class="m-0 truncate text-[11px] leading-[16.5px] tracking-[0.066px] text-[#040c3d]"
+                class="m-0 truncate text-[11px] leading-[16.5px] tracking-[0.066px] text-ink-040c3d"
               >
                 {{ similarLocation(item) }}
               </p>
@@ -289,30 +289,30 @@ function similarLocation(item: SchoolSummary) {
         </div>
       </div>
 
-      <div class="flex w-full flex-col items-center gap-8 rounded-[16px] border border-[#fee2e2] bg-[#fff0f2] px-33 pt-33 pb-33">
+      <div class="flex w-full flex-col items-center gap-8 rounded-[16px] border border-line-fee2e2 bg-paint-fff0f2 px-33 pt-33 pb-33">
         <div class="flex w-full items-start gap-16">
-          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-full bg-[#fbe7e9] shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+          <span class="flex size-56 shrink-0 items-center justify-center overflow-clip rounded-full bg-paint-fbe7e9 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
             <span class="size-24 overflow-clip">
-              <img :src="`${ASSET}/cta-headset.svg`" alt="" width="24" height="24" class="block size-full" loading="lazy" decoding="async">
+              <ThemeImg :src="`${ASSET}/cta-headset.svg`" alt="" width="24" height="24" class="block size-full" loading="lazy" decoding="async" />
             </span>
           </span>
           <div class="flex min-w-0 flex-1 flex-col gap-8 pt-8">
-            <p class="m-0 text-[13px] leading-[18px] font-semibold tracking-[-0.45px] text-[#040c3d]">
+            <p class="m-0 text-[13px] leading-[18px] font-semibold tracking-[-0.45px] text-ink-040c3d">
               {{ $t('desktop.ficheEcole.ctaTitle') }}
               <span class="block">{{ school.title }} ?</span>
             </p>
-            <p class="m-0 pb-16 text-[13px] leading-[19.5px] tracking-[-0.078px] text-[#040c3d]">
+            <p class="m-0 pb-16 text-[13px] leading-[19.5px] tracking-[-0.078px] text-ink-040c3d">
               {{ $t('desktop.ficheEcole.ctaDesc') }}
             </p>
           </div>
         </div>
         <NuxtLink
           :to="ctaTo"
-          class="flex w-full items-center justify-center gap-8 rounded-[12px] bg-[#ff1b40] py-14 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
+          class="flex w-full items-center justify-center gap-8 rounded-[12px] bg-paint-ff1b40 py-14 text-[14px] leading-20 font-semibold tracking-[-0.154px] text-white no-underline"
         >
           {{ $t('desktop.ficheEcole.ctaButton') }}
           <span class="size-16 shrink-0 overflow-clip">
-            <img :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async">
+            <ThemeImg :src="`${ASSET}/cta-arrow.svg`" alt="" width="16" height="16" class="block size-full" loading="lazy" decoding="async" />
           </span>
         </NuxtLink>
       </div>

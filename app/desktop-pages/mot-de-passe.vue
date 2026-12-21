@@ -29,33 +29,32 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <div class="desktop-canvas flex min-h-0 flex-row overflow-hidden bg-white pr-[var(--q-desktop-gutter)]">
+  <div class="desktop-canvas flex min-h-0 flex-row overflow-hidden bg-paint-ffffff pr-[var(--q-desktop-gutter)]">
     <section
-      class="box-border flex h-full w-[calc(var(--q-desktop-gutter)+680px)] shrink-0 flex-col justify-center overflow-y-auto bg-white py-24 pr-32 pl-[var(--q-desktop-gutter)]"
+      class="box-border flex h-full w-[calc(var(--q-desktop-gutter)+680px)] shrink-0 flex-col justify-center overflow-y-auto bg-paint-ffffff py-24 pr-32 pl-[var(--q-desktop-gutter)]"
     >
       <div class="flex w-full flex-col gap-7">
         <div class="w-full">
           <NuxtLink
             :to="localePath('/connexion')"
-            class="mb-16 inline-flex items-center gap-8 text-base leading-16 font-bold text-black no-underline"
+            class="mb-16 inline-flex items-center gap-8 text-base leading-16 font-bold text-ink-000000 no-underline"
           >
-            <img
+            <ThemeImg
               src="/img/desktop/auth/reset-back-arrow.svg"
               alt=""
               width="16"
               height="16"
               class="block size-16 shrink-0"
               loading="lazy"
-              decoding="async"
-            >
+              decoding="async" />
             {{ $t('desktop.reset.backToLogin') }}
           </NuxtLink>
 
-          <h1 class="m-0 text-[43px] leading-40 font-semibold whitespace-nowrap text-black">
+          <h1 class="m-0 text-[43px] leading-40 font-semibold whitespace-nowrap text-ink-000000">
             {{ $t('desktop.reset.titleLine1') }}
-            <span class="text-[#fd1d36]"> {{ $t('desktop.reset.titleAccent') }}</span>
+            <span class="text-ink-fd1d36"> {{ $t('desktop.reset.titleAccent') }}</span>
           </h1>
-          <p class="m-0 pt-12 text-exact-16 leading-[19.5px] font-medium whitespace-nowrap text-black">
+          <p class="m-0 pt-12 text-exact-16 leading-[19.5px] font-medium whitespace-nowrap text-ink-000000">
             {{ $t('desktop.reset.descLine1') }}
             {{ $t('desktop.reset.descLine2') }}
           </p>
@@ -80,7 +79,7 @@ const localePath = useLocalePath()
           <BotTrap />
           <div class="flex flex-col gap-18">
             <div class="flex flex-col gap-16">
-              <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-black">
+              <p class="m-0 text-xl leading-15 font-semibold tracking-[0.5px] text-ink-000000">
                 {{ $t('desktop.reset.emailTitle') }}
               </p>
               <QInput
@@ -102,7 +101,7 @@ const localePath = useLocalePath()
             <button
               type="submit"
               :disabled="submitting"
-              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-[#fc1333] px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-paint-fc1333 px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               <QSpinner v-if="submitting" size="sm" class="text-white" />
               <template v-else>
@@ -144,7 +143,7 @@ const localePath = useLocalePath()
             <button
               type="submit"
               :disabled="submitting"
-              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-[#fc1333] px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+              class="flex w-full cursor-pointer items-center justify-center gap-8 rounded-md border-0 bg-paint-fc1333 px-32 py-14 text-xl leading-20 font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
               <QSpinner v-if="submitting" size="sm" class="text-white" />
               <template v-else>
@@ -159,29 +158,28 @@ const localePath = useLocalePath()
           </div>
         </form>
 
-        <div class="box-border flex items-center justify-between rounded-[10px] bg-[#f7f3f7] px-19 py-20">
+        <div class="box-border flex items-center justify-between rounded-[10px] bg-paint-f7f3f7 px-19 py-20">
           <div class="flex min-w-0 flex-1 items-start gap-16">
-            <img
+            <ThemeImg
               src="/img/desktop/auth/reset-help-headset.svg"
               alt=""
               width="44"
               height="44"
               class="block size-44 shrink-0"
               loading="lazy"
-              decoding="async"
-            >
+              decoding="async" />
             <div class="min-w-0">
-              <p class="m-0 text-base leading-20 font-bold text-[#191919]">
+              <p class="m-0 text-base leading-20 font-bold text-ink-191919">
                 {{ $t('desktop.reset.helpTitle') }}
               </p>
-              <p class="m-0 pt-4 text-sm leading-16 font-normal text-[#191919]">
+              <p class="m-0 pt-4 text-sm leading-16 font-normal text-ink-191919">
                 {{ $t('desktop.reset.helpDesc') }}
               </p>
             </div>
           </div>
         </div>
 
-        <p class="m-0 flex items-center justify-center gap-8 pt-32 text-lg leading-16 font-medium text-[#535a83]">
+        <p class="m-0 flex items-center justify-center gap-8 pt-32 text-lg leading-16 font-medium text-ink-535a83">
           <QIcon name="ic-shield" :size="26" />
           {{ $t('desktop.auth.secureNote') }}
         </p>

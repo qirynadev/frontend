@@ -1,6 +1,6 @@
-# Thème sombre mobile — revue et plan d’actions
+# Thème sombre (mobile et ordinateur) - revue et plan d’actions
 
-Périmètre : **application mobile** (`app/pages`, `app/components`, `app/design-system`, tokens `app/assets/css/main.css`). Le desktop 1728 (hex Figma en dur) est hors lot ; il sera traité ensuite.
+Périmètre : **application mobile** (`app/pages`, `app/components`, `app/design-system`, tokens `app/assets/css/main.css`). Le desktop a son lot 6 (2026-12-21), plus bas.
 
 **Lots 0–3 livrés.** Tokens indigo, CTA `on-primary`, filets `#3a3558`, nav basse `currentColor`, hex structurels remplacés. Restent : `theme-color` dynamique, `logo_dark`, pastilles métier encore en hex.
 
@@ -169,7 +169,29 @@ Toute image d'un écran mobile passe par `ThemeImg` (`app/design-system/ThemeImg
 - [x] Logo clair / `logo_dark`.
 - [ ] Pastilles statut (success/warning/danger) : fond sombre saturé + texte clair, pas l’inverse fluo.
 - [ ] Page `/dev/ui` : section « Sombre » pour valider tokens + boutons + icônes.
-- [ ] Desktop : ticket séparé (hex Figma).
+- [x] Desktop : lot 6.
+
+### Lot 6 - Écrans ordinateur (2026-12-21)
+
+Le thème sombre vaut maintenant à toutes les largeurs (les règles de `main.css` ne sont plus limitées à 767 px).
+
+**Couleurs.** Les écrans ordinateur gardent les couleurs exactes de la maquette, mais sous forme de jetons, par `npm run colors:desktop` (`scripts/desktop-dark-colors.mjs`) :
+
+| Écrit par la maquette | Devient | En clair | En sombre |
+|---|---|---|---|
+| `text-[#151515]`, `text-black` | `text-ink-151515`, `text-ink-000000` | la même couleur | encre claire |
+| `bg-[#f8f8fc]`, `bg-white` | `bg-paint-f8f8fc`, `bg-paint-ffffff` | la même couleur | surface foncée |
+| `border-[#f3f4f6]` | `border-line-f3f4f6` | la même couleur | filet gris foncé |
+
+- En clair, rien ne bouge au pixel près : chaque jeton vaut la couleur de la maquette.
+- La valeur sombre est calculée selon le rôle (encre, surface, filet) ; une valeur choisie à la main se pose dans `MANUAL` du script.
+- **Kader** : écrire les écrans comme d'habitude avec les couleurs de la maquette, puis lancer `npm run colors:desktop` avant de commiter. Un test échoue s'il reste une couleur en dur sur un écran ordinateur.
+- Une zone qui garde ses couleurs dans les deux thèmes (bandeau bleu marine du pied de page) s'entoure de `<!-- couleurs-fixes -->` et `<!-- /couleurs-fixes -->`.
+- Une couleur dans un `style` en ligne s'écrit `var(--color-paint-f3f4f6)`. Dans une configuration (`app/config/desktop-*.ts`), le script convertit seul les clés de fond (`bg`, `iconBg`, `background`…) en `paint` et de texte (`text`, `color`…) en `ink` ; les autres (barres de progression, pastilles de légende) gardent leur couleur franche.
+- Un titre posé sur une photo (héros de destination) : en sombre, un voile dégradé (`q-theme-dark`) garde le texte clair lisible.
+- La page d'erreur remplace `app.vue` : elle reprend elle-même `data-theme`, sinon elle s'affichait toujours en clair.
+
+**Images.** Toute image d'un écran ordinateur passe par `ThemeImg`, comme sur mobile. `npm run icons:dark` traite aussi `public/img/desktop/` (versions dans `public/img/desktop-dark/`). Les illustrations sur fond blanc ont une version détourée dans `app/config/dark-images.ts` (photos de l'accueil, Mon projet, offres, orientation, paiement réussi, logo de la barre). Les photos des sections de l'accueil viennent du back-office : leur version sombre se téléverse dans « Images du site » (groupe « Photos des sections de l'accueil (ordinateur) ») ; à défaut, la version détourée livrée avec le site ne vaut que pour les fichiers d'origine.
 
 ---
 
