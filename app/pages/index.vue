@@ -89,7 +89,7 @@ const articles = computed(() => {
  * de la page d'accueil — audit perf du 5 septembre 2026 (PageSpeed Insights
  * mobile, LCP 3,6 s).
  */
-const bannerSrc = computed(() => home.value?.slides[0]?.image ?? '/img/home-banner.webp')
+const bannerSrc = computed(() => home.value?.slides[0]?.image ?? '/img/home-banner-v2.webp') // v2 (2026-12-21) : lignes claires du haut et du bas retirées, visibles en sombre
 
 /**
  * Progression affichée dans l'anneau — 0 % si non connecté, sinon la moyenne
