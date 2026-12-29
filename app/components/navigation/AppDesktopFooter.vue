@@ -220,6 +220,12 @@ async function onNewsletterSubmit() {
                     </NuxtLink>
                   </li>
                 </template>
+                <!-- Obligation légale : accès direct depuis toutes les pages. -->
+                <li class="mt-15">
+                  <NuxtLink :to="localePath('/retractation')" class="text-[15px] uppercase text-white no-underline">
+                    {{ $t('settingsLegal.withdrawalTitle') }}
+                  </NuxtLink>
+                </li>
               </ul>
             </div>
 

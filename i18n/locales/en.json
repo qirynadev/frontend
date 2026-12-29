@@ -206,7 +206,9 @@
       "intro": "Before continuing with your order, please confirm that you accept our terms.",
       "labelBefore": "I have read and accept the",
       "link": "terms and conditions",
-      "title": "Terms and conditions"
+      "title": "Terms and conditions",
+      "withdrawal": "You will then have 14 days to change your mind, free of charge and without giving a reason.",
+      "withdrawalLink": "How to withdraw"
     }
   },
   "confirmation": {
@@ -1204,6 +1206,18 @@
     "title404": "Page not found",
     "title500": "Something went wrong"
   },
+  "faq": {
+    "contactCta": "Write to the team",
+    "contactDesc": "Our team replies by email.",
+    "contactTitle": "Didn't find your answer?",
+    "count": "No question | 1 question | {count} questions",
+    "empty": "No question matches “{query}”.",
+    "intro": "Answers to the questions we are asked most often.",
+    "reset": "Show all questions",
+    "searchLabel": "Search the questions",
+    "searchPlaceholder": "One word, for example: payment",
+    "title": "Frequently asked questions"
+  },
   "goal": {
     "admission": "International admission",
     "admissionDesc": "Improve your {language} to join a university abroad.",
@@ -1927,7 +1941,9 @@
     "seoTitle": "Settings",
     "themeTitle": "Theme",
     "themeValue": "Light",
-    "title": "Settings"
+    "title": "Settings",
+    "withdrawalDesc": "14 days to change your mind",
+    "withdrawalTitle": "Withdraw from a purchase"
   },
   "settingsContact": {
     "backToSettings": "Back to settings",
@@ -1987,6 +2003,7 @@
     "callbackDesc": "Leave your number and we will call you back quickly.",
     "callbackTitle": "Request a callback",
     "contactTitle": "Contact us",
+    "faqDesc": "Find an answer right away",
     "intro": "We are here to help you.",
     "messageDesc": "Describe your request and we will reply by email.",
     "messageTitle": "Send a message",
@@ -2041,7 +2058,9 @@
     "seoTitle": "Legal information",
     "title": "Legal information",
     "trustDesc": "Find here all the documents that govern the use of Qiryna and the protection of your data.",
-    "trustTitle": "Your reference documents"
+    "trustTitle": "Your reference documents",
+    "withdrawalDesc": "Withdraw from a contract within 14 days",
+    "withdrawalTitle": "Withdraw from a purchase"
   },
   "settingsLegalNotice": {
     "contactEmail": "support{'@'}qiryna.com",
@@ -2134,6 +2153,7 @@
     "deleteConfirm": "Delete permanently",
     "deleteDesc": "This cannot be undone. Your data is erased; your orders are kept without your name.",
     "deleteError": "Deletion failed. Please try again in a moment.",
+    "deleteNoRefund": "Deleting your account does not refund your purchases. To be refunded, start with:",
     "deletePasswordHint": "Account linked to Google, Facebook or LinkedIn: leave this field empty.",
     "deletePasswordLabel": "Your password",
     "deleteTitle": "Delete my account",
@@ -2232,5 +2252,46 @@
     "seoTitle": "Video session",
     "tooEarlyDesc": "Come back 2 minutes before your session starts to join it.",
     "tooEarlyTitle": "Not time yet"
+  },
+  "withdrawal": {
+    "alreadySent": "Withdrawal sent on {date} ({number})",
+    "back": "Go back",
+    "confirm": "Confirm withdrawal",
+    "confirmTitle": "Check, then confirm",
+    "contract": "Contract",
+    "contractHint": "The reference starts with QRY- and is shown in “My project”. Without it, describe your purchase.",
+    "contractLabel": "Reference or description of the purchase",
+    "contractPlaceholder": "QRY-1A2B3C4D, or English course of 3 March",
+    "cta": "Withdraw from contract here",
+    "effects": "Our team then checks your order, cancels it and releases your upcoming sessions. You are refunded within 14 days, using the same payment method.",
+    "email": "Email address",
+    "emailHint": "Your acknowledgement of receipt will be sent there.",
+    "emailHintGuest": "Use the address of your purchase: your acknowledgement of receipt will be sent there.",
+    "errorContract": "Enter your purchase reference, or describe it.",
+    "errorEmail": "Enter a valid email address.",
+    "errorName": "Enter your full name.",
+    "failureGeneric": "We did not receive confirmation that your withdrawal was sent. Try again, or write to us from the contact page.",
+    "failureRetry": "Your withdrawal has not been sent yet. Wait a few seconds, then confirm again.",
+    "failureTitle": "Sending not confirmed",
+    "guestTitle": "Which purchase do you want to cancel?",
+    "home": "Back to home",
+    "intro": "You have 14 days after a purchase to change your mind, without giving a reason and at no cost.",
+    "name": "Full name",
+    "ordersEmpty": "None of your purchases is still within the 14-day period.",
+    "ordersError": "Your purchases could not be displayed. You can describe yours below.",
+    "ordersTitle": "Your recent purchases",
+    "otherTitle": "A purchase missing from the list?",
+    "paidOn": "Purchased on {date}",
+    "parisTime": "(Paris time)",
+    "sentAt": "Sent on",
+    "sentDesc": "An acknowledgement of receipt is on its way to your address. Keep it: it is your proof.",
+    "sentNext": "Our team checks your order and writes to you. The refund arrives within 14 days, using the same payment method.",
+    "sentNumber": "Withdrawal number",
+    "sentTitle": "Your withdrawal has been sent",
+    "signInHint": "Do you have an account?",
+    "signInLink": "Sign in to pick your purchase from a list",
+    "statement": "I hereby give notice that I withdraw from the contract below:",
+    "title": "Withdraw from a purchase",
+    "until": "You can withdraw until {date}"
   }
 }

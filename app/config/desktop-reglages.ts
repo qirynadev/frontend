@@ -34,6 +34,7 @@ export const desktopReglagesNav: DesktopReglagesNavSection[] = [
     titleKey: 'settings.sectionOther',
     items: [
       { id: 'help', icon: 'ic-rg-help', titleKey: 'settings.helpTitle', to: '/reglages/centre-aide' },
+      { id: 'withdrawal', icon: 'ic-rg-return', titleKey: 'settings.withdrawalTitle', to: '/retractation' },
       { id: 'legal', icon: 'ic-rg-legal', titleKey: 'settings.legalTitle', to: '/reglages/mentions' },
       { id: 'logout', icon: 'ic-rg-logout', titleKey: 'settings.logoutTitle', danger: true },
     ],

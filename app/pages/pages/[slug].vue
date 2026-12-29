@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Page éditoriale — CGU, cookies, FAQ, confidentialité.
+ * Page éditoriale administrée sans écran propre.
  *
  * **Aucune maquette ne décrit cet écran.** Il est né d'un besoin concret : la
  * case à cocher de l'inscription renvoie aux conditions générales et à la
@@ -11,8 +11,8 @@
  * portés, titre de la page, et le HTML éditorial du back-office rendu par
  * `RichText` — donc **déjà assaini par l'adapter**, jamais un `v-html` nu.
  *
- * Les slugs `cookies`, `privacy` et `cgu` ont leurs propres pages (cartes).
- * Ici : `faq` et tout autre slug administré.
+ * Les slugs `cookies`, `privacy`, `cgu` et `faq` ont leurs propres pages.
+ * Ici : tout autre slug administré.
  * Un slug inexistant lève un vrai 404 : ces pages sont indexables.
  */
 import { pageRepo } from '~/core/repositories'

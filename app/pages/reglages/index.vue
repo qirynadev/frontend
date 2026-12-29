@@ -76,6 +76,7 @@ const sections: { titleKey: string, rows: Row[] }[] = [
     titleKey: 'settings.sectionOther',
     rows: [
       { id: 'help', icon: 'ic-rg-help', titleKey: 'settings.helpTitle', descKey: 'settings.helpDesc', to: '/reglages/centre-aide', indigo: true },
+      { id: 'withdrawal', icon: 'ic-rg-return', titleKey: 'settings.withdrawalTitle', descKey: 'settings.withdrawalDesc', to: '/retractation', indigo: true },
       { id: 'legal', icon: 'ic-rg-legal', titleKey: 'settings.legalTitle', descKey: 'settings.legalDesc', to: '/reglages/mentions', indigo: true },
       { id: 'logout', icon: 'ic-rg-logout', titleKey: 'settings.logoutTitle', descKey: 'settings.logoutDesc', danger: true, indigo: true },
     ],

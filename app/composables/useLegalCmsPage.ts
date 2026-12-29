@@ -2,9 +2,9 @@ import { pageRepo } from '~/core/repositories'
 import { splitLegalHtml } from '~/utils/split-legal-html'
 
 /**
- * Page éditoriale cookies / privacy / CGU : CMS + découpage en cartes.
+ * Page éditoriale cookies / privacy / CGU / FAQ : CMS + découpage en cartes.
  */
-export async function useLegalCmsPage(slug: 'cookies' | 'privacy' | 'cgu') {
+export async function useLegalCmsPage(slug: 'cookies' | 'privacy' | 'cgu' | 'faq') {
   const { t, locale } = useI18n()
 
   const { data: page, apiError, isInitialLoading, refresh } = await usePageData(

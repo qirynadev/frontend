@@ -84,6 +84,18 @@ usePageSeo(() => ({
         </div>
       </aside>
 
+      <NuxtLink
+        :to="localePath('/pages/faq')"
+        class="box-border flex w-full items-center rounded-[10px] border border-ca-row-border bg-surface-card p-16 text-inherit no-underline"
+      >
+        <ThemeImg :src="`${ICON}/ic-ca-faq.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0" />
+        <span class="min-w-0 flex-1 pr-8">
+          <span class="block text-2xl leading-[22.5px] font-bold text-ca-heading">{{ $t('faq.title') }}</span>
+          <span class="mt-4 block text-lg leading-[17.875px] font-normal text-ca-muted">{{ $t('settingsHelp.faqDesc') }}</span>
+        </span>
+        <ThemeImg :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" />
+      </NuxtLink>
+
       <section class="flex w-full flex-col gap-16">
         <h2 class="m-0 pl-4 text-xl leading-24 font-semibold text-ca-heading">
           {{ $t('settingsHelp.contactTitle') }}
