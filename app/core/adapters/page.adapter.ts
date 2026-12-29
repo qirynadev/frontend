@@ -1,7 +1,6 @@
-import type { Page } from '../contracts'
+import type { FaqEntry, Page } from '../contracts'
 import { toSeo } from './common.adapter'
-import { asRecord, dedupeBySlug, html, str } from './primitives'
-import { sanitizeHtml } from './sanitize'
+import { asArray, asRecord, dedupeBySlug, html, str } from './primitives'
 
 function escapeText(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -10,42 +9,45 @@ function escapeText(text: string): string {
 /**
  * La FAQ n'est pas du HTML : l'éditeur dédié du back-office
  * (`PageController::updateFaq`) l'enregistre en JSON
- * `[{ "question": "…", "answer": "<p>…</p>" }]`. Rendue comme du HTML, la
- * page affichait ce JSON brut (accents en `é`, balises visibles). En
- * attendant un écran FAQ dédié, chaque question devient un titre suivi de sa
- * réponse, dans la page éditoriale existante. `null` si le contenu n'a pas
- * cette forme : il est alors traité comme du HTML ordinaire.
+ * `[{ "question": "…", "answer": "<p>…</p>" }]`. Liste vide si le contenu
+ * n'a pas cette forme : il est alors traité comme du HTML ordinaire.
+ *
+ * Le numéro saisi devant la question (« 3. Comment… ») est retiré : la liste se
+ * filtre, il n'aurait plus de suite.
  */
-function faqToHtml(content: string): string | null {
+function toFaq(content: string): FaqEntry[] {
   const trimmed = content.trim()
-  if (!trimmed.startsWith('[')) return null
+  if (!trimmed.startsWith('[')) return []
   let items: unknown
   try {
     items = JSON.parse(trimmed)
   }
   catch {
-    return null
+    return []
   }
-  if (!Array.isArray(items) || items.length === 0) return null
-  const entries = items
-    .map((item) => asRecord(item))
-    .filter((item) => typeof item.question === 'string' && item.question.trim() !== '')
-  if (entries.length === 0) return null
-  return sanitizeHtml(
-    entries.map((item) => `<h2>${escapeText(String(item.question).trim())}</h2>${str(item, 'answer')}`).join(''),
-  )
+  return asArray(items)
+    .map((item) => ({
+      question: str(item, 'question').replace(/^\d+\s*[.)]\s*/, ''),
+      answer: html(item, 'answer'),
+    }))
+    .filter((entry) => entry.question !== '')
 }
 
 export function toPage(raw: unknown): Page {
   const source = asRecord(raw)
   const title = str(source, 'title')
-  const content = faqToHtml(str(source, 'content')) ?? html(source, 'content')
+  const faq = toFaq(str(source, 'content'))
+  // Les mêmes questions en HTML, pour la description de référencement.
+  const content = faq.length > 0
+    ? faq.map((entry) => `<h2>${escapeText(entry.question)}</h2>${entry.answer}`).join('')
+    : html(source, 'content')
 
   return {
     id: str(source, 'id'),
     slug: str(source, 'slug'),
     title,
     content,
+    faq,
     seo: toSeo(source, title, content),
   }
 }

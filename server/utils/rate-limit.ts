@@ -73,4 +73,5 @@ export const RATE_LIMITS = {
   newsletter: { name: 'newsletter', max: 5, windowMs: 60_000 },
   contact: { name: 'contact', max: 5, windowMs: 60_000 },
   siteAccess: { name: 'site-access', max: 5, windowMs: 60_000 },
+  withdrawal: { name: 'withdrawal', max: 5, windowMs: 60_000 },
 } satisfies Record<string, RateLimitRule>

@@ -206,7 +206,9 @@
       "intro": "Avant de poursuivre votre commande, merci de confirmer que vous acceptez nos conditions.",
       "labelBefore": "J'ai lu et j'accepte les",
       "link": "conditions générales",
-      "title": "Conditions générales"
+      "title": "Conditions générales",
+      "withdrawal": "Vous aurez ensuite 14 jours pour changer d'avis, gratuitement et sans donner de raison.",
+      "withdrawalLink": "Comment se rétracter"
     }
   },
   "confirmation": {
@@ -1204,6 +1206,18 @@
     "title404": "Page introuvable",
     "title500": "Une erreur est survenue"
   },
+  "faq": {
+    "contactCta": "Écrire à l'équipe",
+    "contactDesc": "Notre équipe vous répond par e-mail.",
+    "contactTitle": "Vous n'avez pas trouvé votre réponse ?",
+    "count": "Aucune question | 1 question | {count} questions",
+    "empty": "Aucune question ne correspond à « {query} ».",
+    "intro": "Les réponses aux questions que l'on nous pose le plus souvent.",
+    "reset": "Voir toutes les questions",
+    "searchLabel": "Rechercher dans les questions",
+    "searchPlaceholder": "Un mot, par exemple : paiement",
+    "title": "Questions fréquentes"
+  },
   "goal": {
     "admission": "Admission internationale",
     "admissionDesc": "Améliorez votre niveau en {language} pour intégrer une université à l'étranger.",
@@ -1927,7 +1941,9 @@
     "seoTitle": "Réglages",
     "themeTitle": "Thème",
     "themeValue": "Clair",
-    "title": "Réglages"
+    "title": "Réglages",
+    "withdrawalDesc": "14 jours pour changer d'avis",
+    "withdrawalTitle": "Se rétracter d'un achat"
   },
   "settingsContact": {
     "backToSettings": "Retour aux réglages",
@@ -1987,6 +2003,7 @@
     "callbackDesc": "Laissez-nous votre numéro, nous vous rappelons rapidement.",
     "callbackTitle": "Être rappelé",
     "contactTitle": "Contactez-nous",
+    "faqDesc": "Trouvez une réponse tout de suite",
     "intro": "Nous sommes là pour vous aider.",
     "messageDesc": "Décrivez votre demande et nous vous répondrons par email.",
     "messageTitle": "Envoyer un message",
@@ -2041,7 +2058,9 @@
     "seoTitle": "Informations légales",
     "title": "Informations légales",
     "trustDesc": "Retrouvez ici l’ensemble des documents encadrant l’utilisation de Qiryna et la protection de vos données.",
-    "trustTitle": "Vos documents de référence"
+    "trustTitle": "Vos documents de référence",
+    "withdrawalDesc": "Renoncer à un contrat dans les 14 jours",
+    "withdrawalTitle": "Se rétracter d'un achat"
   },
   "settingsLegalNotice": {
     "contactEmail": "support{'@'}qiryna.com",
@@ -2134,6 +2153,7 @@
     "deleteConfirm": "Supprimer définitivement",
     "deleteDesc": "Action irréversible. Vos données sont effacées, vos commandes restent conservées sans votre nom.",
     "deleteError": "La suppression a échoué. Réessayez dans un instant.",
+    "deleteNoRefund": "Supprimer votre compte ne rembourse pas vos achats. Pour être remboursé, commencez par :",
     "deletePasswordHint": "Compte relié à Google, Facebook ou LinkedIn : laissez ce champ vide.",
     "deletePasswordLabel": "Votre mot de passe",
     "deleteTitle": "Supprimer mon compte",
@@ -2232,5 +2252,46 @@
     "seoTitle": "Séance vidéo",
     "tooEarlyDesc": "Revenez 2 minutes avant le début de votre séance pour la rejoindre.",
     "tooEarlyTitle": "Pas encore l'heure"
+  },
+  "withdrawal": {
+    "alreadySent": "Rétractation envoyée le {date} ({number})",
+    "back": "Revenir en arrière",
+    "confirm": "Confirmer la rétractation",
+    "confirmTitle": "Vérifiez puis confirmez",
+    "contract": "Contrat",
+    "contractHint": "La référence commence par QRY- et se trouve dans « Mon projet ». Sans elle, décrivez votre achat.",
+    "contractLabel": "Référence ou description de l'achat",
+    "contractPlaceholder": "QRY-1A2B3C4D, ou cours d'anglais du 3 mars",
+    "cta": "Renoncer au contrat ici",
+    "effects": "Notre équipe vérifie ensuite votre commande, l'annule et libère vos séances à venir. Vous êtes remboursé dans les 14 jours, par le même moyen de paiement.",
+    "email": "Adresse e-mail",
+    "emailHint": "Votre accusé de réception y sera envoyé.",
+    "emailHintGuest": "Utilisez l'adresse de votre achat : votre accusé de réception y sera envoyé.",
+    "errorContract": "Indiquez la référence de votre achat, ou décrivez-le.",
+    "errorEmail": "Indiquez une adresse e-mail valide.",
+    "errorName": "Indiquez votre nom et votre prénom.",
+    "failureGeneric": "Nous n'avons pas reçu la confirmation de votre envoi. Réessayez, ou écrivez-nous depuis la page de contact.",
+    "failureRetry": "Votre rétractation n'est pas encore partie. Patientez quelques secondes, puis confirmez à nouveau.",
+    "failureTitle": "Envoi non confirmé",
+    "guestTitle": "Quel achat voulez-vous annuler ?",
+    "home": "Retour à l'accueil",
+    "intro": "Vous avez 14 jours après un achat pour changer d'avis, sans donner de raison et sans frais.",
+    "name": "Nom et prénom",
+    "ordersEmpty": "Aucun de vos achats n'est encore dans le délai de 14 jours.",
+    "ordersError": "Vos achats n'ont pas pu s'afficher. Vous pouvez décrire le vôtre ci-dessous.",
+    "ordersTitle": "Vos achats récents",
+    "otherTitle": "Un achat absent de la liste ?",
+    "paidOn": "Acheté le {date}",
+    "parisTime": "(heure de Paris)",
+    "sentAt": "Envoyée le",
+    "sentDesc": "Un accusé de réception part à votre adresse. Conservez-le : il vous sert de preuve.",
+    "sentNext": "Notre équipe vérifie votre commande et vous écrit. Le remboursement arrive dans les 14 jours, par le même moyen de paiement.",
+    "sentNumber": "Numéro de rétractation",
+    "sentTitle": "Votre rétractation est envoyée",
+    "signInHint": "Vous avez un compte ?",
+    "signInLink": "Connectez-vous pour choisir votre achat dans une liste",
+    "statement": "Je vous notifie par la présente ma rétractation du contrat ci-dessous :",
+    "title": "Se rétracter d'un achat",
+    "until": "Rétractation possible jusqu'au {date}"
   }
 }

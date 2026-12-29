@@ -36,6 +36,13 @@ const sheetOpen = computed({
       </span>
     </label>
 
+    <p class="m-0 text-base leading-[19.5px] font-normal text-muted-2">
+      {{ $t('checkout.terms.withdrawal') }}
+      <NuxtLink :to="localePath('/retractation')" target="_blank" class="font-semibold text-primary-link no-underline">
+        {{ $t('checkout.terms.withdrawalLink') }}
+      </NuxtLink>
+    </p>
+
     <div class="flex gap-10">
       <QButton variant="outline" tone="neutral" block @click="answer(false)">
         {{ $t('checkout.terms.cancel') }}

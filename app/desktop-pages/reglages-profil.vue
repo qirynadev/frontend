@@ -12,7 +12,9 @@
  */
 import { drapeauEmoji } from '~/utils/country-search'
 
-const emit = defineEmits<{ 'delete-account': [] }>()
+// La fenêtre est ici, pas dans la page : `/reglages` affiche aussi cet écran et
+// n'écoutait pas le clic, le bouton y restait sans effet (2026-12-29).
+const suppressionOuverte = ref(false)
 
 const ICON = '/img/icons/reglages-profil'
 
@@ -41,9 +43,9 @@ const selecteurIndicatifOuvert = ref(false)
 
 /** Les champs texte simples, dans l'ordre de la maquette. */
 const champs = computed(() => [
-  { id: 'firstName', labelKey: 'settingsPersonal.firstName', model: firstName, icon: 'person', autocomplete: 'given-name', type: 'text', pleineLargeur: false },
-  { id: 'lastName', labelKey: 'settingsPersonal.lastName', model: lastName, icon: 'person', autocomplete: 'family-name', type: 'text', pleineLargeur: false },
-  { id: 'birthDate', labelKey: 'settingsPersonal.birthDate', model: birthDate, icon: 'calendar', autocomplete: undefined, type: 'date', pleineLargeur: false },
+  { id: 'firstName', labelKey: 'settingsPersonal.firstName', model: firstName, tuile: null, autocomplete: 'given-name', type: 'text', pleineLargeur: false },
+  { id: 'lastName', labelKey: 'settingsPersonal.lastName', model: lastName, tuile: null, autocomplete: 'family-name', type: 'text', pleineLargeur: false },
+  { id: 'birthDate', labelKey: 'settingsPersonal.birthDate', model: birthDate, tuile: 'ic-rp-calendar-tile.svg', autocomplete: undefined, type: 'date', pleineLargeur: false },
 ])
 </script>
 
@@ -62,7 +64,7 @@ const champs = computed(() => [
           :for="`desk-rp-${champ.id}`"
         >
           <span
-            v-if="champ.icon === 'person'"
+            v-if="!champ.tuile"
             class="flex size-46 shrink-0 items-center justify-center rounded-[12px] bg-paint-f8f8fc"
             aria-hidden="true"
           >
@@ -70,7 +72,7 @@ const champs = computed(() => [
           </span>
           <ThemeImg
             v-else
-            :src="`${ICON}/ic-rp-${champ.icon}-tile.svg`"
+            :src="`${ICON}/${champ.tuile}`"
             alt=""
             width="46"
             height="46"
@@ -174,7 +176,7 @@ const champs = computed(() => [
     <button
       type="button"
       class="flex w-full cursor-pointer items-center rounded-[16px] border border-line-f9fafb bg-paint-ffffff p-24 text-left shadow-[0_0_3px_rgba(0,0,0,0.12)]"
-      @click="emit('delete-account')"
+      @click="suppressionOuverte = true"
     >
       <span class="mr-16 flex size-48 shrink-0 items-center justify-center rounded-[12px] bg-paint-fef2f2">
         <ThemeImg :src="`${ICON}/ic-rp-trash.svg`" alt="" width="24" height="24" class="block size-24" loading="lazy" decoding="async" />
@@ -205,5 +207,6 @@ const champs = computed(() => [
       show-dial-code
       @select="choisirIndicatif"
     />
+    <AccountDeleteSheet v-model:open="suppressionOuverte" />
   </AppDesktopReglagesShell>
 </template>
