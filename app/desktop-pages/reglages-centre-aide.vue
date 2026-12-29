@@ -31,6 +31,18 @@ const ICON = '/img/icons/centre-aide'
       </div>
     </aside>
 
+    <NuxtLink
+      :to="localePath('/pages/faq')"
+      class="flex items-center rounded-[16px] border border-line-f3f4f6 bg-paint-ffffff p-24 text-inherit no-underline shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+    >
+      <ThemeImg :src="`${ICON}/ic-ca-faq.svg`" alt="" width="48" height="48" class="mr-16 block size-48 shrink-0" loading="lazy" decoding="async" />
+      <span class="flex min-w-0 flex-1 flex-col">
+        <span class="text-[15px] leading-20 font-bold text-ink-040c3d">{{ $t('faq.title') }}</span>
+        <span class="mt-4 text-[13px] leading-18 text-ink-6b7280">{{ $t('settingsHelp.faqDesc') }}</span>
+      </span>
+      <ThemeImg :src="`${ICON}/ic-ca-chevron.svg`" alt="" width="20" height="20" class="block size-20 shrink-0" loading="lazy" decoding="async" />
+    </NuxtLink>
+
     <section class="flex flex-col gap-12">
       <h2 class="m-0 text-[14px] leading-20 font-semibold text-ink-040c3d">
         {{ $t('settingsHelp.contactTitle') }}

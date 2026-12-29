@@ -24,7 +24,8 @@ export function useSchemaOrg(schema: MaybeRefOrGetter<Record<string, unknown> | 
           innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
             ...val,
-          }),
+            // Un texte administré contenant « </script> » fermerait la balise.
+          }).replace(/</g, '\\u003c'),
         },
       ],
     }

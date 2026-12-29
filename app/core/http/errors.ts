@@ -61,6 +61,36 @@ export class ApiError extends Error {
   }
 }
 
+/** Forme transportable d'une `ApiError` : un objet simple, sans classe ni pile d'appels. */
+export interface ApiErrorPayload {
+  kind: ApiErrorKind
+  status: number
+  message: string
+  path: string
+  fieldErrors: Record<string, string[]>
+  code: string | null
+}
+
+/**
+ * Réduit une `ApiError` à un objet simple, ou rend `false` si la valeur n'en
+ * est pas une (convention des réducteurs de charge utile Nuxt).
+ *
+ * Nuxt transporte l'état du serveur au navigateur avec `devalue`, qui refuse
+ * toute instance de classe : une `ApiError` gardée dans un store Pinia faisait
+ * répondre 500 à la page entière (constaté le 2026-12-29). La pile d'appels
+ * n'est volontairement pas transportée : elle révélerait des chemins serveur.
+ */
+export function reduceApiError(value: unknown): ApiErrorPayload | false {
+  if (!(value instanceof ApiError)) return false
+  const { kind, status, message, path, fieldErrors, code } = value
+  return { kind, status, message, path, fieldErrors, code }
+}
+
+/** Opération inverse : rend une vraie `ApiError` (`instanceof` et `retryable` compris). */
+export function reviveApiError(payload: ApiErrorPayload): ApiError {
+  return new ApiError(payload)
+}
+
 function kindFromStatus(status: number): ApiErrorKind {
   if (status === 401) return 'unauthorized'
   if (status === 403) return 'forbidden'

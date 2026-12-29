@@ -24,6 +24,7 @@ const sections: { titleKey: string, rows: LegalRow[] }[] = [
     rows: [
       { id: 'cgu', icon: 'ic-ril-cgu', titleKey: 'settingsLegal.cguTitle', descKey: 'settingsLegal.cguDesc', to: '/pages/cgu', tile: true },
       { id: 'cgv', icon: 'ic-ril-cgv', titleKey: 'settingsLegal.cgvTitle', descKey: 'settingsLegal.cgvDesc', to: null, tile: true },
+      { id: 'withdrawal', icon: 'ic-ril-return', titleKey: 'settingsLegal.withdrawalTitle', descKey: 'settingsLegal.withdrawalDesc', to: '/retractation' },
     ],
   },
   {

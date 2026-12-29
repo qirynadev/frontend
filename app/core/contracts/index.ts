@@ -18,6 +18,7 @@ export type * from './page-content'
 export type * from './planning'
 export type * from './school'
 export type * from './session'
+export type * from './withdrawal'
 
 import type { Menu, SiteSettings } from './common'
 import type { CourseSummary } from './course'

@@ -260,7 +260,7 @@ usePageSeo(() => ({
   </div>
 
   <div class="hidden shell:block">
-    <DesktopReglagesProfil @delete-account="suppressionOuverte = true" />
+    <DesktopReglagesProfil />
   </div>
 
   <AccountDeleteSheet v-model:open="suppressionOuverte" />

@@ -48,6 +48,12 @@ async function submit(): Promise<void> {
   <QSheet v-model:open="open" side="bottom-modal" :title="$t('settingsPersonal.deleteTitle')">
     <form class="flex flex-col gap-14" novalidate @submit.prevent="submit">
       <p class="m-0 text-base leading-[19.5px] text-text">{{ $t('settingsPersonal.deleteWarning') }}</p>
+      <p class="m-0 text-base leading-[19.5px] text-text">
+        {{ $t('settingsPersonal.deleteNoRefund') }}
+        <NuxtLink :to="localePath('/retractation')" class="font-semibold text-primary-link">
+          {{ $t('settingsLegal.withdrawalTitle') }}
+        </NuxtLink>
+      </p>
 
       <label class="flex flex-col gap-4 text-sm leading-16 font-medium text-text">
         {{ $t('settingsPersonal.deletePasswordLabel') }}

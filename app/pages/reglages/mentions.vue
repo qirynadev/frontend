@@ -10,6 +10,7 @@
  * - Gérer mes cookies → rouvre la bannière (`useCookieConsent.reset`)
  * - Exercer mes droits → `/reglages/exercer-mes-droits`
  * - Mentions légales → `/reglages/mentions-legales`
+ * - Se rétracter d'un achat → `/retractation`
  * CGV : pas de page CMS — ligne inerte, pas un lien mort.
  * Sections : `gap-22` (norme produit) entre topbar / intro / bandeau / cartes.
  */
@@ -36,6 +37,7 @@ interface LegalRow {
 const serviceRows: LegalRow[] = [
   { id: 'cgu', icon: 'ic-ril-cgu', titleKey: 'settingsLegal.cguTitle', descKey: 'settingsLegal.cguDesc', to: '/pages/cgu', tile: true },
   { id: 'cgv', icon: 'ic-ril-cgv', titleKey: 'settingsLegal.cgvTitle', descKey: 'settingsLegal.cgvDesc', to: null, tile: true },
+  { id: 'withdrawal', icon: 'ic-ril-return', titleKey: 'settingsLegal.withdrawalTitle', descKey: 'settingsLegal.withdrawalDesc', to: '/retractation' },
 ]
 
 const dataRows: LegalRow[] = [

@@ -70,7 +70,8 @@ describe('pictos sombres', () => {
 
   it('est à jour (sinon : npm run icons:dark)', () => {
     expect(() => execFileSync(process.execPath, ['scripts/generate-dark-icons.mjs', '--check'], { stdio: 'pipe' })).not.toThrow()
-  })
+    // Relit tous les pictos : plus de 5 s quand la machine est chargée.
+  }, 30_000)
 
   // `crispEdges` coupe le lissage : les flèches de l'accueil paraissaient pixelisées.
   it('ne livre aucun picto sans lissage', () => {
